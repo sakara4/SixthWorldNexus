@@ -36,19 +36,28 @@ window.SR5PlayPanels = window.SR5PlayPanels || {};
               }
             }
           }
-          const rccName = state.rccConfig?.name || detectedRcc?.name || "";
-          const rccDR = Number(state.rccConfig?.deviceRating || detectedRcc?.dr || 5);
+          const escR = window.escHtml || (s => String(s ?? ""));
+          if (!detectedRcc) {
+            return `
+              <div class="md-card-inner p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <span class="md-overline block">Rigger Command Console (RCC)</span>
+                  <div class="md-body-sm mt-0.5">No RCC equipped. Purchase an RCC in Builder &rarr; 6. Magic, Matrix &amp; Rigging to unlock Noise Reduction &amp; Autosoft Sharing.</div>
+                </div>
+                <span class="md-badge-secondary px-2.5 py-0.5 mono font-semibold">No RCC</span>
+              </div>
+            `;
+          }
+          const rccName = detectedRcc.name;
+          const rccDR = detectedRcc.dr;
           const noiseRed = Math.min(rccDR, Math.max(0, Number(state.rccConfig?.noiseReduction ?? Math.ceil(rccDR / 2))));
           const sharing = rccDR - noiseRed;
-          const escR = window.escHtml || (s => String(s ?? ""));
           return `
             <div class="md-card-inner p-3.5 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs mono">
                 <div class="flex items-center gap-2">
-                  <span class="md-overline">${rccName ? `RCC: ${escR(rccName)}` : 'RCC Device Rating:'}</span>
-                  <button onclick="SR5AdaptivePlaySheet.modRccDR(-1)" class="md-icon-btn w-6 h-6">-</button>
+                  <span class="md-overline">RCC: ${escR(rccName)}</span>
                   <b class="text-sm" style="color: var(--md-primary);">DR ${rccDR}</b>
-                  <button onclick="SR5AdaptivePlaySheet.modRccDR(1)" class="md-icon-btn w-6 h-6">+</button>
                 </div>
                 <div class="flex gap-2">
                   <span id="sheet-rcc-noise-badge" data-rcc-dr="${rccDR}" class="md-badge-primary px-2.5 py-0.5 font-semibold">Noise Red: -${noiseRed}</span>

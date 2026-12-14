@@ -10729,6 +10729,34 @@ function resolveCareerAndReputation(c) {
       + lifeModData.totalKarmaCost
       - effectiveNegGrant;
 
+    // Restricted Gear (Run Faster s. 149): varje rang tillåter 1 föremål upp till Availability 24 vid chargen (max 3 ranger)
+    const rgQualities = v2Qualities.filter((q) => /restricted\s*gear/i.test(String(q.name || "")));
+    const restrictedGearSlots = Math.min(3, rgQualities.reduce((sum, q) => sum + Math.max(1, Number(q.rating || 1)), 0));
+    const chargenAvailCap = Number(gameplayCaps.maxAvailability ?? 12);
+    const restrictedGearItemIds = [];
+    if (!isCareer && restrictedGearSlots > 0) {
+      const seenRgIds = new Set();
+      const rgCandidates = [
+        ...v2Augs,
+        ...v2Limbs,
+        ...preArmoryData.v2Weapons,
+        ...preArmoryData.v2Armors,
+        ...(Array.isArray(c.gear) ? c.gear : []),
+        ...preMmvData.v2Vehicles
+      ];
+      for (const it of rgCandidates) {
+        if (!it || typeof it !== "object") continue;
+        const av = Number(it.availability);
+        const itemId = it.id ?? it.name;
+        if (!itemId || seenRgIds.has(itemId)) continue;
+        if (Number.isFinite(av) && av > chargenAvailCap && av <= 24) {
+          seenRgIds.add(itemId);
+          restrictedGearItemIds.push(itemId);
+          if (restrictedGearItemIds.length >= restrictedGearSlots) break;
+        }
+      }
+    }
+
     const runnerState = {
       activeMode: c.activeMode || "physical",
       character: {
@@ -10768,7 +10796,8 @@ function resolveCareerAndReputation(c) {
             : (c.finalizingChargen ? Math.max(0, preKarmaBudget - preKarmaSpent) : undefined),
           nuyenCarryover: typeof c.nuyenCarryover === "number"
             ? c.nuyenCarryover
-            : (c.finalizingChargen ? Math.max(0, preNuyenBudget - preNuyenSpent) : undefined)
+            : (c.finalizingChargen ? Math.max(0, preNuyenBudget - preNuyenSpent) : undefined),
+          restrictedGearItemIds: restrictedGearItemIds.length > 0 ? restrictedGearItemIds : undefined
         },
         qualities: v2Qualities,
         martialArts: v2MartialArts,
@@ -10879,6 +10908,41 @@ function resolveCareerAndReputation(c) {
 
     const initGrade = Math.max(0, Number(c.initiateGrade || 0));
     const subGrade = Math.max(0, Number(c.submersionGrade || 0));
+
+    // Biomonitor, Pain Editor (+1 WIL, -1 INT, 0 såravdrag) & Adrenaline Pump (+R STR/AGI/REA/WIL, 0 såravdrag)
+    const allAugAndGearNames = [
+      ...rawAugList.map((a) => ({ name: String(a?.name || a?.id || ""), rating: Number(a?.rating || 1) })),
+      ...(Array.isArray(c.gear) ? c.gear : []).map((g) => ({ name: String(g?.name || g?.id || ""), rating: Number(g?.rating || 1) }))
+    ];
+    const hasBiomonitor = allAugAndGearNames.some((x) => /biomonitor/i.test(x.name));
+    const hasPainEditor = allAugAndGearNames.some((x) => /pain\s*editor/i.test(x.name));
+    const adrenalineEntry = allAugAndGearNames.find((x) => /adrenaline\s*pump/i.test(x.name));
+    const hasAdrenalinePump = Boolean(adrenalineEntry);
+    const adrenalinePumpRating = adrenalineEntry ? Math.max(1, Math.min(3, Number(adrenalineEntry.rating || 1))) : 0;
+    const hasWoundMasker = allAugAndGearNames.some((x) => /wound\s*masker|damage\s*compensator/i.test(x.name));
+    const traumaEntry = allAugAndGearNames.find((x) => /trauma\s*damper/i.test(x.name));
+    const tdAnchor = anchors["ANC.CF.BIO.TRAUMA_DAMPER.WOUND_MOD_REDUCTION"];
+    const traumaDamperRating = tdAnchor?.status === "ok" && typeof tdAnchor.value === "number"
+      ? tdAnchor.value
+      : (traumaEntry ? Math.max(1, traumaEntry.rating || 1) : 0);
+    const ignoreInjAnchor = anchors["ANC.VITALITY.IGNORE_ALL_INJURY_MODIFIERS"];
+    const painOverride = c.painEditorOverride !== undefined ? c.painEditorOverride : null;
+    const painEditorActive = painOverride !== null
+      ? Boolean(painOverride && hasPainEditor)
+      : (hasPainEditor || (ignoreInjAnchor?.status === "ok" && Boolean(ignoreInjAnchor.value)));
+    const adrenalinePumpActive = hasAdrenalinePump && (painOverride !== null ? Boolean(painOverride) : true);
+    const hasAnyBio = hasBiomonitor || hasPainEditor || hasAdrenalinePump || hasWoundMasker || traumaDamperRating > 0;
+
+    if (painEditorActive && hasPainEditor) {
+      domainMods.attrAug.WIL = Number(domainMods.attrAug.WIL || 0) + 1;
+      domainMods.attrAug.INT = Number(domainMods.attrAug.INT || 0) - 1;
+    }
+    if (adrenalinePumpActive && adrenalinePumpRating > 0) {
+      domainMods.attrAug.STR = Number(domainMods.attrAug.STR || 0) + adrenalinePumpRating;
+      domainMods.attrAug.AGI = Number(domainMods.attrAug.AGI || 0) + adrenalinePumpRating;
+      domainMods.attrAug.REA = Number(domainMods.attrAug.REA || 0) + adrenalinePumpRating;
+      domainMods.attrAug.WIL = Number(domainMods.attrAug.WIL || 0) + adrenalinePumpRating;
+    }
 
     const attrs = {};
     let maxedNaturalCount = 0;
@@ -11009,31 +11073,10 @@ function resolveCareerAndReputation(c) {
     const stunMax = isAI ? 0 : (stunEnv?.status === "ok" && typeof stunEnv.value === "number" ? stunEnv.value + qualityMods.monitors.stun + domainMods.monitors.stun : null);
     const overMax = isAI ? 0 : (overEnv?.status === "ok" && typeof overEnv.value === "number" ? overEnv.value : null);
 
-    // Biomonitor & Pain Editor / Trauma Damper (BUG-P1-07)
-    const allAugAndGearNames = [
-      ...rawAugList.map((a) => ({ name: String(a?.name || a?.id || ""), rating: Number(a?.rating || 1) })),
-      ...(Array.isArray(c.gear) ? c.gear : []).map((g) => ({ name: String(g?.name || g?.id || ""), rating: Number(g?.rating || 1) }))
-    ];
-    const hasBiomonitor = allAugAndGearNames.some((x) => /biomonitor/i.test(x.name));
-    const hasPainEditor = allAugAndGearNames.some((x) => /pain\s*editor/i.test(x.name));
-    const hasAdrenalinePump = allAugAndGearNames.some((x) => /adrenaline\s*pump/i.test(x.name));
-    const hasWoundMasker = allAugAndGearNames.some((x) => /wound\s*masker|damage\s*compensator/i.test(x.name));
-    const traumaEntry = allAugAndGearNames.find((x) => /trauma\s*damper/i.test(x.name));
-    const tdAnchor = anchors["ANC.CF.BIO.TRAUMA_DAMPER.WOUND_MOD_REDUCTION"];
-    const traumaDamperRating = tdAnchor?.status === "ok" && typeof tdAnchor.value === "number"
-      ? tdAnchor.value
-      : (traumaEntry ? Math.max(1, traumaEntry.rating || 1) : 0);
-    const ignoreInjAnchor = anchors["ANC.VITALITY.IGNORE_ALL_INJURY_MODIFIERS"];
-    const painOverride = c.painEditorOverride !== undefined ? c.painEditorOverride : null;
-    const painEditorActive = painOverride !== null
-      ? Boolean(painOverride && hasPainEditor)
-      : (hasPainEditor || (ignoreInjAnchor?.status === "ok" && Boolean(ignoreInjAnchor.value)));
-    const hasAnyBio = hasBiomonitor || hasPainEditor || hasAdrenalinePump || hasWoundMasker || traumaDamperRating > 0;
-
     const rawWoundPen = anchors["ANC.VITALITY.WOUND.PENALTY"]?.status === "ok" && typeof anchors["ANC.VITALITY.WOUND.PENALTY"].value === "number"
       ? anchors["ANC.VITALITY.WOUND.PENALTY"].value
       : 0;
-    const woundPen = painEditorActive ? 0 : rawWoundPen;
+    const woundPen = (painEditorActive || adrenalinePumpActive) ? 0 : rawWoundPen;
 
     // Domänpooler beräknas efter engine.compute() med slutliga attrs, skillRatings och V2 woundPen (BUG-P1-03 & BUG-P1-04)
     const armoryData = resolveArmoryAndGear(c, attrs, limbSummaries, skillsData.skillRatings, woundPen, registry);
@@ -11060,7 +11103,8 @@ function resolveCareerAndReputation(c) {
 
     const domReaIntDelta = Number(domainMods.attrAug.REA || 0) + Number(domainMods.attrAug.INT || 0);
     const initBase = (anchors["ANC.DERIVED.INIT.PHYSICAL.BASE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.PHYSICAL.BASE"].value + domReaIntDelta : (attrs.REA.total + attrs.INT.total)) + qualityMods.initiative + domainMods.initiative;
-    const initDice = anchors["ANC.DERIVED.INIT.PHYSICAL.DICE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.PHYSICAL.DICE"].value : (1 + qualityMods.initiativeDice + domainMods.initiativeDice);
+    const rawInitDice = anchors["ANC.DERIVED.INIT.PHYSICAL.DICE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.PHYSICAL.DICE"].value : (1 + qualityMods.initiativeDice + domainMods.initiativeDice);
+    const initDice = c.edgeBlitzActive ? 5 : rawInitDice;
     const astralInitBase = anchors["ANC.DERIVED.INIT.ASTRAL.BASE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.ASTRAL.BASE"].value : (attrs.INT.total * 2);
     const astralInitDice = anchors["ANC.DERIVED.INIT.ASTRAL.DICE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.ASTRAL.DICE"].value : 2;
     const arInitBase = anchors["ANC.DERIVED.INIT.MATRIX_AR.BASE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.MATRIX_AR.BASE"].value + domReaIntDelta : initBase;
@@ -11207,17 +11251,25 @@ function resolveCareerAndReputation(c) {
       ? true
       : !prioAlloc.issues.some((i) => i.code === "PRIORITY_METATYPE_DISALLOWED");
 
+    const edgePushBonus = c.edgePushActive ? Number(attrs.EDG?.total || 0) : 0;
+    if (edgePushBonus > 0 && Array.isArray(armoryData.computedWeapons)) {
+      for (const w of armoryData.computedWeapons) {
+        if (typeof w.dicePool === "number") w.dicePool += edgePushBonus;
+        if (typeof w.attackPool === "number") w.attackPool += edgePushBonus;
+      }
+    }
+
     const computedSkillsWithPools = skillsData.computedSkills.map((sk) => {
       const attrVal = attrs[sk.attribute]?.total || 0;
       const skLower = String(sk.name || "").trim().toLowerCase();
       const qualSkillBonus = Number(qualityMods.skillBonuses[skLower] || 0) + Number(domainMods.skillBonuses[skLower] || 0);
-      const pool = Math.max(0, attrVal + sk.rating + qualSkillBonus + woundPen);
+      const pool = Math.max(0, attrVal + sk.rating + qualSkillBonus + woundPen + edgePushBonus);
       return {
         ...sk,
         qualityBonus: qualSkillBonus,
         pool,
         dicePool: pool,
-        limit: getLimitForAttr(sk.attribute, limitsObj),
+        limit: c.edgePushActive ? "Ignored" : getLimitForAttr(sk.attribute, limitsObj),
         specPool: sk.spec ? pool + 2 : pool
       };
     });
@@ -11245,7 +11297,7 @@ function resolveCareerAndReputation(c) {
 
     const defaultSkillPools = {};
     for (const attrKey of Object.keys(attrs)) {
-      defaultSkillPools[attrKey] = Math.max(0, (attrs[attrKey]?.total || 0) - 1 + woundPen);
+      defaultSkillPools[attrKey] = Math.max(0, (attrs[attrKey]?.total || 0) - 1 + woundPen + edgePushBonus);
     }
 
     const alloc = prioAlloc.allocations || {};

@@ -111,8 +111,26 @@ window.SR5RiggerConsole = (function() {
     const sk = sh.skillRatings || {};
     const wound = Number(sh.derived?.woundPenalty || 0);
     const rigRating = Number(sh.controlRigRating || 0);
-    const rccDR = Number(st.rccConfig?.deviceRating || 5);
-    const rccNR = Math.min(rccDR, Math.max(0, Number(st.rccConfig?.noiseReduction ?? Math.ceil(rccDR / 2))));
+    let detectedRcc = null;
+    if (window.SR5Registry?.getByName) {
+      if (st.cyberdeck?.name) {
+        const dk = window.SR5Registry.getByName("gear", "gears", st.cyberdeck.name);
+        if (dk && /rigger command console/i.test(String(dk.category || ""))) {
+          detectedRcc = { name: dk.name, dr: parseInt(String(dk.devicerating || dk.rating || 3), 10) || 3 };
+        }
+      }
+      if (!detectedRcc) {
+        for (const g of (st.gear || [])) {
+          const gd = window.SR5Registry.getByName("gear", "gears", g.name || g.id);
+          if (gd && /rigger command console/i.test(String(gd.category || ""))) {
+            detectedRcc = { name: gd.name, dr: parseInt(String(gd.devicerating || gd.rating || g.rating || 3), 10) || 3 };
+            break;
+          }
+        }
+      }
+    }
+    const rccDR = detectedRcc ? detectedRcc.dr : 0;
+    const rccNR = detectedRcc ? Math.min(rccDR, Math.max(0, Number(st.rccConfig?.noiseReduction ?? Math.ceil(rccDR / 2)))) : 0;
     const maxSharedSlots = Math.max(0, rccDR - rccNR);
     const usedSharedSlots = rc.sharedAutosofts.length;
     const overSlots = usedSharedSlots > maxSharedSlots;
@@ -164,8 +182,8 @@ window.SR5RiggerConsole = (function() {
             </div>
           </button>
           <div class="flex flex-wrap items-center gap-1.5 mono text-xs shrink-0">
-            <span class="md-badge-primary px-2.5 py-0.5 font-bold">RCC DR ${rccDR}</span>
-            <span class="${overSlots ? 'md-badge-error' : 'md-badge-secondary'} px-2.5 py-0.5 font-bold">Softs ${usedSharedSlots}/${maxSharedSlots}</span>
+            <span class="${detectedRcc ? 'md-badge-primary' : 'md-badge-secondary'} px-2.5 py-0.5 font-bold">${detectedRcc ? `RCC DR ${rccDR}` : 'No RCC'}</span>
+            ${detectedRcc ? `<span class="${overSlots ? 'md-badge-error' : 'md-badge-secondary'} px-2.5 py-0.5 font-bold">Softs ${usedSharedSlots}/${maxSharedSlots}</span>` : ''}
           </div>
         </div>
 

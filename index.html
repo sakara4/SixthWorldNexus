@@ -13222,6 +13222,34 @@ function resolveCareerAndReputation(c) {
       + lifeModData.totalKarmaCost
       - effectiveNegGrant;
 
+    // Restricted Gear (Run Faster s. 149): varje rang tillåter 1 föremål upp till Availability 24 vid chargen (max 3 ranger)
+    const rgQualities = v2Qualities.filter((q) => /restricted\s*gear/i.test(String(q.name || "")));
+    const restrictedGearSlots = Math.min(3, rgQualities.reduce((sum, q) => sum + Math.max(1, Number(q.rating || 1)), 0));
+    const chargenAvailCap = Number(gameplayCaps.maxAvailability ?? 12);
+    const restrictedGearItemIds = [];
+    if (!isCareer && restrictedGearSlots > 0) {
+      const seenRgIds = new Set();
+      const rgCandidates = [
+        ...v2Augs,
+        ...v2Limbs,
+        ...preArmoryData.v2Weapons,
+        ...preArmoryData.v2Armors,
+        ...(Array.isArray(c.gear) ? c.gear : []),
+        ...preMmvData.v2Vehicles
+      ];
+      for (const it of rgCandidates) {
+        if (!it || typeof it !== "object") continue;
+        const av = Number(it.availability);
+        const itemId = it.id ?? it.name;
+        if (!itemId || seenRgIds.has(itemId)) continue;
+        if (Number.isFinite(av) && av > chargenAvailCap && av <= 24) {
+          seenRgIds.add(itemId);
+          restrictedGearItemIds.push(itemId);
+          if (restrictedGearItemIds.length >= restrictedGearSlots) break;
+        }
+      }
+    }
+
     const runnerState = {
       activeMode: c.activeMode || "physical",
       character: {
@@ -13261,7 +13289,8 @@ function resolveCareerAndReputation(c) {
             : (c.finalizingChargen ? Math.max(0, preKarmaBudget - preKarmaSpent) : undefined),
           nuyenCarryover: typeof c.nuyenCarryover === "number"
             ? c.nuyenCarryover
-            : (c.finalizingChargen ? Math.max(0, preNuyenBudget - preNuyenSpent) : undefined)
+            : (c.finalizingChargen ? Math.max(0, preNuyenBudget - preNuyenSpent) : undefined),
+          restrictedGearItemIds: restrictedGearItemIds.length > 0 ? restrictedGearItemIds : undefined
         },
         qualities: v2Qualities,
         martialArts: v2MartialArts,
@@ -13372,6 +13401,41 @@ function resolveCareerAndReputation(c) {
 
     const initGrade = Math.max(0, Number(c.initiateGrade || 0));
     const subGrade = Math.max(0, Number(c.submersionGrade || 0));
+
+    // Biomonitor, Pain Editor (+1 WIL, -1 INT, 0 såravdrag) & Adrenaline Pump (+R STR/AGI/REA/WIL, 0 såravdrag)
+    const allAugAndGearNames = [
+      ...rawAugList.map((a) => ({ name: String(a?.name || a?.id || ""), rating: Number(a?.rating || 1) })),
+      ...(Array.isArray(c.gear) ? c.gear : []).map((g) => ({ name: String(g?.name || g?.id || ""), rating: Number(g?.rating || 1) }))
+    ];
+    const hasBiomonitor = allAugAndGearNames.some((x) => /biomonitor/i.test(x.name));
+    const hasPainEditor = allAugAndGearNames.some((x) => /pain\s*editor/i.test(x.name));
+    const adrenalineEntry = allAugAndGearNames.find((x) => /adrenaline\s*pump/i.test(x.name));
+    const hasAdrenalinePump = Boolean(adrenalineEntry);
+    const adrenalinePumpRating = adrenalineEntry ? Math.max(1, Math.min(3, Number(adrenalineEntry.rating || 1))) : 0;
+    const hasWoundMasker = allAugAndGearNames.some((x) => /wound\s*masker|damage\s*compensator/i.test(x.name));
+    const traumaEntry = allAugAndGearNames.find((x) => /trauma\s*damper/i.test(x.name));
+    const tdAnchor = anchors["ANC.CF.BIO.TRAUMA_DAMPER.WOUND_MOD_REDUCTION"];
+    const traumaDamperRating = tdAnchor?.status === "ok" && typeof tdAnchor.value === "number"
+      ? tdAnchor.value
+      : (traumaEntry ? Math.max(1, traumaEntry.rating || 1) : 0);
+    const ignoreInjAnchor = anchors["ANC.VITALITY.IGNORE_ALL_INJURY_MODIFIERS"];
+    const painOverride = c.painEditorOverride !== undefined ? c.painEditorOverride : null;
+    const painEditorActive = painOverride !== null
+      ? Boolean(painOverride && hasPainEditor)
+      : (hasPainEditor || (ignoreInjAnchor?.status === "ok" && Boolean(ignoreInjAnchor.value)));
+    const adrenalinePumpActive = hasAdrenalinePump && (painOverride !== null ? Boolean(painOverride) : true);
+    const hasAnyBio = hasBiomonitor || hasPainEditor || hasAdrenalinePump || hasWoundMasker || traumaDamperRating > 0;
+
+    if (painEditorActive && hasPainEditor) {
+      domainMods.attrAug.WIL = Number(domainMods.attrAug.WIL || 0) + 1;
+      domainMods.attrAug.INT = Number(domainMods.attrAug.INT || 0) - 1;
+    }
+    if (adrenalinePumpActive && adrenalinePumpRating > 0) {
+      domainMods.attrAug.STR = Number(domainMods.attrAug.STR || 0) + adrenalinePumpRating;
+      domainMods.attrAug.AGI = Number(domainMods.attrAug.AGI || 0) + adrenalinePumpRating;
+      domainMods.attrAug.REA = Number(domainMods.attrAug.REA || 0) + adrenalinePumpRating;
+      domainMods.attrAug.WIL = Number(domainMods.attrAug.WIL || 0) + adrenalinePumpRating;
+    }
 
     const attrs = {};
     let maxedNaturalCount = 0;
@@ -13502,31 +13566,10 @@ function resolveCareerAndReputation(c) {
     const stunMax = isAI ? 0 : (stunEnv?.status === "ok" && typeof stunEnv.value === "number" ? stunEnv.value + qualityMods.monitors.stun + domainMods.monitors.stun : null);
     const overMax = isAI ? 0 : (overEnv?.status === "ok" && typeof overEnv.value === "number" ? overEnv.value : null);
 
-    // Biomonitor & Pain Editor / Trauma Damper (BUG-P1-07)
-    const allAugAndGearNames = [
-      ...rawAugList.map((a) => ({ name: String(a?.name || a?.id || ""), rating: Number(a?.rating || 1) })),
-      ...(Array.isArray(c.gear) ? c.gear : []).map((g) => ({ name: String(g?.name || g?.id || ""), rating: Number(g?.rating || 1) }))
-    ];
-    const hasBiomonitor = allAugAndGearNames.some((x) => /biomonitor/i.test(x.name));
-    const hasPainEditor = allAugAndGearNames.some((x) => /pain\s*editor/i.test(x.name));
-    const hasAdrenalinePump = allAugAndGearNames.some((x) => /adrenaline\s*pump/i.test(x.name));
-    const hasWoundMasker = allAugAndGearNames.some((x) => /wound\s*masker|damage\s*compensator/i.test(x.name));
-    const traumaEntry = allAugAndGearNames.find((x) => /trauma\s*damper/i.test(x.name));
-    const tdAnchor = anchors["ANC.CF.BIO.TRAUMA_DAMPER.WOUND_MOD_REDUCTION"];
-    const traumaDamperRating = tdAnchor?.status === "ok" && typeof tdAnchor.value === "number"
-      ? tdAnchor.value
-      : (traumaEntry ? Math.max(1, traumaEntry.rating || 1) : 0);
-    const ignoreInjAnchor = anchors["ANC.VITALITY.IGNORE_ALL_INJURY_MODIFIERS"];
-    const painOverride = c.painEditorOverride !== undefined ? c.painEditorOverride : null;
-    const painEditorActive = painOverride !== null
-      ? Boolean(painOverride && hasPainEditor)
-      : (hasPainEditor || (ignoreInjAnchor?.status === "ok" && Boolean(ignoreInjAnchor.value)));
-    const hasAnyBio = hasBiomonitor || hasPainEditor || hasAdrenalinePump || hasWoundMasker || traumaDamperRating > 0;
-
     const rawWoundPen = anchors["ANC.VITALITY.WOUND.PENALTY"]?.status === "ok" && typeof anchors["ANC.VITALITY.WOUND.PENALTY"].value === "number"
       ? anchors["ANC.VITALITY.WOUND.PENALTY"].value
       : 0;
-    const woundPen = painEditorActive ? 0 : rawWoundPen;
+    const woundPen = (painEditorActive || adrenalinePumpActive) ? 0 : rawWoundPen;
 
     // Domänpooler beräknas efter engine.compute() med slutliga attrs, skillRatings och V2 woundPen (BUG-P1-03 & BUG-P1-04)
     const armoryData = resolveArmoryAndGear(c, attrs, limbSummaries, skillsData.skillRatings, woundPen, registry);
@@ -13553,7 +13596,8 @@ function resolveCareerAndReputation(c) {
 
     const domReaIntDelta = Number(domainMods.attrAug.REA || 0) + Number(domainMods.attrAug.INT || 0);
     const initBase = (anchors["ANC.DERIVED.INIT.PHYSICAL.BASE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.PHYSICAL.BASE"].value + domReaIntDelta : (attrs.REA.total + attrs.INT.total)) + qualityMods.initiative + domainMods.initiative;
-    const initDice = anchors["ANC.DERIVED.INIT.PHYSICAL.DICE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.PHYSICAL.DICE"].value : (1 + qualityMods.initiativeDice + domainMods.initiativeDice);
+    const rawInitDice = anchors["ANC.DERIVED.INIT.PHYSICAL.DICE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.PHYSICAL.DICE"].value : (1 + qualityMods.initiativeDice + domainMods.initiativeDice);
+    const initDice = c.edgeBlitzActive ? 5 : rawInitDice;
     const astralInitBase = anchors["ANC.DERIVED.INIT.ASTRAL.BASE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.ASTRAL.BASE"].value : (attrs.INT.total * 2);
     const astralInitDice = anchors["ANC.DERIVED.INIT.ASTRAL.DICE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.ASTRAL.DICE"].value : 2;
     const arInitBase = anchors["ANC.DERIVED.INIT.MATRIX_AR.BASE"]?.status === "ok" ? anchors["ANC.DERIVED.INIT.MATRIX_AR.BASE"].value + domReaIntDelta : initBase;
@@ -13700,17 +13744,25 @@ function resolveCareerAndReputation(c) {
       ? true
       : !prioAlloc.issues.some((i) => i.code === "PRIORITY_METATYPE_DISALLOWED");
 
+    const edgePushBonus = c.edgePushActive ? Number(attrs.EDG?.total || 0) : 0;
+    if (edgePushBonus > 0 && Array.isArray(armoryData.computedWeapons)) {
+      for (const w of armoryData.computedWeapons) {
+        if (typeof w.dicePool === "number") w.dicePool += edgePushBonus;
+        if (typeof w.attackPool === "number") w.attackPool += edgePushBonus;
+      }
+    }
+
     const computedSkillsWithPools = skillsData.computedSkills.map((sk) => {
       const attrVal = attrs[sk.attribute]?.total || 0;
       const skLower = String(sk.name || "").trim().toLowerCase();
       const qualSkillBonus = Number(qualityMods.skillBonuses[skLower] || 0) + Number(domainMods.skillBonuses[skLower] || 0);
-      const pool = Math.max(0, attrVal + sk.rating + qualSkillBonus + woundPen);
+      const pool = Math.max(0, attrVal + sk.rating + qualSkillBonus + woundPen + edgePushBonus);
       return {
         ...sk,
         qualityBonus: qualSkillBonus,
         pool,
         dicePool: pool,
-        limit: getLimitForAttr(sk.attribute, limitsObj),
+        limit: c.edgePushActive ? "Ignored" : getLimitForAttr(sk.attribute, limitsObj),
         specPool: sk.spec ? pool + 2 : pool
       };
     });
@@ -13738,7 +13790,7 @@ function resolveCareerAndReputation(c) {
 
     const defaultSkillPools = {};
     for (const attrKey of Object.keys(attrs)) {
-      defaultSkillPools[attrKey] = Math.max(0, (attrs[attrKey]?.total || 0) - 1 + woundPen);
+      defaultSkillPools[attrKey] = Math.max(0, (attrs[attrKey]?.total || 0) - 1 + woundPen + edgePushBonus);
     }
 
     const alloc = prioAlloc.allocations || {};
@@ -20414,18 +20466,53 @@ window.SR5BuilderTabs.magic_vehicles = function renderMagicVehiclesTab(state, sh
         </div>
       </div>
 
-      <!-- COL 3: VEHICLES & DRONES (380 IN DB) -->
+      <!-- COL 3: VEHICLES, DRONES & RIGGER COMMAND CONSOLE (RCC) -->
       <div class="md-card p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div>
             <span class="md-overline">Rigger 5.0 Fleet</span>
-            <h3 class="md-title">Vehicles &amp; Drones</h3>
+            <h3 class="md-title">Vehicles, Drones &amp; RCC</h3>
           </div>
           <div class="flex items-center gap-1.5">
             <button onclick="AppStore.resetSection('vehicles', 'Vehicles & Drones')" class="md-btn-outlined py-1 px-2.5 text-xs">Reset</button>
-            <button onclick="SR5OmniBuilder.openCatalog('vehicles', 'vehicles', 'Browse 380 Vehicles & Drones')" class="md-btn-filled">+ Add</button>
+            <button onclick="SR5OmniBuilder.openCatalog('vehicles', 'vehicles', 'Browse 380 Vehicles & Drones')" class="md-btn-filled">+ Add Vehicle</button>
           </div>
         </div>
+
+        <!-- RIGGER COMMAND CONSOLE (RCC) QUICK PICKER -->
+        ${(() => {
+          const allRccs = window.SR5Registry.getCollection("gear", "gears").filter(g => /rigger command console/i.test(String(g.category || "")));
+          const ownedRccs = [];
+          (state.gear || []).forEach((g, gIdx) => {
+            const gd = window.SR5Registry.getByName("gear", "gears", g.name || g.id);
+            if (gd && /rigger command console/i.test(String(gd.category || ""))) {
+              ownedRccs.push({ name: gd.name, dr: parseInt(String(gd.devicerating || gd.rating || g.rating || 3), 10) || 3, gearIdx: gIdx });
+            }
+          });
+          if (state.cyberdeck?.name) {
+            const dk = window.SR5Registry.getByName("gear", "gears", state.cyberdeck.name);
+            if (dk && /rigger command console/i.test(String(dk.category || ""))) {
+              ownedRccs.push({ name: dk.name, dr: parseInt(String(dk.devicerating || dk.rating || 3), 10) || 3, gearIdx: -1 });
+            }
+          }
+          return `
+            <div class="md-card-inner p-3.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="md-overline">Rigger Command Console (RCC)</span>
+                <select onchange="if(this.value){ SR5OmniBuilder.addRcc(this.value); this.value=''; }" class="md-select text-xs py-1 px-2 max-w-[220px]" aria-label="Add Rigger Command Console">
+                  <option value="">+ Add RCC (${allRccs.length})...</option>
+                  ${allRccs.map(r => `<option value="${esc(r.name)}">${esc(r.name)} (DR ${esc(r.devicerating || r.rating || '?')} | ${Number(r.cost || 0).toLocaleString()}&yen;)</option>`).join("")}
+                </select>
+              </div>
+              ${ownedRccs.length ? ownedRccs.map(r => `
+                <div class="flex items-center justify-between text-xs mono pt-1 border-t md-divider">
+                  <span><b style="color: var(--md-primary);">${esc(r.name)}</b> (DR ${r.dr})</span>
+                  ${r.gearIdx >= 0 ? `<button onclick="SR5OmniBuilder.removeListIndex('gear', ${r.gearIdx})" class="md-icon-btn w-6 h-6 text-xs" title="Remove RCC">X</button>` : '<span class="md-body-sm">Equipped in Deck slot</span>'}
+                </div>
+              `).join("") : '<div class="md-body-sm">No RCC owned. Select one above to enable the Play Sheet RCC console.</div>'}
+            </div>
+          `;
+        })()}
         <div class="space-y-2.5">
           ${sheet.computedVehicles.map((v, idx) => `
             <div class="md-card-inner p-3.5 flex items-start justify-between gap-3">
@@ -21509,7 +21596,7 @@ window.SR5OmniBuilder = (function() {
               { id: "skills", label: "3. Skills" },
               { id: "augs", label: "4. Augmentations" },
               { id: "gear", label: "5. Gear & Contacts" },
-              { id: "magic_vehicles", label: "6. Magic & Matrix" },
+              { id: "magic_vehicles", label: "6. Magic, Matrix & Rigging" },
               { id: "career", label: "7. Career" }
             ].map(t => `
               <button onclick="AppStore.setBuilderTab('${t.id}')" class="md-tab ${activeTab === t.id ? 'active' : ''}">${t.label}</button>
@@ -21623,6 +21710,18 @@ window.SR5OmniBuilder = (function() {
         const prevNoise = c.rccConfig?.noiseReduction;
         c.rccConfig = { ...(c.rccConfig || {}), name: dk.name, deviceRating: dr, noiseReduction: prevNoise != null ? Math.min(dr, prevNoise) : Math.ceil(dr / 2) };
       }
+    });
+  }
+  function addRcc(rccName) {
+    if (!rccName) return;
+    const item = window.SR5Registry.getByName("gear", "gears", rccName);
+    if (!item) return;
+    const dr = parseInt(String(item.devicerating || item.rating || 3), 10) || 3;
+    AppStore.update(c => {
+      c.gear = c.gear || [];
+      c.gear.push({ id: item.id || item.name, name: item.name, qty: 1, rating: dr });
+      const prevNoise = c.rccConfig?.noiseReduction;
+      c.rccConfig = { ...(c.rccConfig || {}), name: item.name, deviceRating: dr, noiseReduction: prevNoise != null ? Math.min(dr, prevNoise) : Math.ceil(dr / 2) };
     });
   }
   function openProgramCatalog() { window.SR5CatalogModal.open({ domain: "programs", collection: "programs", title: "Matrix Programs", onSelect: (item) => AppStore.update(c => { (c.programs = c.programs || []).push({ id: item.id, name: item.name, running: true }); }) }); }
@@ -22044,7 +22143,7 @@ window.SR5OmniBuilder = (function() {
     });
   }
 
-  return { render, renderSelectableControl, setName, setBuildMethod, setGameplayLevel, toggleCareerMode, setPriority, setMetatype, setTalent, setTradition, addLifestyle, removeLifestyleAt, setLifestyleAt, modLifestyleTier, modLifestyleMonthsAt, openLifestyleQualityCatalogAt, removeLifestyleQualityAt, setEssenceHole, cycleSpellForm, modKarmaToNuyen, modAttr, modSkill, setSkillSpec, modSkillGroup, addCustomKnowledge, openKnowledgeCatalog, modKnowledge, openLifeModuleCatalog, setLifeModuleVersion, openMartialArtsCatalog, addContact, setContactStat, toggleAugWireless, setWeaponAmmo, setWeaponLimb, modGearQty, toggleNativeKnowledge, openDrugCatalog, openPackCatalog, openCustomDrugModal, closeCustomDrugModal, toggleDrugComp, toggleDrugCompByIdx, setCustomDrugName, saveCustomDrug, modAmmoStock, removeAmmoStock, toggleDrugActive, modDrugQty, addMartialTech, removeMartialTech, setSinIdentity, addSinLicense, removeSinLicense, removeListIndex, openQualityCatalog, openAugCatalog, openCatalog, openMentorCatalog, openParagonCatalog, clearParagon, toggleArmorStacked, clearMentor, modInitiateGrade, openMetamagicCatalog, toggleBool, toggleSpellFetish, togglePowerWay, openArtCatalog, addTraditionSpirit, openCritterPowerCatalog, setBio, addFocus, addSpirit, selectDeck, openProgramCatalog, toggleProgramRunning, openComplexFormCatalog, modSubmersionGrade, openEchoCatalog, addSprite, lockIntoCareerMode, unlockCreateMode, addLedgerEntry, modReputation, setTalentFreeSkill, setTalentFreeGroup, modAttrKarma, modSkillKarma, toggleSkillSpecKarma, modSkillGroupKarma, modMysticPP, openBooksModal, closeBooksModal, onBookSearch, setBookPreset, toggleBookCode, setEntryTarget, modEntryRating };
+  return { render, renderSelectableControl, setName, setBuildMethod, setGameplayLevel, toggleCareerMode, setPriority, setMetatype, setTalent, setTradition, addLifestyle, removeLifestyleAt, setLifestyleAt, modLifestyleTier, modLifestyleMonthsAt, openLifestyleQualityCatalogAt, removeLifestyleQualityAt, setEssenceHole, cycleSpellForm, modKarmaToNuyen, modAttr, modSkill, setSkillSpec, modSkillGroup, addCustomKnowledge, openKnowledgeCatalog, modKnowledge, openLifeModuleCatalog, setLifeModuleVersion, openMartialArtsCatalog, addContact, setContactStat, toggleAugWireless, setWeaponAmmo, setWeaponLimb, modGearQty, toggleNativeKnowledge, openDrugCatalog, openPackCatalog, openCustomDrugModal, closeCustomDrugModal, toggleDrugComp, toggleDrugCompByIdx, setCustomDrugName, saveCustomDrug, modAmmoStock, removeAmmoStock, toggleDrugActive, modDrugQty, addMartialTech, removeMartialTech, setSinIdentity, addSinLicense, removeSinLicense, removeListIndex, openQualityCatalog, openAugCatalog, openCatalog, openMentorCatalog, openParagonCatalog, clearParagon, toggleArmorStacked, clearMentor, modInitiateGrade, openMetamagicCatalog, toggleBool, toggleSpellFetish, togglePowerWay, openArtCatalog, addTraditionSpirit, openCritterPowerCatalog, setBio, addFocus, addSpirit, selectDeck, addRcc, openProgramCatalog, toggleProgramRunning, openComplexFormCatalog, modSubmersionGrade, openEchoCatalog, addSprite, lockIntoCareerMode, unlockCreateMode, addLedgerEntry, modReputation, setTalentFreeSkill, setTalentFreeGroup, modAttrKarma, modSkillKarma, toggleSkillSpecKarma, modSkillGroupKarma, modMysticPP, openBooksModal, closeBooksModal, onBookSearch, setBookPreset, toggleBookCode, setEntryTarget, modEntryRating };
 })();
 
 </script>
@@ -29081,8 +29180,26 @@ window.SR5RiggerConsole = (function() {
     const sk = sh.skillRatings || {};
     const wound = Number(sh.derived?.woundPenalty || 0);
     const rigRating = Number(sh.controlRigRating || 0);
-    const rccDR = Number(st.rccConfig?.deviceRating || 5);
-    const rccNR = Math.min(rccDR, Math.max(0, Number(st.rccConfig?.noiseReduction ?? Math.ceil(rccDR / 2))));
+    let detectedRcc = null;
+    if (window.SR5Registry?.getByName) {
+      if (st.cyberdeck?.name) {
+        const dk = window.SR5Registry.getByName("gear", "gears", st.cyberdeck.name);
+        if (dk && /rigger command console/i.test(String(dk.category || ""))) {
+          detectedRcc = { name: dk.name, dr: parseInt(String(dk.devicerating || dk.rating || 3), 10) || 3 };
+        }
+      }
+      if (!detectedRcc) {
+        for (const g of (st.gear || [])) {
+          const gd = window.SR5Registry.getByName("gear", "gears", g.name || g.id);
+          if (gd && /rigger command console/i.test(String(gd.category || ""))) {
+            detectedRcc = { name: gd.name, dr: parseInt(String(gd.devicerating || gd.rating || g.rating || 3), 10) || 3 };
+            break;
+          }
+        }
+      }
+    }
+    const rccDR = detectedRcc ? detectedRcc.dr : 0;
+    const rccNR = detectedRcc ? Math.min(rccDR, Math.max(0, Number(st.rccConfig?.noiseReduction ?? Math.ceil(rccDR / 2)))) : 0;
     const maxSharedSlots = Math.max(0, rccDR - rccNR);
     const usedSharedSlots = rc.sharedAutosofts.length;
     const overSlots = usedSharedSlots > maxSharedSlots;
@@ -29134,8 +29251,8 @@ window.SR5RiggerConsole = (function() {
             </div>
           </button>
           <div class="flex flex-wrap items-center gap-1.5 mono text-xs shrink-0">
-            <span class="md-badge-primary px-2.5 py-0.5 font-bold">RCC DR ${rccDR}</span>
-            <span class="${overSlots ? 'md-badge-error' : 'md-badge-secondary'} px-2.5 py-0.5 font-bold">Softs ${usedSharedSlots}/${maxSharedSlots}</span>
+            <span class="${detectedRcc ? 'md-badge-primary' : 'md-badge-secondary'} px-2.5 py-0.5 font-bold">${detectedRcc ? `RCC DR ${rccDR}` : 'No RCC'}</span>
+            ${detectedRcc ? `<span class="${overSlots ? 'md-badge-error' : 'md-badge-secondary'} px-2.5 py-0.5 font-bold">Softs ${usedSharedSlots}/${maxSharedSlots}</span>` : ''}
           </div>
         </div>
 
@@ -29385,19 +29502,28 @@ window.SR5PlayPanels = window.SR5PlayPanels || {};
               }
             }
           }
-          const rccName = state.rccConfig?.name || detectedRcc?.name || "";
-          const rccDR = Number(state.rccConfig?.deviceRating || detectedRcc?.dr || 5);
+          const escR = window.escHtml || (s => String(s ?? ""));
+          if (!detectedRcc) {
+            return `
+              <div class="md-card-inner p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <span class="md-overline block">Rigger Command Console (RCC)</span>
+                  <div class="md-body-sm mt-0.5">No RCC equipped. Purchase an RCC in Builder &rarr; 6. Magic, Matrix &amp; Rigging to unlock Noise Reduction &amp; Autosoft Sharing.</div>
+                </div>
+                <span class="md-badge-secondary px-2.5 py-0.5 mono font-semibold">No RCC</span>
+              </div>
+            `;
+          }
+          const rccName = detectedRcc.name;
+          const rccDR = detectedRcc.dr;
           const noiseRed = Math.min(rccDR, Math.max(0, Number(state.rccConfig?.noiseReduction ?? Math.ceil(rccDR / 2))));
           const sharing = rccDR - noiseRed;
-          const escR = window.escHtml || (s => String(s ?? ""));
           return `
             <div class="md-card-inner p-3.5 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs mono">
                 <div class="flex items-center gap-2">
-                  <span class="md-overline">${rccName ? `RCC: ${escR(rccName)}` : 'RCC Device Rating:'}</span>
-                  <button onclick="SR5AdaptivePlaySheet.modRccDR(-1)" class="md-icon-btn w-6 h-6">-</button>
+                  <span class="md-overline">RCC: ${escR(rccName)}</span>
                   <b class="text-sm" style="color: var(--md-primary);">DR ${rccDR}</b>
-                  <button onclick="SR5AdaptivePlaySheet.modRccDR(1)" class="md-icon-btn w-6 h-6">+</button>
                 </div>
                 <div class="flex gap-2">
                   <span id="sheet-rcc-noise-badge" data-rcc-dr="${rccDR}" class="md-badge-primary px-2.5 py-0.5 font-semibold">Noise Red: -${noiseRed}</span>

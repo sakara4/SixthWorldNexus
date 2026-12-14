@@ -249,7 +249,7 @@ window.SR5OmniBuilder = (function() {
               { id: "skills", label: "3. Skills" },
               { id: "augs", label: "4. Augmentations" },
               { id: "gear", label: "5. Gear & Contacts" },
-              { id: "magic_vehicles", label: "6. Magic & Matrix" },
+              { id: "magic_vehicles", label: "6. Magic, Matrix & Rigging" },
               { id: "career", label: "7. Career" }
             ].map(t => `
               <button onclick="AppStore.setBuilderTab('${t.id}')" class="md-tab ${activeTab === t.id ? 'active' : ''}">${t.label}</button>
@@ -363,6 +363,18 @@ window.SR5OmniBuilder = (function() {
         const prevNoise = c.rccConfig?.noiseReduction;
         c.rccConfig = { ...(c.rccConfig || {}), name: dk.name, deviceRating: dr, noiseReduction: prevNoise != null ? Math.min(dr, prevNoise) : Math.ceil(dr / 2) };
       }
+    });
+  }
+  function addRcc(rccName) {
+    if (!rccName) return;
+    const item = window.SR5Registry.getByName("gear", "gears", rccName);
+    if (!item) return;
+    const dr = parseInt(String(item.devicerating || item.rating || 3), 10) || 3;
+    AppStore.update(c => {
+      c.gear = c.gear || [];
+      c.gear.push({ id: item.id || item.name, name: item.name, qty: 1, rating: dr });
+      const prevNoise = c.rccConfig?.noiseReduction;
+      c.rccConfig = { ...(c.rccConfig || {}), name: item.name, deviceRating: dr, noiseReduction: prevNoise != null ? Math.min(dr, prevNoise) : Math.ceil(dr / 2) };
     });
   }
   function openProgramCatalog() { window.SR5CatalogModal.open({ domain: "programs", collection: "programs", title: "Matrix Programs", onSelect: (item) => AppStore.update(c => { (c.programs = c.programs || []).push({ id: item.id, name: item.name, running: true }); }) }); }
@@ -784,5 +796,5 @@ window.SR5OmniBuilder = (function() {
     });
   }
 
-  return { render, renderSelectableControl, setName, setBuildMethod, setGameplayLevel, toggleCareerMode, setPriority, setMetatype, setTalent, setTradition, addLifestyle, removeLifestyleAt, setLifestyleAt, modLifestyleTier, modLifestyleMonthsAt, openLifestyleQualityCatalogAt, removeLifestyleQualityAt, setEssenceHole, cycleSpellForm, modKarmaToNuyen, modAttr, modSkill, setSkillSpec, modSkillGroup, addCustomKnowledge, openKnowledgeCatalog, modKnowledge, openLifeModuleCatalog, setLifeModuleVersion, openMartialArtsCatalog, addContact, setContactStat, toggleAugWireless, setWeaponAmmo, setWeaponLimb, modGearQty, toggleNativeKnowledge, openDrugCatalog, openPackCatalog, openCustomDrugModal, closeCustomDrugModal, toggleDrugComp, toggleDrugCompByIdx, setCustomDrugName, saveCustomDrug, modAmmoStock, removeAmmoStock, toggleDrugActive, modDrugQty, addMartialTech, removeMartialTech, setSinIdentity, addSinLicense, removeSinLicense, removeListIndex, openQualityCatalog, openAugCatalog, openCatalog, openMentorCatalog, openParagonCatalog, clearParagon, toggleArmorStacked, clearMentor, modInitiateGrade, openMetamagicCatalog, toggleBool, toggleSpellFetish, togglePowerWay, openArtCatalog, addTraditionSpirit, openCritterPowerCatalog, setBio, addFocus, addSpirit, selectDeck, openProgramCatalog, toggleProgramRunning, openComplexFormCatalog, modSubmersionGrade, openEchoCatalog, addSprite, lockIntoCareerMode, unlockCreateMode, addLedgerEntry, modReputation, setTalentFreeSkill, setTalentFreeGroup, modAttrKarma, modSkillKarma, toggleSkillSpecKarma, modSkillGroupKarma, modMysticPP, openBooksModal, closeBooksModal, onBookSearch, setBookPreset, toggleBookCode, setEntryTarget, modEntryRating };
+  return { render, renderSelectableControl, setName, setBuildMethod, setGameplayLevel, toggleCareerMode, setPriority, setMetatype, setTalent, setTradition, addLifestyle, removeLifestyleAt, setLifestyleAt, modLifestyleTier, modLifestyleMonthsAt, openLifestyleQualityCatalogAt, removeLifestyleQualityAt, setEssenceHole, cycleSpellForm, modKarmaToNuyen, modAttr, modSkill, setSkillSpec, modSkillGroup, addCustomKnowledge, openKnowledgeCatalog, modKnowledge, openLifeModuleCatalog, setLifeModuleVersion, openMartialArtsCatalog, addContact, setContactStat, toggleAugWireless, setWeaponAmmo, setWeaponLimb, modGearQty, toggleNativeKnowledge, openDrugCatalog, openPackCatalog, openCustomDrugModal, closeCustomDrugModal, toggleDrugComp, toggleDrugCompByIdx, setCustomDrugName, saveCustomDrug, modAmmoStock, removeAmmoStock, toggleDrugActive, modDrugQty, addMartialTech, removeMartialTech, setSinIdentity, addSinLicense, removeSinLicense, removeListIndex, openQualityCatalog, openAugCatalog, openCatalog, openMentorCatalog, openParagonCatalog, clearParagon, toggleArmorStacked, clearMentor, modInitiateGrade, openMetamagicCatalog, toggleBool, toggleSpellFetish, togglePowerWay, openArtCatalog, addTraditionSpirit, openCritterPowerCatalog, setBio, addFocus, addSpirit, selectDeck, addRcc, openProgramCatalog, toggleProgramRunning, openComplexFormCatalog, modSubmersionGrade, openEchoCatalog, addSprite, lockIntoCareerMode, unlockCreateMode, addLedgerEntry, modReputation, setTalentFreeSkill, setTalentFreeGroup, modAttrKarma, modSkillKarma, toggleSkillSpecKarma, modSkillGroupKarma, modMysticPP, openBooksModal, closeBooksModal, onBookSearch, setBookPreset, toggleBookCode, setEntryTarget, modEntryRating };
 })();

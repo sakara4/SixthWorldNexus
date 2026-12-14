@@ -298,18 +298,53 @@ window.SR5BuilderTabs.magic_vehicles = function renderMagicVehiclesTab(state, sh
         </div>
       </div>
 
-      <!-- COL 3: VEHICLES & DRONES (380 IN DB) -->
+      <!-- COL 3: VEHICLES, DRONES & RIGGER COMMAND CONSOLE (RCC) -->
       <div class="md-card p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div>
             <span class="md-overline">Rigger 5.0 Fleet</span>
-            <h3 class="md-title">Vehicles &amp; Drones</h3>
+            <h3 class="md-title">Vehicles, Drones &amp; RCC</h3>
           </div>
           <div class="flex items-center gap-1.5">
             <button onclick="AppStore.resetSection('vehicles', 'Vehicles & Drones')" class="md-btn-outlined py-1 px-2.5 text-xs">Reset</button>
-            <button onclick="SR5OmniBuilder.openCatalog('vehicles', 'vehicles', 'Browse 380 Vehicles & Drones')" class="md-btn-filled">+ Add</button>
+            <button onclick="SR5OmniBuilder.openCatalog('vehicles', 'vehicles', 'Browse 380 Vehicles & Drones')" class="md-btn-filled">+ Add Vehicle</button>
           </div>
         </div>
+
+        <!-- RIGGER COMMAND CONSOLE (RCC) QUICK PICKER -->
+        ${(() => {
+          const allRccs = window.SR5Registry.getCollection("gear", "gears").filter(g => /rigger command console/i.test(String(g.category || "")));
+          const ownedRccs = [];
+          (state.gear || []).forEach((g, gIdx) => {
+            const gd = window.SR5Registry.getByName("gear", "gears", g.name || g.id);
+            if (gd && /rigger command console/i.test(String(gd.category || ""))) {
+              ownedRccs.push({ name: gd.name, dr: parseInt(String(gd.devicerating || gd.rating || g.rating || 3), 10) || 3, gearIdx: gIdx });
+            }
+          });
+          if (state.cyberdeck?.name) {
+            const dk = window.SR5Registry.getByName("gear", "gears", state.cyberdeck.name);
+            if (dk && /rigger command console/i.test(String(dk.category || ""))) {
+              ownedRccs.push({ name: dk.name, dr: parseInt(String(dk.devicerating || dk.rating || 3), 10) || 3, gearIdx: -1 });
+            }
+          }
+          return `
+            <div class="md-card-inner p-3.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="md-overline">Rigger Command Console (RCC)</span>
+                <select onchange="if(this.value){ SR5OmniBuilder.addRcc(this.value); this.value=''; }" class="md-select text-xs py-1 px-2 max-w-[220px]" aria-label="Add Rigger Command Console">
+                  <option value="">+ Add RCC (${allRccs.length})...</option>
+                  ${allRccs.map(r => `<option value="${esc(r.name)}">${esc(r.name)} (DR ${esc(r.devicerating || r.rating || '?')} | ${Number(r.cost || 0).toLocaleString()}&yen;)</option>`).join("")}
+                </select>
+              </div>
+              ${ownedRccs.length ? ownedRccs.map(r => `
+                <div class="flex items-center justify-between text-xs mono pt-1 border-t md-divider">
+                  <span><b style="color: var(--md-primary);">${esc(r.name)}</b> (DR ${r.dr})</span>
+                  ${r.gearIdx >= 0 ? `<button onclick="SR5OmniBuilder.removeListIndex('gear', ${r.gearIdx})" class="md-icon-btn w-6 h-6 text-xs" title="Remove RCC">X</button>` : '<span class="md-body-sm">Equipped in Deck slot</span>'}
+                </div>
+              `).join("") : '<div class="md-body-sm">No RCC owned. Select one above to enable the Play Sheet RCC console.</div>'}
+            </div>
+          `;
+        })()}
         <div class="space-y-2.5">
           ${sheet.computedVehicles.map((v, idx) => `
             <div class="md-card-inner p-3.5 flex items-start justify-between gap-3">
