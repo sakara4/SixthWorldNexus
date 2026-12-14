@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "PROF-PILOT-RAW-UNRESOLVED",
+  "name": "Pilot RAW Unresolved (Core + Chrome Flesh utan konfliktval)",
+  "mode": "test_raw",
+  "enabledBooks": [
+    { "bookId": "sr5_core", "errataLevel": "latest_verified" },
+    { "bookId": "chrome_flesh", "errataLevel": "latest_verified" }
+  ],
+  "missingBookPolicy": "strict_block",
+  "conflictSelections": {},
+  "houseRules": []
+}

@@ -1,0 +1,475 @@
+{
+  "schemaVersion": "1.1",
+  "domain": "essence",
+  "anchors": [
+    {
+      "anchorId": "ANC.ESS",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 1,
+      "baseSource": {
+        "kind": "group_root"
+      },
+      "valueKind": "none",
+      "precisionScale": 1,
+      "allowedOperations": [],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": null,
+        "statePath": "derived.essence",
+        "consumers": []
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "augmentation",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "ordered_history",
+      "phase": 2,
+      "baseSource": {
+        "kind": "direct",
+        "factKey": "self.baseEssenceCost"
+      },
+      "valueKind": "fixed_decimal",
+      "precisionScale": 10000,
+      "allowedOperations": [
+        "multiply",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "floor",
+        "step": 0.01
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.augmentations[].essenceCost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute",
+          "ui/components/AnchorValueBadge.js#mountAnchorBadge"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.TOTAL_LOSS",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 3,
+      "baseSource": {
+        "kind": "aggregate",
+        "op": "sum",
+        "childAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST"
+      },
+      "valueKind": "fixed_decimal",
+      "precisionScale": 10000,
+      "allowedOperations": [
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 0.0001
+      },
+      "bounds": {
+        "min": 0,
+        "max": 60000
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.essence.totalLoss",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.REMAINING",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 4,
+      "baseSource": {
+        "kind": "formula",
+        "expr": {
+          "sub": [
+            {
+              "fact": "character.essence.baseScaled"
+            },
+            {
+              "anchor": "ANC.ESS.TOTAL_LOSS"
+            }
+          ]
+        }
+      },
+      "valueKind": "fixed_decimal",
+      "precisionScale": 10000,
+      "allowedOperations": [
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 0.0001
+      },
+      "bounds": {
+        "min": 0,
+        "max": 60000
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.essence.remaining",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute",
+          "engine/core/budget_validator.js#validateLifecycle",
+          "ui/components/AnchorValueBadge.js#renderEssence"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.WHOLE_POINTS_LOST",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 4,
+      "baseSource": {
+        "kind": "formula",
+        "expr": {
+          "ceilDiv": [
+            {
+              "anchor": "ANC.ESS.TOTAL_LOSS"
+            },
+            10000
+          ]
+        }
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": 6
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.essence.wholePointsLost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.ROUNDED_UP_FOR_SOCIAL",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 5,
+      "baseSource": {
+        "kind": "formula",
+        "expr": {
+          "ceilDiv": [
+            {
+              "anchor": "ANC.ESS.REMAINING"
+            },
+            10000
+          ]
+        }
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": 6
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.essence.roundedUpForSocial",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.GAMMA_AVAIL_MOD",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 2,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.essence.gammaAvailMod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.GAMMA_COST_MULT_PCT",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 2,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.essence.gammaCostMultPct",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.AUGMENTATION.BUNDLE_COST",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 2,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "fixed_decimal",
+      "precisionScale": 10000,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "floor",
+        "step": 0.01
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.essence.bundleCost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.PROTOTYPE_TRANSHUMAN.FREE_BIOWARE",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 3,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "fixed_decimal",
+      "precisionScale": 10000,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": 60000
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.essence.prototypeTranshumanFreeBioware",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.UPGRADE_NET_LOSS",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 4,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "fixed_decimal",
+      "precisionScale": 10000,
+      "allowedOperations": [
+        "base",
+        "substitute_component",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": 60000
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.essence.upgradeNetLoss",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.REVITALIZATION.RESTORED",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 4,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "fixed_decimal",
+      "precisionScale": 10000,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": 60000
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.essence.revitalizationRestored",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.ESS.GENETECH.PERMANENT_LOSS_RETAINED",
+      "parentAnchorId": "ANC.ESS",
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 4,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "fixed_decimal",
+      "precisionScale": 10000,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": 60000
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.essence.genetechPermanentLossRetained",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    }
+  ]
+}

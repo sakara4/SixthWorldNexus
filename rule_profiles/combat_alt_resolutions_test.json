@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "PROF-COMBAT-ALT-TEST",
+  "name": "Stridsprofil Alternativa Konfliktval (Core + Chrome Flesh)",
+  "mode": "campaign",
+  "enabledBooks": [
+    {
+      "bookId": "sr5_core",
+      "errataLevel": "latest_verified"
+    },
+    {
+      "bookId": "chrome_flesh",
+      "errataLevel": "latest_verified"
+    }
+  ],
+  "missingBookPolicy": "allow_with_warning",
+  "conflictSelections": {
+    "CFL-COM-MULTI-ATTACK-DEFENSE": {
+      "optionId": "opt_full_mode_penalty",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: fullt eldgivningsavdrag mot varje mål."
+    },
+    "CFL-COM-CHUNKY-SALSA": {
+      "optionId": "opt_half_additional_waves",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: halverade studsvågor."
+    },
+    "CFL-CYB-LIMB-ATTRIBUTES": {
+      "optionId": "opt_6_parts_average",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: 6-delars helkroppssnitt inkl. torso/skalle."
+    },
+    "CFL-ARM-CUSTOM-FIT-STACK": {
+      "optionId": "opt_full_accessory_with_encumbrance",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: full '+'-tillbehörsbonus över STR mot belastning."
+    },
+    "CFL-MAG-FORCE1-REAGENTS-SUSTAIN": {
+      "optionId": "opt_effective_limit_blocks_free_sustain",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: reagenshöjd Limit över Rating ger -2 sustaining-avdrag."
+    },
+    "CFL-RIG-GUNNERY-ATTRIBUTE": {
+      "optionId": "opt_agility_control_device",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: Gunnery + Agility vid Control Device / fjärrstyrning (s. 238)."
+    },
+    "CFL-MTX-PAN-DIRECT-NOISE": {
+      "optionId": "opt_host_wan_zero_distance_only",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: Host WAN nollställer enbart avståndsbrus, situationsbrus kvarstår (s. 267)."
+    },
+    "CFL-RIG-HOTSIM-BONUS": {
+      "optionId": "opt_hotsim_plus_1_rigging_raw",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: bokstavlig +1 Hot-Sim-bonus vid rigging (s. 266)."
+    },
+    "CFL-MTX-SUBMERSION-KARMA-COST": {
+      "optionId": "opt_submersion_raw_printed",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: bokstavlig tryckt SR5 Core s. 257 (10 x (Grade x 3))."
+    },
+    "CFL-COM-BOW-DAMAGE-RATING": {
+      "optionId": "opt_bow_min_bow_arrow_only",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: bågskada använder enbart min(Bow, Arrow) (s. 184)."
+    },
+    "CFL-SOC-TROLL-LIFESTYLE-COST": {
+      "optionId": "opt_troll_lifestyle_150_p96",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: SR5 Core s. 96 (150 % Lifestyle-kostnad för troll)."
+    },
+    "CFL-ESS-HOLE-UPGRADE": {
+      "optionId": "opt_strict_no_hole_reuse_core_raw",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för alternativt konfliktval: strikt SR5 Core RAW utan återanvändbart Essence-hål."
+    },
+    "CFL-SKL-SKILL-GROUP-TRAINING-TIME": {
+      "optionId": "opt_text_1_month",
+      "decidedAt": "2026-12-02",
+      "note": "Testprofil för alternativt konfliktval: SR5 Core s. 105 löptext ([new Rating] x 1 månad = 4 veckor)."
+    },
+    "CFL-COM-BLIND-FIRE-CONCEALED-DEFENSE": {
+      "optionId": "opt_unaware_no_defense_p197",
+      "decidedAt": "2026-12-02",
+      "note": "Alternativt konfliktval: SR5 Core s. 197 — helt dold försvarare räknas som omedveten (0 försvar)."
+    }
+  },
+  "houseRules": []
+}

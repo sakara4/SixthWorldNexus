@@ -1,0 +1,5493 @@
+{
+  "schemaVersion": "1.0",
+  "domain": "attributes",
+  "rules": [
+    {
+      "ruleId": "RUL-ATTR-CORE-ELF-AGI-MAX",
+      "title": "Elf Metatype Agility Natural Maximum (7)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-ELF",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "elf"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AGI.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": 1,
+        "stackingGroup": "metatype_agi_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-ELF"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-TROLL-BOD-MAX",
+      "title": "Troll Metatype Body Natural Maximum (10)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-TROLL",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "troll"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.BOD.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": 4,
+        "stackingGroup": "metatype_bod_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-TROLL"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-HUMAN-EDG-START-AND-MAX",
+      "title": "Human Metatype Starting Edge (2) & Max (7)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-HUMAN-EDG",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "human"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.EDG.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": 1,
+        "stackingGroup": "metatype_edg_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-HUMAN-EDG"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-JAMES-EDG-SPENT",
+      "title": "Special Attribute Points Raise Starting Edge (James Example)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-JAMES-EDG",
+          "bookId": "sr5_core",
+          "page": 67,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.edge.spent"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.attributes.edge.spent"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.EDG.CURRENT",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.edge.spent"
+        },
+        "stackingGroup": "edge_spent_points",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-JAMES-EDG"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-SPENT-POINTS-AGI",
+      "title": "Attribute Points Raise Natural Agility (1 Point per +1 Rating)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATTR-SPENT",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.agility.spent"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.attributes.agility.spent"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AGI.NATURAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.agility.spent"
+        },
+        "stackingGroup": "agi_spent_points",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATTR-SPENT"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-AUG-BONUS-AGI",
+      "title": "Agility Augmentation Bonus (Clamped at +4 Cap)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-AUG-CAP-4",
+          "bookId": "sr5_core",
+          "page": 94,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.agility.augBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "neq": [
+            {
+              "fact": "character.attributes.agility.augBonus"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.AGI",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.agility.augBonus"
+        },
+        "stackingGroup": "agi_aug_bonus",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-AUG-CAP-4"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-SPENT-POINTS-BOD",
+      "title": "Attribute Points Raise Natural BOD (1 Point per +1 Rating)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATTR-SPENT",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.body.spent"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.attributes.body.spent"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.BOD.NATURAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.body.spent"
+        },
+        "stackingGroup": "bod_spent_points",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATTR-SPENT"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-AUG-BONUS-BOD",
+      "title": "BOD Augmentation Bonus (Clamped at +4 Cap)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-AUG-CAP-4",
+          "bookId": "sr5_core",
+          "page": 94,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.body.augBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "neq": [
+            {
+              "fact": "character.attributes.body.augBonus"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.BOD",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.body.augBonus"
+        },
+        "stackingGroup": "bod_aug_bonus",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-AUG-CAP-4"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-SPENT-POINTS-REA",
+      "title": "Attribute Points Raise Natural REA (1 Point per +1 Rating)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATTR-SPENT",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.reaction.spent"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.attributes.reaction.spent"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.REA.NATURAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.reaction.spent"
+        },
+        "stackingGroup": "rea_spent_points",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATTR-SPENT"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-SPENT-POINTS-STR",
+      "title": "Attribute Points Raise Natural STR (1 Point per +1 Rating)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATTR-SPENT",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.strength.spent"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.attributes.strength.spent"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.STR.NATURAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.strength.spent"
+        },
+        "stackingGroup": "str_spent_points",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATTR-SPENT"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-AUG-BONUS-STR",
+      "title": "STR Augmentation Bonus (Clamped at +4 Cap)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-AUG-CAP-4",
+          "bookId": "sr5_core",
+          "page": 94,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.strength.augBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "neq": [
+            {
+              "fact": "character.attributes.strength.augBonus"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.STR",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.strength.augBonus"
+        },
+        "stackingGroup": "str_aug_bonus",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-AUG-CAP-4"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-SPENT-POINTS-WIL",
+      "title": "Attribute Points Raise Natural WIL (1 Point per +1 Rating)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATTR-SPENT",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.willpower.spent"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.attributes.willpower.spent"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.WIL.NATURAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.willpower.spent"
+        },
+        "stackingGroup": "wil_spent_points",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATTR-SPENT"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-AUG-BONUS-WIL",
+      "title": "WIL Augmentation Bonus (Clamped at +4 Cap)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-AUG-CAP-4",
+          "bookId": "sr5_core",
+          "page": 94,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.willpower.augBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "neq": [
+            {
+              "fact": "character.attributes.willpower.augBonus"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.WIL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.willpower.augBonus"
+        },
+        "stackingGroup": "wil_aug_bonus",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-AUG-CAP-4"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-SPENT-POINTS-LOG",
+      "title": "Attribute Points Raise Natural LOG (1 Point per +1 Rating)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATTR-SPENT",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.logic.spent"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.attributes.logic.spent"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.LOG.NATURAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.logic.spent"
+        },
+        "stackingGroup": "log_spent_points",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATTR-SPENT"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-AUG-BONUS-LOG",
+      "title": "LOG Augmentation Bonus (Clamped at +4 Cap)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-AUG-CAP-4",
+          "bookId": "sr5_core",
+          "page": 94,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.logic.augBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "neq": [
+            {
+              "fact": "character.attributes.logic.augBonus"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.LOG",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.logic.augBonus"
+        },
+        "stackingGroup": "log_aug_bonus",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-AUG-CAP-4"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-SPENT-POINTS-INT",
+      "title": "Attribute Points Raise Natural INT (1 Point per +1 Rating)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATTR-SPENT",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.intuition.spent"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.attributes.intuition.spent"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.INT.NATURAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.intuition.spent"
+        },
+        "stackingGroup": "int_spent_points",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATTR-SPENT"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-AUG-BONUS-INT",
+      "title": "INT Augmentation Bonus (Clamped at +4 Cap)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-AUG-CAP-4",
+          "bookId": "sr5_core",
+          "page": 94,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.intuition.augBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "neq": [
+            {
+              "fact": "character.attributes.intuition.augBonus"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.INT",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.intuition.augBonus"
+        },
+        "stackingGroup": "int_aug_bonus",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-AUG-CAP-4"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-SPENT-POINTS-CHA",
+      "title": "Attribute Points Raise Natural CHA (1 Point per +1 Rating)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATTR-SPENT",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.charisma.spent"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.attributes.charisma.spent"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.CHA.NATURAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.charisma.spent"
+        },
+        "stackingGroup": "cha_spent_points",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATTR-SPENT"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-AUG-BONUS-CHA",
+      "title": "CHA Augmentation Bonus (Clamped at +4 Cap)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-AUG-CAP-4",
+          "bookId": "sr5_core",
+          "page": 94,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.charisma.augBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "neq": [
+            {
+              "fact": "character.attributes.charisma.augBonus"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.CHA",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.attributes.charisma.augBonus"
+        },
+        "stackingGroup": "cha_aug_bonus",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-AUG-CAP-4"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-TROLL-STR-MAX",
+      "title": "Troll Metatype Strength Natural Maximum (10)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-TROLL",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "troll"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.STR.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": 4,
+        "stackingGroup": "metatype_anc.attr.str.natural_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-TROLL"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-TROLL-CHA-MAX",
+      "title": "Troll Metatype Charisma Natural Maximum (4)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-TROLL-CHA",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "troll"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.CHA.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": -2,
+        "stackingGroup": "metatype_anc.attr.cha.natural_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-TROLL-CHA"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-ELF-CHA-MAX",
+      "title": "Elf Metatype Charisma Natural Maximum (8)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-ELF-CHA",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "elf"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.CHA.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": 2,
+        "stackingGroup": "metatype_anc.attr.cha.natural_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-ELF-CHA"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-DWARF-WIL-MAX",
+      "title": "Dwarf Metatype Willpower Natural Maximum (7)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-DWARF",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "dwarf"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.WIL.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": 1,
+        "stackingGroup": "metatype_anc.attr.wil.natural_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-DWARF"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-MBW-REA",
+      "title": "[Live Core] Move-by-Wire -> ANC.ATTR.AUG_BONUS.REA (+Rating)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-MBW-STATS",
+          "bookId": "chrome_flesh",
+          "page": 104,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "min": 1,
+          "max": 3,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        },
+        "stackingGroup": "cf_mbw_rea_aug",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-MBW-STATS"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-CEREBELLUM-INT",
+      "title": "[Live Core] Cerebellum Booster -> ANC.ATTR.AUG_BONUS.INT (+Rating)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-CEREBELLUM",
+          "bookId": "chrome_flesh",
+          "page": 142,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "min": 1,
+          "max": 2,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.INT",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        },
+        "stackingGroup": "rul-cf-wire-cerebellum-int_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-CEREBELLUM"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-REDLINER-STR",
+      "title": "[Live Core] Redliner -> ANC.ATTR.AUG_BONUS.STR (+1 per 2 full limbs, max +2)",
+      "domain": "qualities",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-QUAL-REDLINER-ATTR",
+          "bookId": "chrome_flesh",
+          "page": 72,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "fullLimbCount": {
+          "type": "integer",
+          "min": 2,
+          "max": 6,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.fullLimbCount"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.fullLimbCount"
+                },
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.STR",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "min": [
+            2,
+            {
+              "floorDiv": [
+                {
+                  "fact": "instance.params.fullLimbCount"
+                },
+                2
+              ]
+            }
+          ]
+        },
+        "stackingGroup": "rul-cf-wire-redliner-str_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-QUAL-REDLINER-ATTR"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-REDLINER-AGI",
+      "title": "[Live Core] Redliner -> ANC.ATTR.AUG_BONUS.AGI (+1 per 2 full limbs, max +2)",
+      "domain": "qualities",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-QUAL-REDLINER-ATTR",
+          "bookId": "chrome_flesh",
+          "page": 72,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "fullLimbCount": {
+          "type": "integer",
+          "min": 2,
+          "max": 6,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.fullLimbCount"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.fullLimbCount"
+                },
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.AGI",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "min": [
+            2,
+            {
+              "floorDiv": [
+                {
+                  "fact": "instance.params.fullLimbCount"
+                },
+                2
+              ]
+            }
+          ]
+        },
+        "stackingGroup": "rul-cf-wire-redliner-agi_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-QUAL-REDLINER-ATTR"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-CYBER-SINGULARITY-WIL",
+      "title": "[Live Core] Cyber Singularity Seeker -> ANC.ATTR.AUG_BONUS.WIL (+1 per 2 full limbs, max +2)",
+      "domain": "qualities",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-QUAL-SINGULARITY",
+          "bookId": "chrome_flesh",
+          "page": 71,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "fullLimbCount": {
+          "type": "integer",
+          "min": 2,
+          "max": 6,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.fullLimbCount"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.fullLimbCount"
+                },
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.WIL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "min": [
+            2,
+            {
+              "floorDiv": [
+                {
+                  "fact": "instance.params.fullLimbCount"
+                },
+                2
+              ]
+            }
+          ]
+        },
+        "stackingGroup": "rul-cf-wire-cyber-singularity-wil_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-QUAL-SINGULARITY"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-MYOSTATIN-STR",
+      "title": "[Live Core] Myostatin Inhibitor -> ANC.ATTR.AUG_BONUS.STR (+1)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GENE-MYOSTATIN",
+          "bookId": "chrome_flesh",
+          "page": 195,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.STR",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-cf-wire-myostatin-str_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-GENE-MYOSTATIN"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-GENETIC-OPT-AGI-MAX",
+      "title": "[Live Core] Genetic Optimization (Agility) -> ANC.ATTR.AGI.NATURAL_MAX (+1)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GENE-OPT",
+          "bookId": "chrome_flesh",
+          "page": 193,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AGI.NATURAL_MAX",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-cf-wire-genetic-opt-agi-max_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-GENE-OPT"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-GENETIC-OPT-INT-MAX",
+      "title": "[Live Core] Genetic Optimization (Intuition) -> ANC.ATTR.INT.NATURAL_MAX (+1)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GENE-OPT",
+          "bookId": "chrome_flesh",
+          "page": 193,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.INT.NATURAL_MAX",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-cf-wire-genetic-opt-int-max_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-GENE-OPT"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-GENETIC-OPT-STR-MAX",
+      "title": "[Live Core] Genetic Optimization (Strength) -> ANC.ATTR.STR.NATURAL_MAX (+1)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GENE-OPT",
+          "bookId": "chrome_flesh",
+          "page": 193,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.STR.NATURAL_MAX",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-cf-wire-genetic-opt-str-max_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-GENE-OPT"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-TROLL-REDUCTION-CHA-MAX",
+      "title": "[Live Core] Troll Reduction -> ANC.ATTR.CHA.NATURAL_MAX (+Rating)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-TROLL-RED",
+          "bookId": "chrome_flesh",
+          "page": 132,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "min": 1,
+          "max": 2,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.CHA.NATURAL_MAX",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        },
+        "stackingGroup": "rul-cf-wire-troll-reduction-cha-max_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-TROLL-RED"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-TRAUMA-DAMPER-REA",
+      "title": "[Live Core] Trauma Damper (aktiv) -> ANC.ATTR.REA.EFFECTIVE (-aktiv nivå)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-TRAUMA-DAMPER",
+          "bookId": "chrome_flesh",
+          "page": 144,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        },
+        "usedLevel": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating",
+          "instance.params.usedLevel"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "fact": "instance.params.usedLevel"
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.REA.EFFECTIVE",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "mul": [
+            {
+              "min": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                {
+                  "fact": "instance.params.usedLevel"
+                }
+              ]
+            },
+            -1
+          ]
+        },
+        "stackingGroup": "rul-cf-wire-trauma-damper-rea_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-TRAUMA-DAMPER"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-BERSERKER-PHYS-BONUS",
+      "title": "[Run Faster S1] Berserker Rage (+1 Physical Attributes) -> ANC.ATTR.STR.EFFECTIVE",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-BERSERKER-PHYS-BONUS",
+          "bookId": "run_faster",
+          "page": 135,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.STR.EFFECTIVE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-rf-s1-berserker-phys-bonus_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-BERSERKER-PHYS-BONUS"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-BERSERKER-MENTAL-PENALTY",
+      "title": "[Run Faster S1] Berserker Rage (-1 Mental Attributes) -> ANC.ATTR.WIL.EFFECTIVE",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-BERSERKER-MENTAL-PENALTY",
+          "bookId": "run_faster",
+          "page": 135,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.WIL.EFFECTIVE",
+        "operation": "add_modifier",
+        "valueExpr": -1,
+        "stackingGroup": "rul-rf-s1-berserker-mental-penalty_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-BERSERKER-MENTAL-PENALTY"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-IMPAIRED-ATTR-MAX",
+      "title": "[Run Faster S1] Impaired (Attribute) (-2 Natural Max) -> ANC.ATTR.BOD.NATURAL_MAX",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-IMPAIRED-ATTR-MAX",
+          "bookId": "run_faster",
+          "page": 136,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.BOD.NATURAL_MAX",
+        "operation": "add_modifier",
+        "valueExpr": -2,
+        "stackingGroup": "rul-rf-s1-impaired-attr-max_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-IMPAIRED-ATTR-MAX"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-NOCTURNAL-DAYLIGHT-PENALTY",
+      "title": "[Run Faster S1] Nocturnal (-1 Mental Attributes during daylight) -> ANC.ATTR.LOG.EFFECTIVE",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-NOCTURNAL-DAYLIGHT-PENALTY",
+          "bookId": "run_faster",
+          "page": 137,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.LOG.EFFECTIVE",
+        "operation": "add_modifier",
+        "valueExpr": -1,
+        "stackingGroup": "rul-rf-s1-nocturnal-daylight-penalty_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-NOCTURNAL-DAYLIGHT-PENALTY"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-DRIVEN-WIL",
+      "title": "[Run Faster S2] Driven (+1 Willpower while actively working a lead) -> ANC.ATTR.WIL.EFFECTIVE",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-DRIVEN-WIL",
+          "bookId": "run_faster",
+          "page": 176,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.WIL.EFFECTIVE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-rf-s2-driven-wil_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-DRIVEN-WIL"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-HOBO-MENTAL-PENALTY",
+      "title": "[Run Faster S2] Hobo with a Shotgun (-2 Mental Attributes above Squatter) -> ANC.ATTR.LOG.EFFECTIVE",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-HOBO-MENTAL-PENALTY",
+          "bookId": "run_faster",
+          "page": 177,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.LOG.EFFECTIVE",
+        "operation": "add_modifier",
+        "valueExpr": -2,
+        "stackingGroup": "rul-rf-s2-hobo-mental-penalty_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-HOBO-MENTAL-PENALTY"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-INFIRM-BOD-MAX",
+      "title": "[Run Faster S2] Infirm (-1 per 5 Karma to Body Natural Max) -> ANC.ATTR.BOD.NATURAL_MAX",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-INFIRM-BOD-MAX",
+          "bookId": "run_faster",
+          "page": 178,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "level": {
+          "type": "integer",
+          "min": 1,
+          "max": 5,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.level"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.BOD.NATURAL_MAX",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.level"
+            }
+          ]
+        },
+        "stackingGroup": "rul-rf-s2-infirm-bod-max_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-INFIRM-BOD-MAX"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-INFIRM-AGI-MAX",
+      "title": "[Run Faster S2] Infirm (-1 per 5 Karma to Agility Natural Max) -> ANC.ATTR.AGI.NATURAL_MAX",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-INFIRM-AGI-MAX",
+          "bookId": "run_faster",
+          "page": 178,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "level": {
+          "type": "integer",
+          "min": 1,
+          "max": 5,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.level"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AGI.NATURAL_MAX",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.level"
+            }
+          ]
+        },
+        "stackingGroup": "rul-rf-s2-infirm-agi-max_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-INFIRM-AGI-MAX"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-INFIRM-REA-MAX",
+      "title": "[Run Faster S2] Infirm (-1 per 5 Karma to Reaction Natural Max) -> ANC.ATTR.REA.NATURAL_MAX",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-INFIRM-REA-MAX",
+          "bookId": "run_faster",
+          "page": 178,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "level": {
+          "type": "integer",
+          "min": 1,
+          "max": 5,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.level"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.REA.NATURAL_MAX",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.level"
+            }
+          ]
+        },
+        "stackingGroup": "rul-rf-s2-infirm-rea-max_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-INFIRM-REA-MAX"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-INFIRM-STR-MAX",
+      "title": "[Run Faster S2] Infirm (-1 per 5 Karma to Strength Natural Max) -> ANC.ATTR.STR.NATURAL_MAX",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-INFIRM-STR-MAX",
+          "bookId": "run_faster",
+          "page": 178,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "level": {
+          "type": "integer",
+          "min": 1,
+          "max": 5,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.level"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.STR.NATURAL_MAX",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.level"
+            }
+          ]
+        },
+        "stackingGroup": "rul-rf-s2-infirm-str-max_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-INFIRM-STR-MAX"
+      }
+    },
+    {
+      "ruleId": "RUL-RG-S1-NET-GUN-SIZE-MOD",
+      "title": "[Run & Gun S1] Net Gun Size Mismatch Agility Modifier (-2 large vs normal / +2 normal vs large) -> ANC.ATTR.AUG_BONUS.AGI",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-S1-NET-GUN-SIZE-MOD",
+          "bookId": "run_and_gun",
+          "page": 35,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "sizeMismatchMod": {
+          "type": "integer",
+          "min": -2,
+          "max": 2,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.sizeMismatchMod"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.AGI",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.sizeMismatchMod"
+        },
+        "stackingGroup": "rul-rg-s1-net-gun-size-mod_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RG-S1-NET-GUN-SIZE-MOD"
+      }
+    },
+    {
+      "ruleId": "RUL-RG-S1-ARMADILLO-ENHANCED-STR",
+      "title": "[Run & Gun S1] Armadillo Spacesuit Enhanced Strength +2 (Climbing/Lifting) -> ANC.ATTR.AUG_BONUS.STR",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-S1-ARMADILLO-ENHANCED-STR",
+          "bookId": "run_and_gun",
+          "page": 84,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.STR",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-rg-s1-armadillo-enhanced-str_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RG-S1-ARMADILLO-ENHANCED-STR"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S1-BLOOD-CANNIBALIZE-BOD",
+      "title": "[Street Grimoire S1] Cannibalize (Adept): +1 BOD per 3 Blood Magic Points -> ANC.ATTR.AUG_BONUS.BOD",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S1-BLOOD-CANNIBALIZE-BOD",
+          "bookId": "street_grimoire",
+          "page": 94,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "attributeBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.attributeBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.BOD",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.attributeBonus"
+        },
+        "stackingGroup": "rul-sg-s1-blood-cannibalize-bod_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S1-BLOOD-CANNIBALIZE-BOD"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S1-BLOOD-CANNIBALIZE-AGI",
+      "title": "[Street Grimoire S1] Cannibalize (Adept): +1 AGI per 3 Blood Magic Points -> ANC.ATTR.AUG_BONUS.AGI",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S1-BLOOD-CANNIBALIZE-AGI",
+          "bookId": "street_grimoire",
+          "page": 94,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "attributeBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.attributeBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.AGI",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.attributeBonus"
+        },
+        "stackingGroup": "rul-sg-s1-blood-cannibalize-agi_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S1-BLOOD-CANNIBALIZE-AGI"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S1-BLOOD-CANNIBALIZE-REA",
+      "title": "[Street Grimoire S1] Cannibalize (Adept): +1 REA per 3 Blood Magic Points -> ANC.ATTR.AUG_BONUS.REA",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S1-BLOOD-CANNIBALIZE-REA",
+          "bookId": "street_grimoire",
+          "page": 94,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "attributeBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.attributeBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.attributeBonus"
+        },
+        "stackingGroup": "rul-sg-s1-blood-cannibalize-rea_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S1-BLOOD-CANNIBALIZE-REA"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S1-BLOOD-CANNIBALIZE-STR",
+      "title": "[Street Grimoire S1] Cannibalize (Adept): +1 STR per 3 Blood Magic Points -> ANC.ATTR.AUG_BONUS.STR",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S1-BLOOD-CANNIBALIZE-STR",
+          "bookId": "street_grimoire",
+          "page": 94,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "attributeBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.attributeBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.STR",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.attributeBonus"
+        },
+        "stackingGroup": "rul-sg-s1-blood-cannibalize-str_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S1-BLOOD-CANNIBALIZE-STR"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S2-BIND-AGILITY-REDUCTION",
+      "title": "[Street Grimoire S2] Bind / Net Bind / Mana Bind (-1 Agility per net hit) -> ANC.ATTR.AUG_BONUS.AGI",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S2-BIND-AGILITY-REDUCTION",
+          "bookId": "street_grimoire",
+          "page": 127,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "netHits": {
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.netHits"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.AGI",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.netHits"
+            }
+          ]
+        },
+        "stackingGroup": "rul-sg-s2-bind-agility-reduction_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S2-BIND-AGILITY-REDUCTION"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S3-ORDEAL-SACRIFICE-MAX-CHA",
+      "title": "[Street Grimoire S3] Sacrifice Ordeal: Permanently reduce CHA natural max by 1 -> ANC.ATTR.CHA.NATURAL_MAX",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S3-ORDEAL-SACRIFICE-MAX-CHA",
+          "bookId": "street_grimoire",
+          "page": 156,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.CHA.NATURAL_MAX",
+        "operation": "add_modifier",
+        "valueExpr": -1,
+        "stackingGroup": "rul-sg-s3-ordeal-sacrifice-max-cha_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S3-ORDEAL-SACRIFICE-MAX-CHA"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S3-ORDEAL-SACRIFICE-MAX-REA",
+      "title": "[Street Grimoire S3] Sacrifice Ordeal: Permanently reduce REA natural max by 1 -> ANC.ATTR.REA.NATURAL_MAX",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S3-ORDEAL-SACRIFICE-MAX-REA",
+          "bookId": "street_grimoire",
+          "page": 156,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.REA.NATURAL_MAX",
+        "operation": "add_modifier",
+        "valueExpr": -1,
+        "stackingGroup": "rul-sg-s3-ordeal-sacrifice-max-rea_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S3-ORDEAL-SACRIFICE-MAX-REA"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S4-ADEPT-BERSERK-PHYS-BOD",
+      "title": "[Street Grimoire S4] Berserk / Berserker's Rage (+1 or +2 BOD) -> ANC.ATTR.AUG_BONUS.BOD",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S4-ADEPT-BERSERK-PHYS-BOD",
+          "bookId": "street_grimoire",
+          "page": 187,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rageBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 2,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rageBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.BOD",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.rageBonus"
+        },
+        "stackingGroup": "rul-sg-s4-adept-berserk-phys-bod_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S4-ADEPT-BERSERK-PHYS-BOD"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S4-ADEPT-BERSERK-PHYS-AGI",
+      "title": "[Street Grimoire S4] Berserk / Berserker's Rage (+1 or +2 AGI) -> ANC.ATTR.AUG_BONUS.AGI",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S4-ADEPT-BERSERK-PHYS-AGI",
+          "bookId": "street_grimoire",
+          "page": 187,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rageBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 2,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rageBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.AGI",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.rageBonus"
+        },
+        "stackingGroup": "rul-sg-s4-adept-berserk-phys-agi_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S4-ADEPT-BERSERK-PHYS-AGI"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S4-ADEPT-BERSERK-PHYS-REA",
+      "title": "[Street Grimoire S4] Berserk / Berserker's Rage (+1 or +2 REA) -> ANC.ATTR.AUG_BONUS.REA",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S4-ADEPT-BERSERK-PHYS-REA",
+          "bookId": "street_grimoire",
+          "page": 187,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rageBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 2,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rageBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.rageBonus"
+        },
+        "stackingGroup": "rul-sg-s4-adept-berserk-phys-rea_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S4-ADEPT-BERSERK-PHYS-REA"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S4-ADEPT-BERSERK-PHYS-STR",
+      "title": "[Street Grimoire S4] Berserk / Berserker's Rage (+1 or +2 STR) -> ANC.ATTR.AUG_BONUS.STR",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S4-ADEPT-BERSERK-PHYS-STR",
+          "bookId": "street_grimoire",
+          "page": 187,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rageBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 2,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rageBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.STR",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.rageBonus"
+        },
+        "stackingGroup": "rul-sg-s4-adept-berserk-phys-str_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S4-ADEPT-BERSERK-PHYS-STR"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S4-ADEPT-BERSERK-MENT-WIL",
+      "title": "[Street Grimoire S4] Berserk / Berserker's Rage (-1 or -2 WIL) -> ANC.ATTR.AUG_BONUS.WIL",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S4-ADEPT-BERSERK-MENT-WIL",
+          "bookId": "street_grimoire",
+          "page": 187,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rageBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 2,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rageBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.WIL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.rageBonus"
+            }
+          ]
+        },
+        "stackingGroup": "rul-sg-s4-adept-berserk-ment-wil_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S4-ADEPT-BERSERK-MENT-WIL"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S4-ADEPT-BERSERK-MENT-LOG",
+      "title": "[Street Grimoire S4] Berserk / Berserker's Rage (-1 or -2 LOG) -> ANC.ATTR.AUG_BONUS.LOG",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S4-ADEPT-BERSERK-MENT-LOG",
+          "bookId": "street_grimoire",
+          "page": 187,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rageBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 2,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rageBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.LOG",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.rageBonus"
+            }
+          ]
+        },
+        "stackingGroup": "rul-sg-s4-adept-berserk-ment-log_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S4-ADEPT-BERSERK-MENT-LOG"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S4-ADEPT-BERSERK-MENT-INT",
+      "title": "[Street Grimoire S4] Berserk / Berserker's Rage (-1 or -2 INT) -> ANC.ATTR.AUG_BONUS.INT",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S4-ADEPT-BERSERK-MENT-INT",
+          "bookId": "street_grimoire",
+          "page": 187,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rageBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 2,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rageBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.INT",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.rageBonus"
+            }
+          ]
+        },
+        "stackingGroup": "rul-sg-s4-adept-berserk-ment-int_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S4-ADEPT-BERSERK-MENT-INT"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S4-ADEPT-BERSERK-MENT-CHA",
+      "title": "[Street Grimoire S4] Berserk / Berserker's Rage (-1 or -2 CHA) -> ANC.ATTR.AUG_BONUS.CHA",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S4-ADEPT-BERSERK-MENT-CHA",
+          "bookId": "street_grimoire",
+          "page": 187,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rageBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 2,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rageBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.CHA",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.rageBonus"
+            }
+          ]
+        },
+        "stackingGroup": "rul-sg-s4-adept-berserk-ment-cha_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S4-ADEPT-BERSERK-MENT-CHA"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S4-ADEPT-NERVE-STRIKE-REA-RED",
+      "title": "[Street Grimoire S4] Nerve Strike (-1 Reaction per net hit, or per 2 net hits vs. critters) -> ANC.ATTR.AUG_BONUS.REA",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S4-ADEPT-NERVE-STRIKE-REA-RED",
+          "bookId": "street_grimoire",
+          "page": 192,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "attrReduction": {
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.attrReduction"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.attrReduction"
+            }
+          ]
+        },
+        "stackingGroup": "rul-sg-s4-adept-nerve-strike-rea-red_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S4-ADEPT-NERVE-STRIKE-REA-RED"
+      }
+    },
+    {
+      "ruleId": "RUL-HT-DRUG-RENFIELD-AGI",
+      "title": "[Hard Targets S1] Renfield (+1 Agility) -> ANC.ATTR.AGI.EFFECTIVE",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HT-DRUG-RENFIELD-AGI",
+          "bookId": "hard_targets",
+          "page": 152,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AGI.EFFECTIVE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "ht.rul-ht-drug-renfield-agi",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-HT-DRUG-RENFIELD-AGI"
+      }
+    },
+    {
+      "ruleId": "RUL-HT-DRUG-RENFIELD-INT",
+      "title": "[Hard Targets S1] Renfield (+1 Intuition) -> ANC.ATTR.INT.EFFECTIVE",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HT-DRUG-RENFIELD-INT",
+          "bookId": "hard_targets",
+          "page": 152,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.INT.EFFECTIVE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "ht.rul-ht-drug-renfield-int",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-HT-DRUG-RENFIELD-INT"
+      }
+    },
+    {
+      "ruleId": "RUL-HT-DRUG-RENFIELD-STR",
+      "title": "[Hard Targets S1] Renfield (+1 Strength) -> ANC.ATTR.STR.EFFECTIVE",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HT-DRUG-RENFIELD-STR",
+          "bookId": "hard_targets",
+          "page": 152,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.STR.EFFECTIVE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "ht.rul-ht-drug-renfield-str",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-HT-DRUG-RENFIELD-STR"
+      }
+    },
+    {
+      "ruleId": "RUL-HT-TOXIN-ZUBEMBIE-WIL-RED",
+      "title": "[Hard Targets S1] Zubembie Powder (-3 Willpower, min 1) -> ANC.ATTR.WIL.EFFECTIVE",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HT-TOXIN-ZUBEMBIE-WIL-RED",
+          "bookId": "hard_targets",
+          "page": 157,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.WIL.EFFECTIVE",
+        "operation": "add_modifier",
+        "valueExpr": -3,
+        "stackingGroup": "ht.rul-ht-toxin-zubembie-wil-red",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-HT-TOXIN-ZUBEMBIE-WIL-RED"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-QUAL-UGLY-CHA-MAX",
+      "title": "[Cutting Aces S1] Ugly and Doesn't Care Charisma Maximum (-1) -> ANC.ATTR.CHA.NATURAL_MAX",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-QUAL-UGLY-CHA-MAX",
+          "bookId": "cutting_aces",
+          "page": 197,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.CHA.NATURAL_MAX",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-qual-ugly-cha-max",
+        "resolutionPolicy": "additive",
+        "valueExpr": -1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-QUAL-UGLY-CHA-MAX"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-QUAL-UGLY-CHA-START",
+      "title": "[Cutting Aces S1] Ugly and Doesn't Care Starting Charisma (-1) -> ANC.ATTR.CHA.NATURAL",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-QUAL-UGLY-CHA-START",
+          "bookId": "cutting_aces",
+          "page": 197,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.CHA.NATURAL",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-qual-ugly-cha-start",
+        "resolutionPolicy": "additive",
+        "valueExpr": -1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-QUAL-UGLY-CHA-START"
+      }
+    },
+    {
+      "ruleId": "RUL-KC-ECHO-NEURAL-SYNERGY",
+      "title": "[Kill Code S2] Echo: Neural Synergy (+1 Logic per rank, max 3) -> ANC.ATTR.LOG.EFFECTIVE",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core",
+        "data_trails"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-KC-ECHO-NEURAL-SYNERGY",
+          "bookId": "kill_code",
+          "page": 100,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "ranks": {
+          "type": "integer",
+          "min": 1,
+          "max": 3
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.ranks"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.LOG.EFFECTIVE",
+        "operation": "add_modifier",
+        "stackingGroup": "kc.rul-kc-echo-neural-synergy",
+        "resolutionPolicy": "additive",
+        "valueExpr": {
+          "fact": "instance.params.ranks"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-KC-ECHO-NEURAL-SYNERGY"
+      }
+    },
+    {
+      "ruleId": "RUL-KC-ECHO-WILL-OF-RESONANCE",
+      "title": "[Kill Code S2] Echo: Will of the Resonance (+1 Willpower per rank, max 3) -> ANC.ATTR.WIL.EFFECTIVE",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core",
+        "data_trails"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-KC-ECHO-WILL-OF-RESONANCE",
+          "bookId": "kill_code",
+          "page": 101,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "ranks": {
+          "type": "integer",
+          "min": 1,
+          "max": 3
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.ranks"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.WIL.EFFECTIVE",
+        "operation": "add_modifier",
+        "stackingGroup": "kc.rul-kc-echo-will-of-resonance",
+        "resolutionPolicy": "additive",
+        "valueExpr": {
+          "fact": "instance.params.ranks"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-KC-ECHO-WILL-OF-RESONANCE"
+      }
+    },
+    {
+      "ruleId": "RUL-SS-DRUG-GAMMA-SCOPOLAMINE-WIL",
+      "title": "Gamma-Scopolamine (Truth Serum): -3 Willpower (minst 1)",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "description": "Efter förlamningsfasen verkar Gamma-scopolamine som sanningsserum i en timme och sänker målets Willpower med 3 (till minst 1).",
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.WIL.EFFECTIVE",
+        "operation": "add_modifier",
+        "stackingGroup": "ss.rul-ss-drug-gamma-scopolamine-wil",
+        "resolutionPolicy": "additive",
+        "valueExpr": -3
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stacks",
+        "effectResolutionRef": "EVD-SS-DRUG-GAMMA-SCOPOLAMINE-WIL"
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SS-DRUG-GAMMA-SCOPOLAMINE-WIL",
+          "bookId": "stolen_souls",
+          "page": 215,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ]
+    },
+    {
+      "ruleId": "RUL-SS-DRUG-SLAB-REA-PENALTY",
+      "title": "Slab (efterverkning): -4 Reaction",
+      "domain": "attributes",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "description": "När Slab klingar av drabbas användaren av -4 i modifikation på Reaction.",
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.REA.EFFECTIVE",
+        "operation": "add_modifier",
+        "stackingGroup": "ss.rul-ss-drug-slab-rea-penalty",
+        "resolutionPolicy": "additive",
+        "valueExpr": -4
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stacks",
+        "effectResolutionRef": "EVD-SS-DRUG-SLAB-REA-PENALTY"
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SS-DRUG-SLAB-REA-PENALTY",
+          "bookId": "stolen_souls",
+          "page": 216,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ]
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-DWARF-BOD-MAX",
+      "title": "Dwarf Metatype Body Natural Maximum (8)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-DWARF",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "dwarf"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.BOD.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": 2,
+        "stackingGroup": "metatype_bod_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-DWARF"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-DWARF-REA-MAX",
+      "title": "Dwarf Metatype Reaction Natural Maximum (5)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-DWARF",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "dwarf"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.REA.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": -1,
+        "stackingGroup": "metatype_rea_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-DWARF"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-DWARF-STR-MAX",
+      "title": "Dwarf Metatype Strength Natural Maximum (8)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-DWARF",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "dwarf"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.STR.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": 2,
+        "stackingGroup": "metatype_str_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-DWARF"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-ORK-BOD-MAX",
+      "title": "Ork Metatype Body Natural Maximum (9)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-ORK",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "ork"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.BOD.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": 3,
+        "stackingGroup": "metatype_bod_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-ORK"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-ORK-STR-MAX",
+      "title": "Ork Metatype Strength Natural Maximum (8)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-ORK",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "ork"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.STR.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": 2,
+        "stackingGroup": "metatype_str_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-ORK"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-ORK-LOG-MAX",
+      "title": "Ork Metatype Logic Natural Maximum (5)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-ORK-LOWER",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "ork"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.LOG.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": -1,
+        "stackingGroup": "metatype_log_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-ORK-LOWER"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-ORK-CHA-MAX",
+      "title": "Ork Metatype Charisma Natural Maximum (5)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-ORK-LOWER",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "ork"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.CHA.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": -1,
+        "stackingGroup": "metatype_cha_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-ORK-LOWER"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-TROLL-AGI-MAX",
+      "title": "Troll Metatype Agility Natural Maximum (5)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-TROLL",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "troll"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AGI.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": -1,
+        "stackingGroup": "metatype_agi_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-TROLL"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-TROLL-INT-MAX",
+      "title": "Troll Metatype Intuition Natural Maximum (5)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-TROLL-LOWER",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "troll"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.INT.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": -1,
+        "stackingGroup": "metatype_int_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-TROLL-LOWER"
+      }
+    },
+    {
+      "ruleId": "RUL-ATTR-CORE-TROLL-LOG-MAX",
+      "title": "Troll Metatype Logic Natural Maximum (5)",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-META-TROLL-LOWER",
+          "bookId": "sr5_core",
+          "page": 66,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.metatype"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.metatype"
+            },
+            "troll"
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.LOG.NATURAL_MAX",
+        "operation": "add_modifier",
+        "value": -1,
+        "stackingGroup": "metatype_log_max",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-META-TROLL-LOWER"
+      }
+    },
+    {
+      "ruleId": "RUL-CYB-CORE-MUSCLE-REPL-STR",
+      "title": "Muscle Replacement: +Rating Strength",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-MREP-S",
+          "bookId": "sr5_core",
+          "page": 455,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.STR",
+        "operation": "add_modifier",
+        "stackingGroup": "muscle_aug_str",
+        "resolutionPolicy": "highest_only",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "forbidden",
+        "effectStacking": "highest_only",
+        "effectResolutionRef": "EVD-CORE-ATR-MREP-S"
+      }
+    },
+    {
+      "ruleId": "RUL-CYB-CORE-MUSCLE-REPL-AGI",
+      "title": "Muscle Replacement: +Rating Agility",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-MREP-A",
+          "bookId": "sr5_core",
+          "page": 455,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.AGI",
+        "operation": "add_modifier",
+        "stackingGroup": "muscle_aug_agi",
+        "resolutionPolicy": "highest_only",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "forbidden",
+        "effectStacking": "highest_only",
+        "effectResolutionRef": "EVD-CORE-ATR-MREP-A"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-ADRENALINE-PUMP-STR",
+      "title": "Adrenaline Pump (Active): +Rating Strength",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-ADR-S",
+          "bookId": "sr5_core",
+          "page": 459,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.liveState.active",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "and": [
+                {
+                  "eq": [
+                    {
+                      "fact": "instance.liveState.enabled"
+                    },
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "fact": "instance.liveState.active"
+                    },
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.STR",
+        "operation": "add_modifier",
+        "stackingGroup": "atr_adr_s",
+        "resolutionPolicy": "additive",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATR-ADR-S"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-ADRENALINE-PUMP-AGI",
+      "title": "Adrenaline Pump (Active): +Rating Agility",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-ADR-A",
+          "bookId": "sr5_core",
+          "page": 459,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.liveState.active",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "and": [
+                {
+                  "eq": [
+                    {
+                      "fact": "instance.liveState.enabled"
+                    },
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "fact": "instance.liveState.active"
+                    },
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.AGI",
+        "operation": "add_modifier",
+        "stackingGroup": "atr_adr_a",
+        "resolutionPolicy": "additive",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATR-ADR-A"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-ADRENALINE-PUMP-REA",
+      "title": "Adrenaline Pump (Active): +Rating Reaction",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-ADR-R",
+          "bookId": "sr5_core",
+          "page": 459,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.liveState.active",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "and": [
+                {
+                  "eq": [
+                    {
+                      "fact": "instance.liveState.enabled"
+                    },
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "fact": "instance.liveState.active"
+                    },
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+        "operation": "add_modifier",
+        "stackingGroup": "atr_adr_r",
+        "resolutionPolicy": "additive",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATR-ADR-R"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-ADRENALINE-PUMP-WIL",
+      "title": "Adrenaline Pump (Active): +Rating Willpower",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-ADR-W",
+          "bookId": "sr5_core",
+          "page": 459,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.liveState.active",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "and": [
+                {
+                  "eq": [
+                    {
+                      "fact": "instance.liveState.enabled"
+                    },
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "fact": "instance.liveState.active"
+                    },
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.WIL",
+        "operation": "add_modifier",
+        "stackingGroup": "atr_adr_w",
+        "resolutionPolicy": "additive",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATR-ADR-W"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-MUSCLE-AUG-STR",
+      "title": "Muscle Augmentation: +Rating Strength",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-MAUG",
+          "bookId": "sr5_core",
+          "page": 459,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.STR",
+        "operation": "add_modifier",
+        "stackingGroup": "muscle_aug_str",
+        "resolutionPolicy": "highest_only",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "forbidden",
+        "effectStacking": "highest_only",
+        "effectResolutionRef": "EVD-CORE-ATR-MAUG"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-MUSCLE-TONER-AGI",
+      "title": "Muscle Toner: +Rating Agility",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-MTON",
+          "bookId": "sr5_core",
+          "page": 459,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.AGI",
+        "operation": "add_modifier",
+        "stackingGroup": "muscle_aug_agi",
+        "resolutionPolicy": "highest_only",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "forbidden",
+        "effectStacking": "highest_only",
+        "effectResolutionRef": "EVD-CORE-ATR-MTON"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-SUPRATHYROID-AGI",
+      "title": "Suprathyroid Gland: +1 Agility",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-SUP-A",
+          "bookId": "sr5_core",
+          "page": 460,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.AGI",
+        "operation": "add_modifier",
+        "stackingGroup": "atr_sup_a",
+        "resolutionPolicy": "additive",
+        "value": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATR-SUP-A"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-SUPRATHYROID-BOD",
+      "title": "Suprathyroid Gland: +1 Body",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-SUP-B",
+          "bookId": "sr5_core",
+          "page": 460,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.BOD",
+        "operation": "add_modifier",
+        "stackingGroup": "atr_sup_b",
+        "resolutionPolicy": "additive",
+        "value": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATR-SUP-B"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-SUPRATHYROID-REA",
+      "title": "Suprathyroid Gland: +1 Reaction",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-SUP-R",
+          "bookId": "sr5_core",
+          "page": 460,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+        "operation": "add_modifier",
+        "stackingGroup": "atr_sup_r",
+        "resolutionPolicy": "additive",
+        "value": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATR-SUP-R"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-SUPRATHYROID-STR",
+      "title": "Suprathyroid Gland: +1 Strength",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-SUP-S",
+          "bookId": "sr5_core",
+          "page": 460,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.STR",
+        "operation": "add_modifier",
+        "stackingGroup": "atr_sup_s",
+        "resolutionPolicy": "additive",
+        "value": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATR-SUP-S"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-PAIN-EDITOR-WIL",
+      "title": "Pain Editor (Active): +1 Willpower",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-PED-W",
+          "bookId": "sr5_core",
+          "page": 460,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.liveState.active"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.active"
+                },
+                true
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.WIL",
+        "operation": "add_modifier",
+        "stackingGroup": "atr_ped_w",
+        "resolutionPolicy": "additive",
+        "value": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATR-PED-W"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-PAIN-EDITOR-INT",
+      "title": "Pain Editor (Active): -1 Intuition",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-PED-I",
+          "bookId": "sr5_core",
+          "page": 460,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.liveState.active"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.active"
+                },
+                true
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.INT",
+        "operation": "add_modifier",
+        "stackingGroup": "atr_ped_i",
+        "resolutionPolicy": "additive",
+        "value": -1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATR-PED-I"
+      }
+    },
+    {
+      "ruleId": "RUL-BIO-CORE-CEREBRAL-BOOSTER-LOG",
+      "title": "Cerebral Booster: +Rating Logic",
+      "domain": "attributes",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ATR-CEREB",
+          "bookId": "sr5_core",
+          "page": 461,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.LOG",
+        "operation": "add_modifier",
+        "stackingGroup": "atr_cereb",
+        "resolutionPolicy": "additive",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ATR-CEREB"
+      }
+    }
+  ]
+}

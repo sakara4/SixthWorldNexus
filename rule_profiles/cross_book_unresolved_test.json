@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "PROF-CROSS-BOOK-RAW-UNRESOLVED",
+  "name": "Korsbok Raw Unresolved (24 källor utan konfliktval)",
+  "mode": "campaign",
+  "enabledBooks": [
+    {
+      "bookId": "sr5_core",
+      "errataLevel": "latest_verified"
+    },
+    {
+      "bookId": "chrome_flesh",
+      "errataLevel": "latest_verified"
+    },
+    {
+      "bookId": "run_faster",
+      "errataLevel": "latest_verified"
+    },
+    {
+      "bookId": "run_and_gun",
+      "errataLevel": "latest_verified"
+    },
+    {
+      "bookId": "street_grimoire",
+      "errataLevel": "latest_verified"
+    },
+    "data_trails",
+    "rigger_5_0",
+    "hard_targets",
+    "cutting_aces",
+    "forbidden_arcana",
+    "kill_code",
+    "street_lethal",
+    "better_than_bad",
+    "bullets_and_bandages",
+    "gun_heaven_3",
+    "assassins_primer",
+    "aetherology",
+    "complete_trog",
+    "stolen_souls",
+    "howling_shadows",
+    "sr5_core_errata_2014_02_09",
+    "run_and_gun_errata_2014_09_23",
+    "street_grimoire_errata_2014_09_24",
+    "sr5_core_errata_official_thread"
+  ],
+  "missingBookPolicy": "allow_with_warning",
+  "conflictSelections": {},
+  "houseRules": []
+}

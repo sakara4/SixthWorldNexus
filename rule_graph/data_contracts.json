@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "1.0",
+  "contracts": [
+    {
+      "contractId": "CON-AUG-BASE-ESSENCE",
+      "dataset": "augmentations",
+      "path": "/character/augmentations/*/baseEssenceCost",
+      "field": "baseEssenceCost",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-01-EDGE-MAGE-MULTIPLICATIVE",
+        "CASE-04-EXACT-ONE-POINT-BOUNDARY"
+      ]
+    },
+    {
+      "contractId": "CON-AUG-TYPE",
+      "dataset": "augmentations",
+      "path": "/character/augmentations/*/type",
+      "field": "type",
+      "semanticRole": "condition_definition",
+      "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-01-EDGE-MAGE-MULTIPLICATIVE"
+      ]
+    },
+    {
+      "contractId": "CON-AUG-GRADE",
+      "dataset": "augmentations",
+      "path": "/character/augmentations/*/grade",
+      "field": "grade",
+      "semanticRole": "condition_definition",
+      "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-01-EDGE-MAGE-MULTIPLICATIVE",
+        "CASE-02-EDGE-MAGE-RAW-UNRESOLVED-PROPAGATION"
+      ]
+    },
+    {
+      "contractId": "CON-AUG-INSTALL-ORDER",
+      "dataset": "augmentations",
+      "path": "/character/augmentations/*/installOrder",
+      "field": "installOrder",
+      "semanticRole": "condition_definition",
+      "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+      "consumer": "engine/core/ast_evaluator.js#evaluatePredicate",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-01-EDGE-MAGE-MULTIPLICATIVE",
+        "CASE-03-MISSING-INSTALL-ORDER-UNKNOWN"
+      ]
+    },
+    {
+      "contractId": "CON-CHAR-ADAPSIN-PRESENT",
+      "dataset": "character",
+      "path": "/character/genetech/adapsin/present",
+      "field": "adapsin.present",
+      "semanticRole": "condition_definition",
+      "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+      "consumer": "engine/core/ast_evaluator.js#evaluatePredicate",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-01-EDGE-MAGE-MULTIPLICATIVE",
+        "CASE-04-EXACT-ONE-POINT-BOUNDARY"
+      ]
+    },
+    {
+      "contractId": "CON-CHAR-ESSENCE-BASE",
+      "dataset": "character",
+      "path": "/character/essence/baseScaled",
+      "field": "baseScaled",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.ESS.REMAINING",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-01-EDGE-MAGE-MULTIPLICATIVE",
+        "CASE-05-IEEE754-DRIFT-PROTECTION"
+      ]
+    },
+    {
+      "contractId": "CON-CHAR-MAGIC-NAT-MAX",
+      "dataset": "character",
+      "path": "/character/attributes/magic/naturalMax",
+      "field": "naturalMax",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.MAGIC.RATING_MAX",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-01-EDGE-MAGE-MULTIPLICATIVE"
+      ]
+    },
+    {
+      "contractId": "CON-CHAR-MAGIC-PURCHASED",
+      "dataset": "character",
+      "path": "/character/attributes/magic/purchased",
+      "field": "purchased",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.MAGIC.CURRENT",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-01-EDGE-MAGE-MULTIPLICATIVE"
+      ]
+    },
+    {
+      "contractId": "CON-CHAR-INITIATE-GRADE",
+      "dataset": "character",
+      "path": "/character/magic/initiateGrade",
+      "field": "initiateGrade",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.MAGIC.RATING_MAX",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-01-EDGE-MAGE-MULTIPLICATIVE"
+      ]
+    },
+    {
+      "contractId": "CON-CHAR-CHA-EFFECTIVE",
+      "dataset": "character",
+      "path": "/character/attributes/charisma/effective",
+      "field": "charisma.effective",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-01-EDGE-MAGE-MULTIPLICATIVE"
+      ]
+    },
+    {
+      "contractId": "CON-CHAR-WIL-EFFECTIVE",
+      "dataset": "character",
+      "path": "/character/attributes/willpower/effective",
+      "field": "willpower.effective",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-01-EDGE-MAGE-MULTIPLICATIVE"
+      ]
+    },
+    {
+      "contractId": "CON-SYS-SCHEMA-VERSION",
+      "dataset": "character_envelope",
+      "path": "/schemaVersion",
+      "field": "schemaVersion",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": null,
+      "consumer": "engine/migration/migrate_character.js#migrateCharacter",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "MIG-01-IDEMPOTENT",
+        "MIG-02-LEGACY-CHUM5-NORMALIZATION"
+      ]
+    },
+    {
+      "contractId": "CON-VIT-STUN-REMAINDER",
+      "dataset": "vitality",
+      "path": "/character/vitality/stunOverflowRemainder",
+      "field": "stunOverflowRemainder",
+      "semanticRole": "rule_behavior",
+      "targetAnchorId": null,
+      "consumer": "engine/core/event_reducer.js#applyDamage",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "P0-STUN-OVERFLOW-REMAINDER"
+      ]
+    },
+    {
+      "contractId": "CON-INIT-WIRED-REFLEXES",
+      "dataset": "initiativeAugs",
+      "path": "/character/initiativeAugs/wiredReflexes/rating",
+      "field": "rating",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-2-02-CONFLICT4-WIRELESS-RESOLVED",
+        "CASE-5-2-03-CONFLICT4-RAW-UNRESOLVED"
+      ]
+    },
+    {
+      "contractId": "CON-INIT-REACTION-ENHANCERS",
+      "dataset": "initiativeAugs",
+      "path": "/character/initiativeAugs/reactionEnhancers/rating",
+      "field": "rating",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-2-02-CONFLICT4-WIRELESS-RESOLVED",
+        "CASE-5-2-03-CONFLICT4-RAW-UNRESOLVED"
+      ]
+    },
+    {
+      "contractId": "CON-INIT-SYNAPTIC-BOOSTER",
+      "dataset": "initiativeAugs",
+      "path": "/character/initiativeAugs/synapticBooster/rating",
+      "field": "rating",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-2-04-SYNAPTIC-AND-5D6-CAP"
+      ]
+    },
+    {
+      "contractId": "CON-MATRIX-DATA-PROCESSING",
+      "dataset": "matrix",
+      "path": "/character/matrix/dataProcessing",
+      "field": "dataProcessing",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.DERIVED.INIT.MATRIX_VR_COLD.BASE",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-2-01-DERIVED-LIMITS-POOLS-MOVEMENT"
+      ]
+    },
+    {
+      "contractId": "CON-SKL-CHAR-MODE",
+      "dataset": "character",
+      "path": "/character/mode",
+      "field": "mode",
+      "semanticRole": "condition_definition",
+      "targetAnchorId": "ANC.SKILL.RATING_MAX",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-3-01-CHARGEN-CAP-AND-SPEC",
+        "CASE-5-3-04-CAREER-CAP-AND-UNEDUCATED"
+      ]
+    },
+    {
+      "contractId": "CON-SKL-ACTIVE-RATING",
+      "dataset": "skills",
+      "path": "/character/activeSkillTest/rating",
+      "field": "rating",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.SKILL.ACTIVE.RATING",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-3-01-CHARGEN-CAP-AND-SPEC",
+        "CASE-5-3-03-DEFAULTING-ACTIVE-AND-LANGUAGE"
+      ]
+    },
+    {
+      "contractId": "CON-SKL-GROUP-RATING",
+      "dataset": "skills",
+      "path": "/character/activeSkillTest/groupRating",
+      "field": "groupRating",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.SKILL.ACTIVE.RATING",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-3-02-SKILL-GROUP-AND-KNOWLEDGE-LANG"
+      ]
+    },
+    {
+      "contractId": "CON-SKL-SPECIALIZATION",
+      "dataset": "skills",
+      "path": "/character/activeSkillTest/specialization",
+      "field": "specialization",
+      "semanticRole": "condition_definition",
+      "targetAnchorId": "ANC.SKILL.ACTIVE.DICE_POOL",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-3-01-CHARGEN-CAP-AND-SPEC"
+      ]
+    },
+    {
+      "contractId": "CON-SKL-KNOWLEDGE-TEST",
+      "dataset": "skills",
+      "path": "/character/knowledgeSkillTest/rating",
+      "field": "rating",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.SKILL.KNOWLEDGE.DICE_POOL",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-3-02-SKILL-GROUP-AND-KNOWLEDGE-LANG"
+      ]
+    },
+    {
+      "contractId": "CON-SKL-LANGUAGE-TEST",
+      "dataset": "skills",
+      "path": "/character/languageSkillTest/rating",
+      "field": "rating",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.SKILL.LANGUAGE.DICE_POOL",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-3-02-SKILL-GROUP-AND-KNOWLEDGE-LANG",
+        "CASE-5-3-03-DEFAULTING-ACTIVE-AND-LANGUAGE"
+      ]
+    },
+    {
+      "contractId": "CON-VIT-PHYSICAL-DAMAGE",
+      "dataset": "vitality",
+      "path": "/character/vitality/physicalDamage",
+      "field": "physicalDamage",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.VITALITY.WOUND.PENALTY",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-4-01-MONITORS-AND-EXCLUDE-ANCHORS",
+        "CASE-5-4-02-HIGH-PAIN-TOLERANCE"
+      ]
+    },
+    {
+      "contractId": "CON-VIT-STUN-DAMAGE",
+      "dataset": "vitality",
+      "path": "/character/vitality/stunDamage",
+      "field": "stunDamage",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.VITALITY.WOUND.PENALTY",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-4-01-MONITORS-AND-EXCLUDE-ANCHORS",
+        "CASE-5-4-03-LOW-PAIN-TOLERANCE"
+      ]
+    },
+    {
+      "contractId": "CON-VIT-OVERFLOW-BONUS",
+      "dataset": "vitality",
+      "path": "/character/vitality/overflowBonus",
+      "field": "overflowBonus",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.VITALITY.OVERFLOW.MAX",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-4-01-MONITORS-AND-EXCLUDE-ANCHORS"
+      ]
+    },
+    {
+      "contractId": "CON-VIT-HIGH-PAIN-TOLERANCE",
+      "dataset": "qualities",
+      "path": "/character/qualities/highPainToleranceRating",
+      "field": "highPainToleranceRating",
+      "semanticRole": "rule_parameter",
+      "targetAnchorId": "ANC.VITALITY.WOUND.IGNORED_BOXES",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-4-02-HIGH-PAIN-TOLERANCE",
+        "CASE-5-4-04-HIGH-PAIN-TOLERANCE-THRESHOLD"
+      ]
+    },
+    {
+      "contractId": "CON-VIT-LOW-PAIN-TOLERANCE",
+      "dataset": "qualities",
+      "path": "/character/qualities/lowPainTolerance",
+      "field": "lowPainTolerance",
+      "semanticRole": "condition_definition",
+      "targetAnchorId": "ANC.VITALITY.WOUND.STEP",
+      "consumer": "engine/core/anchor_resolver.js#compute",
+      "implementationStatus": "implemented",
+      "verificationTests": [
+        "CASE-5-4-03-LOW-PAIN-TOLERANCE"
+      ]
+    }
+  ]
+}

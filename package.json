@@ -1,0 +1,12 @@
+{
+  "name": "sixth-world-nexus",
+  "version": "1.0.1",
+  "private": false,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "Offline character builder, play sheet, and GM toolkit for Shadowrun 5th Edition.",
+  "scripts": {
+    "build:engine": "node scripts/build_v2_engine_bundle.js",
+    "build:app": "node scripts/build_app_dist.js"
+  }
+}

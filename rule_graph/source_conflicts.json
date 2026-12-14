@@ -1,0 +1,1165 @@
+{
+  "schemaVersion": "1.0",
+  "conflicts": [
+    {
+      "conflictId": "CFL-ESS-USED-BIOCOMP-ADAPSIN",
+      "status": "open",
+      "conflictType": "stacking_ambiguity",
+      "affectedAnchors": [
+        "ANC.ESS.AUGMENTATION.ITEM_COST"
+      ],
+      "affectedRules": [
+        "RUL-ESS-CORE-GRADE-ALPHA",
+        "RUL-ESS-CORE-GRADE-BETA",
+        "RUL-ESS-CORE-GRADE-DELTA",
+        "RUL-ESS-CORE-GRADE-USED",
+        "RUL-ESS-CF-BIOCOMPATIBILITY",
+        "RUL-ESS-CF-ADAPSIN-CYBER-REDUCTION",
+        "RUL-ESS-CF-GRADE-GAMMA",
+        "RUL-BTB-GREYWARE-ESS-GRADE"
+      ],
+      "summary": "SR5 Core och Chrome Flesh specificerar inte entydigt hur cyberware-grade (t.ex. Used 1.25 eller Alpha 0.80) kombineras med procentrabatterna från Biocompatibility (-10 %) och Adapsin (-10 %).",
+      "positions": [
+        {
+          "optionId": "opt_multiplicative",
+          "label": "Multiplikativ kedja (bas × grade × 0.9 × 0.9; Used ger 1.0125 → 1.01, Alpha ger 0.1944 → 0.19)",
+          "evidenceIds": [
+            "EVD-CORE-GRADES",
+            "EVD-CF-BIOCOMP",
+            "EVD-CF-ADAPSIN"
+          ],
+          "enginePolicy": {
+            "combineMultipliers": "multiply_sequential"
+          }
+        },
+        {
+          "optionId": "opt_additive_discounts_on_grade",
+          "label": "Additiva rabatter direkt på grade-multiplikatorn (bas × (grade - 0.10 - 0.10); Used ger 1.05, Alpha ger 0.18)",
+          "evidenceIds": [
+            "EVD-CORE-GRADES",
+            "EVD-CF-BIOCOMP",
+            "EVD-CF-ADAPSIN"
+          ],
+          "enginePolicy": {
+            "combineMultipliers": "add_offsets_to_grade"
+          }
+        },
+        {
+          "optionId": "opt_grade_times_summed_discounts",
+          "label": "Grade gånger sammanslagna rabatter (bas × grade × (1 - 0.10 - 0.10); Used ger 1.00, Alpha ger 0.192 → 0.19)",
+          "evidenceIds": [
+            "EVD-CORE-GRADES",
+            "EVD-CF-BIOCOMP",
+            "EVD-CF-ADAPSIN"
+          ],
+          "enginePolicy": {
+            "combineMultipliers": "grade_times_summed_discounts"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Ingen verifierad officiell errata fastställer ordningen mellan grade, Biocompatibility och Adapsin. Val görs per kampanj i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-AUG-INIT-STACKING-CAP",
+      "status": "open",
+      "conflictType": "stacking_ambiguity",
+      "affectedAnchors": [
+        "ANC.ATTR.AUG_BONUS.REA"
+      ],
+      "affectedRules": [
+        "RUL-INIT-CORE-WIRED-REFLEXES-REA",
+        "RUL-INIT-CORE-REACTION-ENHANCERS-REA",
+        "RUL-INIT-CORE-SYNAPTIC-BOOSTER-REA"
+      ],
+      "summary": "SR5 Core anger att Wired Reflexes och Reaction Enhancers normalt är inkompatibla och att attributbonusar har ett +4-tak, men wireless-bonusen tillåter att de stackar över +4 (medan Synaptic Booster aldrig får kombineras med andra Reaction/Initiative-förbättringar).",
+      "positions": [
+        {
+          "optionId": "opt_wireless_stack_above_4",
+          "label": "Tillåt additiv stacking av wireless Wired Reflexes + Reaction Enhancers över +4-taket",
+          "evidenceIds": [
+            "EVD-CORE-WIRED-WIRELESS",
+            "EVD-CORE-REAC-ENH-WIRELESS"
+          ],
+          "enginePolicy": {
+            "stacking": "additive"
+          }
+        },
+        {
+          "optionId": "opt_strict_no_stack_highest_only",
+          "label": "Strikt ej-stacking: enbart högsta enskilda Reaction-bonus gäller (highest_only)",
+          "evidenceIds": [
+            "EVD-CORE-WIRED-BASE",
+            "EVD-CORE-REAC-ENH-BASE",
+            "EVD-CORE-SYNAPTIC-BASE"
+          ],
+          "enginePolicy": {
+            "stacking": "highest_only"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Wireless-undantaget krockar med det generella +4-taket och inkompatibilitetsreglerna; spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-COM-MULTI-ATTACK-DEFENSE",
+      "status": "open",
+      "conflictType": "stacking_ambiguity",
+      "affectedAnchors": [
+        "ANC.COMBAT.DEFENSE.FIRING_MODE_PENALTY"
+      ],
+      "affectedRules": [
+        "RUL-COM-CORE-MULTI-ATTACK-DEF-FULL",
+        "RUL-COM-CORE-MULTI-ATTACK-DEF-SPLIT"
+      ],
+      "summary": "SR5 Core tillåter Multiple Attacks med Burst Fire, Semi-Auto Burst, Long Burst och Full-Auto men anger inte entydigt om varje mål får hela eldgivningslägets försvarsavdrag (-2/-5/-9) eller ett avdrag proportionellt mot antal kulor per mål (-(floor(kulor/mål) - 1)).",
+      "positions": [
+        {
+          "optionId": "opt_split_rounds_per_target",
+          "label": "Fördela kulorna per mål: avdrag -(floor(kulor / antal mål) - 1), t.ex. 6 skott mot 2 mål ger -2 vardera",
+          "evidenceIds": [
+            "EVD-CORE-COM-MULTI-ATTACK-POOL",
+            "EVD-CORE-COM-MULTI-ATTACK-BURST"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-COM-CORE-MULTI-ATTACK-DEF-SPLIT"
+          }
+        },
+        {
+          "optionId": "opt_full_mode_penalty",
+          "label": "Fullt eldgivningsavdrag mot varje mål enligt Firing Mode Table (-2/-5/-9)",
+          "evidenceIds": [
+            "EVD-CORE-COM-MULTI-ATTACK-BURST",
+            "EVD-CORE-COM-DEF-LB-FA"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-COM-CORE-MULTI-ATTACK-DEF-FULL"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "SR5 Core saknar officiell errata som klargör försvarsavdraget när en salva delas upp över flera mål. Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-COM-CHUNKY-SALSA",
+      "status": "open",
+      "conflictType": "rule_ambiguity",
+      "affectedAnchors": [
+        "ANC.COMBAT.BLAST.EFFECTIVE_DV"
+      ],
+      "affectedRules": [
+        "RUL-COM-CORE-CHUNKY-SALSA-FULL-SUM",
+        "RUL-COM-CORE-CHUNKY-SALSA-HALF-REBOUND"
+      ],
+      "summary": "Vid sprängning i slutet utrymme ('Chunky Salsa', s. 183) beskriver SR5 Core både direkt summering av studsvågor över upp till sex ytor och direkt efteråt att samtidiga explosioner lägger till halva de lägre DV-värdena.",
+      "positions": [
+        {
+          "optionId": "opt_direct_sum_rebounds",
+          "label": "Direkt summering av initial våg + studsvågor (klassisk Chunky Salsa)",
+          "evidenceIds": [
+            "EVD-CORE-COM-CHUNKY-SALSA-DIRECT"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-COM-CORE-CHUNKY-SALSA-FULL-SUM"
+          }
+        },
+        {
+          "optionId": "opt_half_additional_waves",
+          "label": "Halverade studsvågor enligt Multiple Simultaneous Blasts (initial DV + floor(studsvågor / 2))",
+          "evidenceIds": [
+            "EVD-CORE-COM-CHUNKY-SALSA-HALF"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-COM-CORE-CHUNKY-SALSA-HALF-REBOUND"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "SR5 Core ger två angränsande tolkningar för kombinerade tryckvågor i slutet utrymme. Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-CYB-LIMB-ATTRIBUTES",
+      "status": "open",
+      "conflictType": "rule_ambiguity",
+      "affectedAnchors": [
+        "ANC.CYBERLIMB.FULL_BODY_AGI"
+      ],
+      "affectedRules": [
+        "RUL-CYB-CORE-FULL-BODY-4-LIMBS",
+        "RUL-CYB-CORE-FULL-BODY-6-PARTS",
+        "RUL-CYB-CORE-FULL-BODY-WEAKEST"
+      ],
+      "summary": "SR5 Core (s. 455–456) inkluderar cyberskull och -torso i kategorin 'cyberlimbs' trots att de beskrivs som skal, och anger både medelvärde över inblandade lemmar och svagaste lem vid 'careful coordination' utan skarp avgränsning.",
+      "positions": [
+        {
+          "optionId": "opt_4_limbs_average",
+          "label": "Snitt över de 4 egentliga lemmarna (armar + ben, exkl. torso/skalle): floor((armL + armR + legL + legR) / 4)",
+          "evidenceIds": [
+            "EVD-CORE-CYB-LIMBS-AVG"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-CYB-CORE-FULL-BODY-4-LIMBS"
+          }
+        },
+        {
+          "optionId": "opt_6_parts_average",
+          "label": "Helkroppssnitt över alla 6 delar inkl. torso och skalle: floor((armL + armR + legL + legR + torso + skull) / 6)",
+          "evidenceIds": [
+            "EVD-CORE-CYB-TORSO-SKULL",
+            "EVD-CORE-CYB-LIMBS-AVG"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-CYB-CORE-FULL-BODY-6-PARTS"
+          }
+        },
+        {
+          "optionId": "opt_weakest_limb_coordination",
+          "label": "Careful coordination: lägsta värdet bland inblandade lemmar (min(armL, armR, legL, legR))",
+          "evidenceIds": [
+            "EVD-CORE-CYB-WEAKEST"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-CYB-CORE-FULL-BODY-WEAKEST"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "SR5 Core klargör inte entydigt om torso/skalle räknas in i helkroppssnittet eller vilka handlingar som kräver 'careful coordination'. Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-ARM-CUSTOM-FIT-STACK",
+      "status": "open",
+      "conflictType": "stacking_ambiguity",
+      "affectedAnchors": [
+        "ANC.ARMOR.STACKED_EFFECTIVE"
+      ],
+      "affectedRules": [
+        "RUL-ARM-CORE-STACK-CAP-AT-STR",
+        "RUL-ARM-CORE-STACK-ALLOW-OVER-STR"
+      ],
+      "summary": "SR5 Core (s. 169) säger både att maxbonusen från '+'-rustningstillbehör begränsas av Strength och att varje 2 hela poäng över Strength ger -1 AGI/REA-belastning; bord tolkar olika om överskjutande '+'-bonus fortfarande ger rustningsvärde mot belastningen.",
+      "positions": [
+        {
+          "optionId": "opt_cap_armor_at_str_raw",
+          "label": "Strikt STR-tak på rustningsbonusen: wornRating + min(accessoryBonus, STR)",
+          "evidenceIds": [
+            "EVD-CORE-ARM-STACK-CAP"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-ARM-CORE-STACK-CAP-AT-STR"
+          }
+        },
+        {
+          "optionId": "opt_full_accessory_with_encumbrance",
+          "label": "Full '+'-tillbehörsbonus tillåts över STR mot belastningsavdraget: wornRating + accessoryBonus",
+          "evidenceIds": [
+            "EVD-CORE-ARM-STACK-OVER"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-ARM-CORE-STACK-ALLOW-OVER-STR"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Spelgruppen avgör i rule_profiles/*.json om '+'-rustningstillbehör över Strength hårdstryps till STR eller ger fullt rustningsvärde mot belastningsavdrag."
+      }
+    },
+    {
+      "conflictId": "CFL-MAG-FORCE1-REAGENTS-SUSTAIN",
+      "status": "open",
+      "conflictType": "rule_ambiguity",
+      "affectedAnchors": [
+        "ANC.MAGIC.SPELL.SUSTAINING_PENALTY_ACTION"
+      ],
+      "affectedRules": [
+        "RUL-MAG-CORE-SUSTAIN-REAGENTS-FORCE-ONLY",
+        "RUL-MAG-CORE-SUSTAIN-REAGENTS-LIMIT-CHECK"
+      ],
+      "summary": "SR5 Core tillåter att Reagents ersätter Force som Limit på en Force 1-besvärjelse samtidigt som Focused Concentration (s. 74) och Sustaining Focus (s. 319) bokstavligen enbart hänvisar till besvärjelsens Force (inte reagenshöjd Limit eller träffar).",
+      "positions": [
+        {
+          "optionId": "opt_force_only_raw",
+          "label": "Strikt RAW: Focused Concentration / Sustaining Focus prövar enbart Force <= Rating (ger 0 i sustaining-avdrag)",
+          "evidenceIds": [
+            "EVD-CORE-MAG-FC-FORCE-ONLY",
+            "EVD-CORE-MAG-REAGENTS-LIMIT"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-MAG-CORE-SUSTAIN-REAGENTS-FORCE-ONLY"
+          }
+        },
+        {
+          "optionId": "opt_effective_limit_blocks_free_sustain",
+          "label": "Bordsspärr mot Force 1 + Reagents: reagenshöjd Limit > Rating ger ordinarie -2 i sustaining-avdrag",
+          "evidenceIds": [
+            "EVD-CORE-MAG-SUSTAIN-FOCUS",
+            "EVD-CORE-MAG-REAGENTS-LIMIT"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-MAG-CORE-SUSTAIN-REAGENTS-LIMIT-CHECK"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Ingen officiell errata i grundboken stoppar Force 1 + Reagents + Focused Concentration/Sustaining Focus; spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-RIG-GUNNERY-ATTRIBUTE",
+      "status": "open",
+      "conflictType": "rule_contradiction",
+      "affectedAnchors": [
+        "ANC.RIGGING.GUNNERY.POOL"
+      ],
+      "affectedRules": [
+        "RUL-RIG-CORE-GUNNERY-ATTR-LOGIC",
+        "RUL-RIG-CORE-GUNNERY-ATTR-AGILITY"
+      ],
+      "summary": "SR5 Core anger motstridigt kopplat attribut för fjärrstyrd/riggad Gunnery: s. 183–184 anger Gunnery + Logic för remote-operated och Passive Sensor Targeting, medan s. 146 (Gunnery (Agility)) och s. 238 (Control Device-exemplet) anger Gunnery + Agility för drönarmonterade vapen.",
+      "positions": [
+        {
+          "optionId": "opt_logic_remote_and_sensor",
+          "label": "Gunnery + Logic för fjärrstyrda, sensorriktade och jumped-in vapen (s. 183–184)",
+          "evidenceIds": [
+            "EVD-CORE-RIG-GUNNERY-REMOTE-LOGIC",
+            "EVD-CORE-RIG-GUNNERY-PASSIVE-LOGIC"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-RIG-CORE-GUNNERY-ATTR-LOGIC"
+          }
+        },
+        {
+          "optionId": "opt_agility_control_device",
+          "label": "Gunnery + Agility även vid fjärrstyrning/Control Device enligt färdighetsbeskrivningen (s. 146 & s. 238)",
+          "evidenceIds": [
+            "EVD-CORE-RIG-GUNNERY-CONTROL-DEV-AGI"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-RIG-CORE-GUNNERY-ATTR-AGILITY"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Grundboken innehåller direkt motstridiga citat mellan stridskapitlet (s. 183–184) och Matrix/Control Device (s. 238). Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-MTX-PAN-DIRECT-NOISE",
+      "status": "open",
+      "conflictType": "rule_contradiction",
+      "affectedAnchors": [
+        "ANC.MATRIX.ACTION.NOISE_PENALTY"
+      ],
+      "affectedRules": [
+        "RUL-MAT-CORE-HOST-WAN-NOISE-ZERO-ALL",
+        "RUL-MAT-CORE-HOST-WAN-NOISE-ZERO-DIST-ONLY"
+      ],
+      "summary": "SR5 Core s. 233 säger att du inne i en Host är 'directly connected' till alla enheter i dess WAN (vilket enligt s. 232 ignorerar allt brus), medan Rigger-avsnittet s. 267 anger att det bara sätter effektivt fysiskt avstånd till noll (så situationsbrus/spam/static kvarstår).",
+      "positions": [
+        {
+          "optionId": "opt_host_wan_true_direct_connection",
+          "label": "Full Direct Connection i Host WAN: ignorerar både avstånds- och situationsbrus (0 i Noise-avdrag, s. 232–233)",
+          "evidenceIds": [
+            "EVD-CORE-MAT-HOST-WAN-DIRECT",
+            "EVD-CORE-MAT-DIRECT-IGNORE"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-MAT-CORE-HOST-WAN-NOISE-ZERO-ALL"
+          }
+        },
+        {
+          "optionId": "opt_host_wan_zero_distance_only",
+          "label": "Enbart avståndsbrus nollställs i Host WAN: situationsbrus (minus Noise Reduction) kvarstår (s. 267)",
+          "evidenceIds": [
+            "EVD-CORE-RIG-HOST-WAN-DIST-ZERO"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-MAT-CORE-HOST-WAN-NOISE-ZERO-DIST-ONLY"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "SR5 Core s. 233 och s. 267 ger skilda effekter på situationsbrus för enheter i en Host WAN. Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-RIG-HOTSIM-BONUS",
+      "status": "open",
+      "conflictType": "rule_contradiction",
+      "affectedAnchors": [
+        "ANC.MATRIX.ACTION.MODE_BONUS"
+      ],
+      "affectedRules": [
+        "RUL-RIG-CORE-HOTSIM-BONUS-2",
+        "RUL-RIG-CORE-HOTSIM-BONUS-1"
+      ],
+      "summary": "SR5 Core s. 229 ger +2 tärningsbonus i Hot-Sim VR på alla Matrix-handlingar (som s. 266 första stycket även ger till fordonshandlingar när man är Jumped In), men nästa stycke på s. 266 anger bokstavligen +1 tärningsbonus för Hot-Sim vid rigging.",
+      "positions": [
+        {
+          "optionId": "opt_hotsim_plus_2_unified",
+          "label": "Enhetlig Hot-Sim VR-bonus +2 även när Jumped In (s. 229 + s. 266 st. 1)",
+          "evidenceIds": [
+            "EVD-CORE-RIG-MATRIX-BONUS-APPLY",
+            "EVD-CORE-MAT-HOTSIM-BONUS"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-RIG-CORE-HOTSIM-BONUS-2"
+          }
+        },
+        {
+          "optionId": "opt_hotsim_plus_1_rigging_raw",
+          "label": "Bokstavlig rigger-text på s. 266: +1 tärningsbonus i Hot-Sim när Jumped In",
+          "evidenceIds": [
+            "EVD-CORE-RIG-HOTSIM-PLUS-1"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-RIG-CORE-HOTSIM-BONUS-1"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "SR5 Core s. 229 (+2) och s. 266 (+1) motsäger varandra ordagrant i grundboken. Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-MTX-SUBMERSION-KARMA-COST",
+      "status": "open",
+      "conflictType": "rule_contradiction",
+      "affectedAnchors": [
+        "ANC.MATRIX.SUBMERSION.KARMA_COST"
+      ],
+      "affectedRules": [
+        "RUL-MAT-CORE-SUBMERSION-KARMA-RAW",
+        "RUL-MAT-CORE-SUBMERSION-KARMA-ERRATA"
+      ],
+      "summary": "SR5 Core s. 257 anger bokstavligen '10 x (Grade x 3) Karma' för Submersion (välkänt tryckfel för 10 + Grade x 3, parallellt med Initiation på s. 325).",
+      "positions": [
+        {
+          "optionId": "opt_submersion_raw_printed",
+          "label": "Bokstavlig tryckt SR5 Core s. 257: 10 x (Grade x 3) Karma",
+          "evidenceIds": [
+            "EVD-CORE-MTX-SUBMERSION-RAW"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-MAT-CORE-SUBMERSION-KARMA-RAW"
+          }
+        },
+        {
+          "optionId": "opt_submersion_errata_plus",
+          "label": "Errata / Initiation-parallell (s. 325): 10 + (Grade x 3) Karma",
+          "evidenceIds": [
+            "EVD-CORE-MTX-SUBMERSION-INIT"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-MAT-CORE-SUBMERSION-KARMA-ERRATA"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Tryckta SR5 Core s. 257 skriver multiplikation ('10 x (Grade x 3)') istället för addition som i Initiation s. 325. Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-COM-BOW-DAMAGE-RATING",
+      "status": "open",
+      "conflictType": "rule_contradiction",
+      "affectedAnchors": [
+        "ANC.COMBAT.BOW.EFFECTIVE_RATING"
+      ],
+      "affectedRules": [
+        "RUL-COM-CORE-BOW-RATING-BOW-ARROW",
+        "RUL-COM-CORE-BOW-RATING-STR-BOW-ARROW"
+      ],
+      "summary": "SR5 Core s. 184 beräknar bågens bas-Rating för skada som min(Bow Rating, Arrow Rating), medan s. 424 även begränsar skada och räckvidd med skyttens Strength: min(Strength, Bow Rating, Arrow Rating).",
+      "positions": [
+        {
+          "optionId": "opt_bow_min_str_bow_arrow",
+          "label": "SR5 Core s. 424: lägsta av Strength, Bow Rating och Arrow Rating",
+          "evidenceIds": [
+            "EVD-CORE-COM-BOW-DMG-424"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-COM-CORE-BOW-RATING-STR-BOW-ARROW"
+          }
+        },
+        {
+          "optionId": "opt_bow_min_bow_arrow_only",
+          "label": "SR5 Core s. 184: lägsta av Bow Rating och Arrow Rating (oavsett Strength)",
+          "evidenceIds": [
+            "EVD-CORE-COM-BOW-DMG-184"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-COM-CORE-BOW-RATING-BOW-ARROW"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "SR5 Core s. 184 och s. 424 anger olika uppsättningar termer i min()-beräkningen för bågskada. Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-SOC-TROLL-LIFESTYLE-COST",
+      "status": "open",
+      "conflictType": "rule_contradiction",
+      "affectedAnchors": [
+        "ANC.SOCIAL.LIFESTYLE.METATYPE_MULTIPLIER_PCT"
+      ],
+      "affectedRules": [
+        "RUL-SOC-CORE-LIFESTYLE-TROLL-MULT",
+        "RUL-SOC-CORE-LIFESTYLE-TROLL-150-P96"
+      ],
+      "summary": "SR5 Core s. 96 anger +50 % Lifestyle-kostnad (150 %) för troll, medan s. 421 anger fördubblad Lifestyle-kostnad (+100 % = 200 %, 'the troll tax').",
+      "positions": [
+        {
+          "optionId": "opt_troll_lifestyle_200_p421",
+          "label": "SR5 Core s. 421: fördubblad Lifestyle-kostnad för troll (200 %)",
+          "evidenceIds": [
+            "EVD-CORE-SOC-LS-TROLL"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SOC-CORE-LIFESTYLE-TROLL-MULT"
+          }
+        },
+        {
+          "optionId": "opt_troll_lifestyle_150_p96",
+          "label": "SR5 Core s. 96: +50 % Lifestyle-kostnad för troll (150 %)",
+          "evidenceIds": [
+            "EVD-CORE-SOC-LS-TROLL-150"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SOC-CORE-LIFESTYLE-TROLL-150-P96"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "SR5 Core s. 96 (+50 %) och s. 421 (+100 %) motsäger varandra ordagrant för troll-livsstil. Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-ESS-HOLE-UPGRADE",
+      "status": "open",
+      "conflictType": "rule_ambiguity",
+      "affectedAnchors": [
+        "ANC.ESS.UPGRADE_NET_LOSS"
+      ],
+      "affectedRules": [
+        "RUL-ESS-CF-HOLE-FILL-REUSE",
+        "RUL-ESS-CORE-HOLE-NO-REUSE-RAW",
+        "RUL-ESS-CF-HOLE-UPGRADE-DIFF-ONLY"
+      ],
+      "summary": "SR5 Core (s. 52) anger att förlorad Essence aldrig återvänder utan att definiera Essence Hole, medan Chrome Flesh (s. 156–157) uttryckligen förutsätter Essence Hole för borttagna implantat ('no Essence hole remaining to be filled', Revitalization). Bord tolkar olika om nya implantat fyller hålet, betalar full Essence på nytt, eller bara betalar nettoskillnaden vid uppgradering.",
+      "positions": [
+        {
+          "optionId": "opt_fill_essence_hole_standard",
+          "label": "Standard Shadowrun Essence Hole: ny cyber/bioware fyller borttaget hål först (prior + max(0, ny - hål))",
+          "evidenceIds": [
+            "EVD-CF-ESS-HOLE-EXISTS",
+            "EVD-CF-REVITALIZATION-REMOVED"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-ESS-CF-HOLE-FILL-REUSE"
+          }
+        },
+        {
+          "optionId": "opt_strict_no_hole_reuse_core_raw",
+          "label": "Strikt SR5 Core RAW: inget återanvändbart Essence-hål, varje nytt implantat kostar full Essence (prior + ny)",
+          "evidenceIds": [
+            "EVD-CORE-ESS-NEVER-BACK"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-ESS-CORE-HOLE-NO-REUSE-RAW"
+          }
+        },
+        {
+          "optionId": "opt_upgrade_refunds_difference",
+          "label": "Uppgraderingsdifferens: byte till högre grade debiterar enbart netto-Essence (prior - gammal + ny)",
+          "evidenceIds": [
+            "EVD-CF-REVITALIZATION-REMOVED"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-ESS-CF-HOLE-UPGRADE-DIFF-ONLY"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Ingen officiell errata fastställer formellt hur Essence Hole hanteras vid borttagning och grade-uppgradering. Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-SKL-SKILL-GROUP-TRAINING-TIME",
+      "status": "open",
+      "conflictType": "rule_contradiction",
+      "affectedAnchors": [
+        "ANC.TRAINING.SKILL_GROUP_WEEKS"
+      ],
+      "affectedRules": [
+        "RUL-SKL-CORE-SKILL-GROUP-TRAINING-MONTH",
+        "RUL-SKL-CORE-SKILL-GROUP-TRAINING-2WEEKS"
+      ],
+      "summary": "SR5 Core s. 105 anger träningstid för Skill Groups som '[new Rating] x 1 month' (4 veckor), medan Improvement Rate-tabellen på s. 107 anger 'New Rating x 2 weeks'.",
+      "positions": [
+        {
+          "optionId": "opt_text_1_month",
+          "label": "SR5 Core s. 105 löptext: New Rating × 1 månad (4 veckor)",
+          "evidenceIds": [
+            "EVD-CORE-SKL-GRP-TRAIN-MONTH"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SKL-CORE-SKILL-GROUP-TRAINING-MONTH"
+          }
+        },
+        {
+          "optionId": "opt_table_2_weeks",
+          "label": "SR5 Core s. 107 tabell: New Rating × 2 veckor",
+          "evidenceIds": [
+            "EVD-CORE-SKL-GRP-TRAIN-2WKS"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SKL-CORE-SKILL-GROUP-TRAINING-2WEEKS"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "SR5 Core s. 105 ('1 month') och s. 107 ('2 weeks') anger olika tidsenheter för höjning av Skill Group. Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-COM-BLIND-FIRE-CONCEALED-DEFENSE",
+      "status": "open",
+      "conflictType": "rule_contradiction",
+      "affectedAnchors": [
+        "ANC.COMBAT.BLIND_FIRE.CONCEALED_DEFENSE_BONUS"
+      ],
+      "affectedRules": [
+        "RUL-COM-CORE-BLIND-FIRE-COVER-PLUS4",
+        "RUL-COM-CORE-BLIND-FIRE-UNAWARE-ZERO"
+      ],
+      "summary": "SR5 Core s. 190 anger att både anfallarens Blind Fire (-6) och försvararens Good Cover (+4) gäller mot ett helt skymt mål, medan s. 197 (Shooting Through Barriers) anger att den helt dolda försvararen räknas som omedveten (0 försvarstärningar).",
+      "positions": [
+        {
+          "optionId": "opt_good_cover_plus4_p190",
+          "label": "SR5 Core s. 190: Mål bakom fullt skydd får +4 Good Cover i försvar samtidigt med -6 Blind Fire",
+          "evidenceIds": [
+            "EVD-CORE-COM-BLIND-COVER-190"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-COM-CORE-BLIND-FIRE-COVER-PLUS4"
+          }
+        },
+        {
+          "optionId": "opt_unaware_no_defense_p197",
+          "label": "SR5 Core s. 197: Helt dold försvarare bakom barriär räknas som omedveten (0 försvarsbonus)",
+          "evidenceIds": [
+            "EVD-CORE-COM-BLIND-BARRIER-197"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-COM-CORE-BLIND-FIRE-UNAWARE-ZERO"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "SR5 Core s. 190 och s. 197 ger direkt motstridiga utfall för försvarstest när målet är helt dolt bakom barriär. Spelgruppen väljer linje i rule_profiles/*.json."
+      }
+    },
+    {
+      "conflictId": "CFL-ERR-SPRITE-MAX-REGISTERED",
+      "status": "resolved",
+      "conflictType": "errata_supersession",
+      "affectedAnchors": [
+        "ANC.MATRIX.SPRITE.MAX_REGISTERED"
+      ],
+      "affectedRules": [
+        "RUL-ERR14-SPRITE-MAX-REGISTERED-LOGIC",
+        "RUL-MAT-CORE-SPRITE-MAX-REGISTERED"
+      ],
+      "summary": "SR5 Core s. 256 anger max antal registrerade sprites till Charisma, medan SR5 Core Errata (02/09/2014 s. 3) ändrar det till Logic.",
+      "positions": [
+        {
+          "optionId": "opt_err14_logic",
+          "label": "Officiell errata (02/09/2014): max antal registrerade sprites = Logic",
+          "evidenceIds": [
+            "EVD-ERR14-SPRITE-MAX-REGISTERED-LOGIC"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-ERR14-SPRITE-MAX-REGISTERED-LOGIC"
+          }
+        },
+        {
+          "optionId": "opt_core_printed_charisma",
+          "label": "Tryckt SR5 Core s. 256: max antal registrerade sprites = Charisma",
+          "evidenceIds": [
+            "EVD-CORE-MAT-SPRITE-MAX-REG"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-MAT-CORE-SPRITE-MAX-REGISTERED"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": "opt_err14_logic",
+        "rationale": "Löst av officiell SR5 Core Errata 02/09/2014 s. 3."
+      }
+    },
+    {
+      "conflictId": "CFL-ERR-PERISCOPE-CORNER-PENALTY",
+      "status": "resolved",
+      "conflictType": "errata_supersession",
+      "affectedAnchors": [
+        "ANC.GEAR.CORNER_SHOOT_PENALTY"
+      ],
+      "affectedRules": [
+        "RUL-ERR14-PERISCOPE-WIRELESS-CORNER",
+        "RUL-GEAR-CORE-PERISCOPE-CORNER-PEN"
+      ],
+      "summary": "SR5 Core s. 432 anger att trådlöst periskop minskar hörnstraffet till -2, medan SR5 Core Errata (02/09/2014 s. 4) ändrar det till -1.",
+      "positions": [
+        {
+          "optionId": "opt_err14_minus_1",
+          "label": "Officiell errata (02/09/2014): -1 tärningsavdrag vid skott runt hörn med trådlöst periskop",
+          "evidenceIds": [
+            "EVD-ERR14-PERISCOPE-WIRELESS-CORNER"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-ERR14-PERISCOPE-WIRELESS-CORNER"
+          }
+        },
+        {
+          "optionId": "opt_core_printed_minus_2",
+          "label": "Tryckt SR5 Core s. 432: -2 tärningsavdrag vid skott runt hörn med trådlöst periskop",
+          "evidenceIds": [
+            "EVD-CORE-GR-PERIS"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-GEAR-CORE-PERISCOPE-CORNER-PEN"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": "opt_err14_minus_1",
+        "rationale": "Löst av officiell SR5 Core Errata 02/09/2014 s. 4."
+      }
+    },
+    {
+      "conflictId": "CFL-ERR-RG-REPAIR-MATERIALS-PCT",
+      "status": "resolved",
+      "conflictType": "errata_supersession",
+      "affectedAnchors": [
+        "ANC.RG.REPAIR.MELEE_MATERIAL_COST_PCT"
+      ],
+      "affectedRules": [
+        "RUL-RG-ERR14-REPAIR-BOX-COST-PCT",
+        "RUL-RG-S3-REPAIR-MELEE-MATERIAL-COST"
+      ],
+      "summary": "Run & Gun s. 154 anger 10 %/50 %/25 %/15 % materialkostnad per ruta/förlust vid reparation, medan Run & Gun Errata (09/23/2014) sänker dessa till 2 %/10 %/5 %/3 %.",
+      "positions": [
+        {
+          "optionId": "opt_rg_err14_2pct",
+          "label": "Officiell errata (09/23/2014): 2 % per skaderuta (+10 %/5 %/3 %)",
+          "evidenceIds": [
+            "EVD-RG-ERR14-REPAIR-BOX-COST-PCT"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-RG-ERR14-REPAIR-BOX-COST-PCT"
+          }
+        },
+        {
+          "optionId": "opt_rg_printed_10pct",
+          "label": "Tryckt Run & Gun s. 154: 10 % per skaderuta (+50 %/25 %/15 %)",
+          "evidenceIds": [
+            "EVD-RG-S3-REPAIR-MELEE-MATERIAL-COST"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-RG-S3-REPAIR-MELEE-MATERIAL-COST"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": "opt_rg_err14_2pct",
+        "rationale": "Löst av officiell Run & Gun Errata 09/23/2014."
+      }
+    },
+    {
+      "conflictId": "CFL-ERR-SG-ENDOWMENT-MAX-TARGETS",
+      "status": "resolved",
+      "conflictType": "errata_supersession",
+      "affectedAnchors": [
+        "ANC.SG.SPIRIT.ENDOWMENT_MAX_TARGETS"
+      ],
+      "affectedRules": [
+        "RUL-SG-ERR14-ENDOWMENT-MAX-TARGETS",
+        "RUL-SG-S5-ENDOWMENT-TARGETS"
+      ],
+      "summary": "Street Grimoire s. 195 anger Endowment-maxmål som Magic x 2, medan Street Grimoire Errata (09/24/2014) ändrar detta till Magic.",
+      "positions": [
+        {
+          "optionId": "opt_sg_err14_magic",
+          "label": "Officiell errata (09/24/2014): max mål = andens Magic",
+          "evidenceIds": [
+            "EVD-SG-ERR14-ENDOWMENT-MAX-TARGETS"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SG-ERR14-ENDOWMENT-MAX-TARGETS"
+          }
+        },
+        {
+          "optionId": "opt_sg_printed_2x_magic",
+          "label": "Tryckt Street Grimoire s. 195: max mål = andens Magic x 2",
+          "evidenceIds": [
+            "EVD-SG-S5-ENDOWMENT-TARGETS"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SG-S5-ENDOWMENT-TARGETS"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": "opt_sg_err14_magic",
+        "rationale": "Löst av officiell Street Grimoire Errata 09/24/2014."
+      }
+    },
+    {
+      "conflictId": "CFL-ERR-SG-AMBIDEXTERITY-DURATION",
+      "status": "resolved",
+      "conflictType": "errata_supersession",
+      "affectedAnchors": [
+        "ANC.SG.SPELL.AMBIDEXTERITY_TURNS"
+      ],
+      "affectedRules": [
+        "RUL-SG-ERR14-AMBIDEXTERITY-DURATION",
+        "RUL-SG-S2-AMBIDEXTERITY-TURNS"
+      ],
+      "summary": "Street Grimoire anger Sustained (minst 2 rundor) för Ambidexterity, medan Street Grimoire Errata (09/24/2014) ändrar varaktigheten till Instantaneous (1 Combat Turn per träff).",
+      "positions": [
+        {
+          "optionId": "opt_sg_err14_hits",
+          "label": "Officiell errata (09/24/2014): 1 Combat Turn per träff",
+          "evidenceIds": [
+            "EVD-SG-ERR14-AMBIDEXTERITY-DURATION"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SG-ERR14-AMBIDEXTERITY-DURATION"
+          }
+        },
+        {
+          "optionId": "opt_sg_printed_min2",
+          "label": "Tryckt Street Grimoire: minst 2 rundor (max(2, träffar))",
+          "evidenceIds": [
+            "EVD-SG-S2-AMBIDEXTERITY-TURNS"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SG-S2-AMBIDEXTERITY-TURNS"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": "opt_sg_err14_hits",
+        "rationale": "Löst av officiell Street Grimoire Errata 09/24/2014."
+      }
+    },
+    {
+      "conflictId": "CFL-CROSS-FIRST-AID-BOXES-CORE-VS-BB",
+      "status": "open",
+      "conflictType": "cross_book_contradiction",
+      "affectedAnchors": [
+        "ANC.VITALITY.FIRST_AID.EFFECTIVE_BOXES"
+      ],
+      "affectedRules": [
+        "RUL-BB-CUF-TREATMENT-STABILIZED-BOXES",
+        "RUL-VIT-CORE-FIRST-AID-BOXES-NORMAL"
+      ],
+      "summary": "SR5 Core begränsar First Aid-läkta rutor till min(netHits, First Aid), medan Bullets & Bandages (Care Under Fire) låter medkit-betyg ersätta First Aid och dubblar läkta rutor (2 x min(netHits, max(Skill, Medkit))).",
+      "positions": [
+        {
+          "optionId": "opt_bb_care_under_fire",
+          "label": "Bullets & Bandages (Care Under Fire): 2 x min(netHits, max(Skill, Medkit))",
+          "evidenceIds": [
+            "EVD-BB-CUF-TREATMENT-STABILIZED-BOXES"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-BB-CUF-TREATMENT-STABILIZED-BOXES"
+          }
+        },
+        {
+          "optionId": "opt_core_first_aid_cap",
+          "label": "SR5 Core: strikt min(netHits, First Aid Skill)",
+          "evidenceIds": [
+            "EVD-CORE-VIT-FA-CAP"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-VIT-CORE-FIRST-AID-BOXES-NORMAL"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Frivillig medicinsk tilläggsregel i Bullets & Bandages krockar direkt med SR5 Core First Aid-taket."
+      }
+    },
+    {
+      "conflictId": "CFL-CROSS-DRONE-CM-CORE-VS-R5",
+      "status": "open",
+      "conflictType": "cross_book_contradiction",
+      "affectedAnchors": [
+        "ANC.VEHICLE.DRONE_CONDITION_MONITOR.MAX"
+      ],
+      "affectedRules": [
+        "RUL-R5-DRONE-ANTHRO-CM",
+        "RUL-VEH-CORE-DRONE-CONDITION-MONITOR"
+      ],
+      "summary": "SR5 Core beräknar drönares Condition Monitor som 6 + ceil(Body/2), medan Rigger 5.0 ger antropomorfiska drönare 8 + floor(Body/2).",
+      "positions": [
+        {
+          "optionId": "opt_r5_anthro_cm",
+          "label": "Rigger 5.0 (Antropomorfisk drönare): 8 + floor(Body/2)",
+          "evidenceIds": [
+            "EVD-R5-DRONE-ANTHRO-CM"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-R5-DRONE-ANTHRO-CM"
+          }
+        },
+        {
+          "optionId": "opt_core_drone_cm",
+          "label": "SR5 Core standardformel: 6 + ceil(Body/2)",
+          "evidenceIds": [
+            "EVD-CORE-DRONE-CM"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-VEH-CORE-DRONE-CONDITION-MONITOR"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Rigger 5.0 introducerar avvikande bas och avrundning för antropomorfiska drönare jämfört med SR5 Core."
+      }
+    },
+    {
+      "conflictId": "CFL-CROSS-SMALL-THROWN-READY-CORE-VS-HT",
+      "status": "open",
+      "conflictType": "cross_book_contradiction",
+      "affectedAnchors": [
+        "ANC.COMBAT.READY_WEAPON.SMALL_THROWN_COUNT"
+      ],
+      "affectedRules": [
+        "RUL-HT-SIG-SYRINGE-READY",
+        "RUL-COM-CORE-READY-SMALL-THROWN"
+      ],
+      "summary": "SR5 Core låter en spelare förbereda ceil(Agility/2) små kastvapen per handling, medan Hard Targets använder floor(Agility/2) för sprutpilar (syringe darts).",
+      "positions": [
+        {
+          "optionId": "opt_ht_syringe_floor",
+          "label": "Hard Targets (Syringe Ready): floor(Agility/2)",
+          "evidenceIds": [
+            "EVD-HT-SIG-SYRINGE-READY"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-HT-SIG-SYRINGE-READY"
+          }
+        },
+        {
+          "optionId": "opt_core_thrown_ceil",
+          "label": "SR5 Core (Ready Small Thrown): ceil(Agility/2)",
+          "evidenceIds": [
+            "EVD-CORE-COM-READY-THR"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-COM-CORE-READY-SMALL-THROWN"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Skiljaktig avrundning (floor vs ceil) mellan Hard Targets och SR5 Core vid udda Agility."
+      }
+    },
+    {
+      "conflictId": "CFL-CROSS-REPAIR-PARTS-COST-RG-VS-R5",
+      "status": "open",
+      "conflictType": "cross_book_contradiction",
+      "affectedAnchors": [
+        "ANC.RG.REPAIR.MATERIALS_COST"
+      ],
+      "affectedRules": [
+        "RUL-R5-S4-REPAIR-PARTS-COST",
+        "RUL-RG-S5-REPAIR-MATERIALS-COST"
+      ],
+      "summary": "Run & Gun s. 144 (allmän reparation) anger 10 % av ursprungspriset per reparerad skaderuta, medan Rigger 5.0 s. 29 (fordon/drönare) anger 5 % per skaderuta.",
+      "positions": [
+        {
+          "optionId": "opt_r5_vehicle_5pct",
+          "label": "Rigger 5.0 s. 29: 5 % av kostnaden per reparerad ruta",
+          "evidenceIds": [
+            "EVD-R5-S4-REPAIR-PARTS-COST"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-R5-S4-REPAIR-PARTS-COST"
+          }
+        },
+        {
+          "optionId": "opt_rg_general_10pct",
+          "label": "Run & Gun s. 144: 10 % av kostnaden per reparerad ruta",
+          "evidenceIds": [
+            "EVD-RG-S5-REPAIR-MATERIALS-COST"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-RG-S5-REPAIR-MATERIALS-COST"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Run & Gun och Rigger 5.0 anger olika procentsatser för reparationsdelar."
+      }
+    },
+    {
+      "conflictId": "CFL-CROSS-CALLED-SHOT-RG-VS-SL",
+      "status": "open",
+      "conflictType": "cross_book_contradiction",
+      "affectedAnchors": [
+        "ANC.COMBAT.ATTACK.CALLED_SHOT_PENALTY"
+      ],
+      "affectedRules": [
+        "RUL-RG-S2-CS-LOCATION-MODIFIER",
+        "RUL-SL-NAUSEA-CALLED-SHOT-PENALTY",
+        "RUL-RG-S2-CS-THROUGH-AND-THROUGH-PEN"
+      ],
+      "summary": "Called Shots från Run & Gun (Location-tabeller) och Street Lethal (Nausea -6) ersätter båda standardavdraget -4 på Called Shot-pölen utan inbördes prioritet.",
+      "positions": [
+        {
+          "optionId": "opt_rg_location_penalty",
+          "label": "Run & Gun Called Shot Location-modifikation",
+          "evidenceIds": [
+            "EVD-RG-S2-CS-LOCATION-MODIFIER"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-RG-S2-CS-LOCATION-MODIFIER"
+          }
+        },
+        {
+          "optionId": "opt_sl_nausea_penalty",
+          "label": "Street Lethal Nausea Called Shot (-6)",
+          "evidenceIds": [
+            "EVD-SL-NAUSEA-CALLED-SHOT-PENALTY"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SL-NAUSEA-CALLED-SHOT-PENALTY"
+          }
+        },
+        {
+          "optionId": "opt_rg_through_and_through",
+          "label": "Run & Gun Called Shot Through and Through (-(Armor + ceil(Body/2)))",
+          "evidenceIds": [
+            "EVD-RG-S2-CS-THROUGH-AND-THROUGH-PEN"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-RG-S2-CS-THROUGH-AND-THROUGH-PEN"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": null,
+        "rationale": "Två alternativa Called Shot-ersättningar från Run & Gun och Street Lethal krockar om båda aktiveras samtidigt."
+      }
+    },
+    {
+      "conflictId": "CFL-ERR-SG-DIGITAL-CELERITY-PERC",
+      "status": "resolved",
+      "conflictType": "errata_supersession",
+      "affectedAnchors": [
+        "ANC.PERCEPTION.MODIFIER"
+      ],
+      "affectedRules": [
+        "RUL-SG-ERR14-DIGITAL-CELERITY-PERC",
+        "RUL-SG-S3-DIGITAL-CELERITY-PERCEPTION"
+      ],
+      "summary": "Street Grimoire s. 175 anger -1 Perception per Nimble Fingers-nivå för Digital Celerity, medan Street Grimoire Errata (09/24/2014 s. 4) ändrar detta till -1 per Initiate Grade.",
+      "positions": [
+        {
+          "optionId": "opt_sg_err14_initiate_grade",
+          "label": "Officiell errata (09/24/2014): -1 Perception per Initiate Grade",
+          "evidenceIds": [
+            "EVD-SG-ERR14-DIGITAL-CELERITY-PERC"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SG-ERR14-DIGITAL-CELERITY-PERC"
+          }
+        },
+        {
+          "optionId": "opt_sg_printed_nimble_fingers",
+          "label": "Tryckt Street Grimoire s. 175: -1 Perception per Nimble Fingers-nivå",
+          "evidenceIds": [
+            "EVD-SG-S3-DIGITAL-CELERITY-PERCEPTION"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SG-S3-DIGITAL-CELERITY-PERCEPTION"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": "opt_sg_err14_initiate_grade",
+        "rationale": "Löst av officiell Street Grimoire Errata 09/24/2014 s. 4."
+      }
+    },
+    {
+      "conflictId": "CFL-ERR-SG-AUTHORITATIVE-TONE-VS-COMMANDING-VOICE",
+      "status": "resolved",
+      "conflictType": "errata_supersession",
+      "affectedAnchors": [
+        "ANC.SKILL.ACTIVE.DICE_POOL"
+      ],
+      "affectedRules": [
+        "RUL-SG-ERR14-AUTHORITATIVE-TONE-SOCIAL",
+        "RUL-SG-S4-ADEPT-COMMANDING-VOICE"
+      ],
+      "summary": "Street Grimoire Errata (09/24/2014 s. 4) ersätter adeptkraften Commanding Voice (s. 188) med Authoritative Tone (max +3).",
+      "positions": [
+        {
+          "optionId": "opt_sg_err14_authoritative_tone",
+          "label": "Officiell errata (09/24/2014): Authoritative Tone (max +3)",
+          "evidenceIds": [
+            "EVD-SG-ERR14-AUTHORITATIVE-TONE-SOCIAL"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SG-ERR14-AUTHORITATIVE-TONE-SOCIAL"
+          }
+        },
+        {
+          "optionId": "opt_sg_printed_commanding_voice",
+          "label": "Tryckt Street Grimoire s. 188: Commanding Voice (level - extraSubjects)",
+          "evidenceIds": [
+            "EVD-SG-S4-ADEPT-COMMANDING-VOICE"
+          ],
+          "enginePolicy": {
+            "chooseRuleId": "RUL-SG-S4-ADEPT-COMMANDING-VOICE"
+          }
+        }
+      ],
+      "rawResolution": {
+        "chosenOptionId": "opt_sg_err14_authoritative_tone",
+        "rationale": "Löst av officiell Street Grimoire Errata 09/24/2014 s. 4 (Authoritative Tone ersätter Commanding Voice)."
+      }
+    }
+  ]
+}

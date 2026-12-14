@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Monotont nedbränningstak för äldre olänkade rule_extracted-stycken per bok. Får aldrig höjas; ska sänkas tills alla böcker når 0.",
+  "maxUnlinkedRuleExtractedByBook": {
+    "aetherology": 0,
+    "assassins_primer": 0,
+    "better_than_bad": 0,
+    "bullets_and_bandages": 0,
+    "chrome_flesh": 0,
+    "complete_trog": 0,
+    "cutting_aces": 0,
+    "data_trails": 0,
+    "forbidden_arcana": 0,
+    "gun_heaven_3": 0,
+    "hard_targets": 0,
+    "howling_shadows": 0,
+    "kill_code": 0,
+    "rigger_5_0": 0,
+    "run_and_gun": 0,
+    "run_and_gun_errata_2014_09_23": 0,
+    "run_faster": 0,
+    "sr5_core": 0,
+    "sr5_core_errata_2014_02_09": 0,
+    "sr5_core_errata_official_thread": 0,
+    "stolen_souls": 0,
+    "street_grimoire": 0,
+    "street_grimoire_errata_2014_09_24": 0,
+    "street_lethal": 0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "anchors": [
+    "anchors/attributes.json",
+    "anchors/combat.json",
+    "anchors/derived_stats.json",
+    "anchors/essence.json",
+    "anchors/gear.json",
+    "anchors/magic.json",
+    "anchors/matrix.json",
+    "anchors/qualities.json",
+    "anchors/skills.json",
+    "anchors/social.json",
+    "anchors/vitality.json"
+  ],
+  "rules": [
+    "rules/attributes.json",
+    "rules/combat.json",
+    "rules/derived_stats.json",
+    "rules/essence.json",
+    "rules/gear.json",
+    "rules/magic.json",
+    "rules/matrix.json",
+    "rules/qualities.json",
+    "rules/skills.json",
+    "rules/social.json",
+    "rules/vitality.json"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "PROF-CYBERLIMB-WEAKEST-TEST",
+  "name": "Cyberlimb Careful Coordination Testprofil (Core + Chrome Flesh)",
+  "mode": "campaign",
+  "enabledBooks": [
+    {
+      "bookId": "sr5_core",
+      "errataLevel": "latest_verified"
+    },
+    {
+      "bookId": "chrome_flesh",
+      "errataLevel": "latest_verified"
+    }
+  ],
+  "missingBookPolicy": "allow_with_warning",
+  "conflictSelections": {
+    "CFL-CYB-LIMB-ATTRIBUTES": {
+      "optionId": "opt_weakest_limb_coordination",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för tredje konfliktpositionen: careful coordination (svagaste lem)."
+    },
+    "CFL-ESS-HOLE-UPGRADE": {
+      "optionId": "opt_upgrade_refunds_difference",
+      "decidedAt": "2026-11-28",
+      "note": "Testprofil för tredje konfliktpositionen: uppgradering debiterar enbart netto-Essence."
+    }
+  },
+  "houseRules": []
+}

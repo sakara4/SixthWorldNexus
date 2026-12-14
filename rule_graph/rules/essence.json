@@ -1,0 +1,1466 @@
+{
+  "schemaVersion": "1.0",
+  "domain": "essence",
+  "rules": [
+    {
+      "ruleId": "RUL-ESS-CORE-BASE-COST",
+      "title": "Augmentation Base Essence Cost",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ESS-BASE",
+          "bookId": "sr5_core",
+          "page": 451,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "self.baseEssenceCost"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "fact": "self.baseEssenceCost"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+        "operation": "base",
+        "valueExpr": {
+          "fact": "self.baseEssenceCost"
+        },
+        "stackingGroup": "essence_item_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-ESS-BASE"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CORE-GRADE-ALPHA",
+      "title": "Alphaware Essence Multiplier (×0.80)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-GRADES",
+          "bookId": "sr5_core",
+          "page": 451,
+          "relationType": "modifies",
+          "targetRuleId": "RUL-ESS-CORE-BASE-COST"
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "self.type",
+          "self.grade"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "in": [
+                {
+                  "fact": "self.type"
+                },
+                [
+                  "cyberware",
+                  "bioware"
+                ]
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "self.grade"
+                },
+                "alpha"
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+        "operation": "multiply",
+        "multiplierRole": "grade",
+        "value": 0.8,
+        "offset": -0.2,
+        "stackingGroup": "essence_item_multiplier",
+        "resolutionPolicy": null
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "unresolved",
+        "effectResolutionRef": "CFL-ESS-USED-BIOCOMP-ADAPSIN"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CORE-GRADE-BETA",
+      "title": "Betaware Essence Multiplier (×0.70)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-GRADES",
+          "bookId": "sr5_core",
+          "page": 451,
+          "relationType": "modifies",
+          "targetRuleId": "RUL-ESS-CORE-BASE-COST"
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "self.type",
+          "self.grade"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "in": [
+                {
+                  "fact": "self.type"
+                },
+                [
+                  "cyberware",
+                  "bioware"
+                ]
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "self.grade"
+                },
+                "beta"
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+        "operation": "multiply",
+        "multiplierRole": "grade",
+        "value": 0.7,
+        "offset": -0.3,
+        "stackingGroup": "essence_item_multiplier",
+        "resolutionPolicy": null
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "unresolved",
+        "effectResolutionRef": "CFL-ESS-USED-BIOCOMP-ADAPSIN"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CORE-GRADE-DELTA",
+      "title": "Deltaware Essence Multiplier (×0.50)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-GRADES",
+          "bookId": "sr5_core",
+          "page": 451,
+          "relationType": "modifies",
+          "targetRuleId": "RUL-ESS-CORE-BASE-COST"
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "self.type",
+          "self.grade"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "in": [
+                {
+                  "fact": "self.type"
+                },
+                [
+                  "cyberware",
+                  "bioware"
+                ]
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "self.grade"
+                },
+                "delta"
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+        "operation": "multiply",
+        "multiplierRole": "grade",
+        "value": 0.5,
+        "offset": -0.5,
+        "stackingGroup": "essence_item_multiplier",
+        "resolutionPolicy": null
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "unresolved",
+        "effectResolutionRef": "CFL-ESS-USED-BIOCOMP-ADAPSIN"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CORE-GRADE-USED",
+      "title": "Used Grade Essence Multiplier (×1.25)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-GRADES",
+          "bookId": "sr5_core",
+          "page": 451,
+          "relationType": "modifies",
+          "targetRuleId": "RUL-ESS-CORE-BASE-COST"
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "self.type",
+          "self.grade"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "in": [
+                {
+                  "fact": "self.type"
+                },
+                [
+                  "cyberware",
+                  "bioware"
+                ]
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "self.grade"
+                },
+                "used"
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+        "operation": "multiply",
+        "multiplierRole": "grade",
+        "value": 1.25,
+        "offset": 0.25,
+        "stackingGroup": "essence_item_multiplier",
+        "resolutionPolicy": null
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "unresolved",
+        "effectResolutionRef": "CFL-ESS-USED-BIOCOMP-ADAPSIN"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CF-BIOCOMPATIBILITY",
+      "title": "Biocompatibility Quality (-10 % Essence Cost)",
+      "domain": "qualities",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-BIOCOMP",
+          "bookId": "chrome_flesh",
+          "page": 54,
+          "relationType": "modifies",
+          "targetRuleId": "RUL-ESS-CORE-BASE-COST"
+        }
+      ],
+      "paramsSchema": {
+        "targetCategory": {
+          "type": "enum",
+          "values": [
+            "cyberware",
+            "bioware"
+          ],
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.targetCategory",
+          "self.type"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "self.type"
+                },
+                {
+                  "fact": "instance.params.targetCategory"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+        "operation": "multiply",
+        "multiplierRole": "discount",
+        "value": 0.9,
+        "offset": -0.1,
+        "stackingGroup": "essence_item_multiplier",
+        "resolutionPolicy": null
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "unresolved",
+        "effectResolutionRef": "CFL-ESS-USED-BIOCOMP-ADAPSIN"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CF-ADAPSIN-CYBER-REDUCTION",
+      "title": "Adapsin Genetech Cyberware Reduction (-10 % efter installation)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-ADAPSIN",
+          "bookId": "chrome_flesh",
+          "page": 156,
+          "relationType": "modifies",
+          "targetRuleId": "RUL-ESS-CORE-BASE-COST"
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.genetech.adapsin.present",
+          "self.type"
+        ],
+        "conditionalRequiredFacts": [
+          {
+            "when": {
+              "and": [
+                {
+                  "eq": [
+                    {
+                      "fact": "character.genetech.adapsin.present"
+                    },
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "fact": "self.type"
+                    },
+                    "cyberware"
+                  ]
+                }
+              ]
+            },
+            "require": [
+              {
+                "factKey": "self.installOrder",
+                "prompt": "Installerades detta cyberware före eller efter Adapsin?"
+              },
+              {
+                "factKey": "character.genetech.adapsin.installOrder",
+                "prompt": "Ange installationsordning för Adapsin-behandlingen."
+              }
+            ]
+          }
+        ],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "character.genetech.adapsin.present"
+                },
+                true
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "self.type"
+                },
+                "cyberware"
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "fact": "self.installOrder"
+                },
+                {
+                  "fact": "character.genetech.adapsin.installOrder"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+        "operation": "multiply",
+        "multiplierRole": "discount",
+        "value": 0.9,
+        "offset": -0.1,
+        "stackingGroup": "essence_item_multiplier",
+        "resolutionPolicy": null
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "unresolved",
+        "effectResolutionRef": "CFL-ESS-USED-BIOCOMP-ADAPSIN"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CORE-MAGIC-MAX-LOSS",
+      "title": "Essence Loss Reduces Maximum Magic Rating",
+      "domain": "magic",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ESS-MAGIC",
+          "bookId": "sr5_core",
+          "page": 278,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.magic.naturalMax"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.attributes.magic.naturalMax"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.MAGIC.RATING_MAX",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "mul": [
+            {
+              "anchor": "ANC.ESS.WHOLE_POINTS_LOST"
+            },
+            -1
+          ]
+        },
+        "stackingGroup": "magic_max_essence_loss",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ESS-MAGIC"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CORE-MAGIC-CURRENT-LOSS",
+      "title": "Essence Loss Reduces Current Magic Rating",
+      "domain": "magic",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ESS-MAGIC",
+          "bookId": "sr5_core",
+          "page": 278,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.magic.purchased"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.attributes.magic.purchased"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.MAGIC.CURRENT",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "mul": [
+            {
+              "anchor": "ANC.ESS.WHOLE_POINTS_LOST"
+            },
+            -1
+          ]
+        },
+        "stackingGroup": "magic_current_essence_loss",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-ESS-MAGIC"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CORE-SOCIAL-LIMIT",
+      "title": "Social Limit Uses Remaining Essence Rounded Up",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-SOCIAL-LIMIT",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.CHA.EFFECTIVE"
+                },
+                1
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.WIL.EFFECTIVE"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "base",
+        "valueExpr": {
+          "ceilDiv": [
+            {
+              "add": [
+                {
+                  "mul": [
+                    {
+                      "anchor": "ANC.ATTR.CHA.EFFECTIVE"
+                    },
+                    2
+                  ]
+                },
+                {
+                  "anchor": "ANC.ATTR.WIL.EFFECTIVE"
+                },
+                {
+                  "anchor": "ANC.ESS.ROUNDED_UP_FOR_SOCIAL"
+                }
+              ]
+            },
+            3
+          ]
+        },
+        "stackingGroup": "social_limit_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-SOCIAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CF-GRADE-GAMMA",
+      "title": "Gammaware Essence Multiplier (×0.40, optional)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GRADE-GAMMA",
+          "bookId": "chrome_flesh",
+          "page": 71,
+          "relationType": "modifies",
+          "targetRuleId": "RUL-ESS-CORE-BASE-COST"
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "self.type",
+          "self.grade"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "in": [
+                {
+                  "fact": "self.type"
+                },
+                [
+                  "cyberware",
+                  "bioware"
+                ]
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "self.grade"
+                },
+                "gamma"
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+        "operation": "multiply",
+        "multiplierRole": "grade",
+        "offset": -0.6,
+        "stackingGroup": "essence_item_multiplier",
+        "resolutionPolicy": null,
+        "value": 0.4
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "unresolved",
+        "effectResolutionRef": "CFL-ESS-USED-BIOCOMP-ADAPSIN"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CF-GAMMA-AVAIL",
+      "title": "Gamma-Grade Availability Modifier (+12)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GRADE-GAMMA",
+          "bookId": "chrome_flesh",
+          "page": 71,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.chromeFlesh.gammaGradeActive"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.chromeFlesh.gammaGradeActive"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.GAMMA_AVAIL_MOD",
+        "operation": "base",
+        "stackingGroup": "rul-ess-cf-gamma-avail_grp",
+        "resolutionPolicy": "single_base",
+        "valueExpr": 12
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CF-GRADE-GAMMA"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CF-GAMMA-COST",
+      "title": "Gamma-Grade Nuyen Cost Multiplier (×5 / 500 %)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GRADE-GAMMA",
+          "bookId": "chrome_flesh",
+          "page": 71,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.chromeFlesh.gammaGradeActive"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.chromeFlesh.gammaGradeActive"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.GAMMA_COST_MULT_PCT",
+        "operation": "base",
+        "stackingGroup": "rul-ess-cf-gamma-cost_grp",
+        "resolutionPolicy": "single_base",
+        "valueExpr": 500
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CF-GRADE-GAMMA"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CF-AUGMENTATION-BUNDLE",
+      "title": "Augmentation Bundle Essence Multiplier (×0.90)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-AUG-BUNDLE",
+          "bookId": "chrome_flesh",
+          "page": 112,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.chromeFlesh.bundleStandardEssenceScaled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.chromeFlesh.bundleStandardEssenceScaled"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.AUGMENTATION.BUNDLE_COST",
+        "operation": "base",
+        "stackingGroup": "rul-ess-cf-augmentation-bundle_grp",
+        "resolutionPolicy": "single_base",
+        "valueExpr": {
+          "floorDiv": [
+            {
+              "mul": [
+                {
+                  "fact": "character.chromeFlesh.bundleStandardEssenceScaled"
+                },
+                9
+              ]
+            },
+            10
+          ]
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CF-AUG-BUNDLE"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CF-PROTOTYPE-TRANSHUMAN",
+      "title": "Prototype Transhuman: upp till 1.00 Essence gratis bioware",
+      "domain": "qualities",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-PROTO-TRANSHUMAN",
+          "bookId": "chrome_flesh",
+          "page": 71,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.chromeFlesh.hasPrototypeTranshuman",
+          "character.chromeFlesh.prototypeBiowareEssenceScaled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "character.chromeFlesh.hasPrototypeTranshuman"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.PROTOTYPE_TRANSHUMAN.FREE_BIOWARE",
+        "operation": "base",
+        "stackingGroup": "rul-ess-cf-prototype-transhuman_grp",
+        "resolutionPolicy": "single_base",
+        "valueExpr": {
+          "min": [
+            {
+              "fact": "character.chromeFlesh.prototypeBiowareEssenceScaled"
+            },
+            10000
+          ]
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CF-PROTO-TRANSHUMAN"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CF-HOLE-FILL-REUSE",
+      "title": "Essence Hole (Standard): ny cyber/bioware fyller befintligt Essence-hål först",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-ESS-HOLE-EXISTS",
+          "bookId": "chrome_flesh",
+          "page": 156,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.essenceHole.priorLossScaled",
+          "character.essenceHole.removedCyberBioScaled",
+          "character.essenceHole.newImplantScaled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gt": [
+                {
+                  "fact": "character.essenceHole.removedCyberBioScaled"
+                },
+                0
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "fact": "character.essenceHole.newImplantScaled"
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.UPGRADE_NET_LOSS",
+        "operation": "substitute_component",
+        "stackingGroup": "essence_hole_upgrade_policy",
+        "resolutionPolicy": null,
+        "valueExpr": {
+          "add": [
+            {
+              "fact": "character.essenceHole.priorLossScaled"
+            },
+            {
+              "max": [
+                0,
+                {
+                  "sub": [
+                    {
+                      "fact": "character.essenceHole.newImplantScaled"
+                    },
+                    {
+                      "fact": "character.essenceHole.removedCyberBioScaled"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "unresolved",
+        "effectResolutionRef": "CFL-ESS-HOLE-UPGRADE"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CORE-HOLE-NO-REUSE-RAW",
+      "title": "Essence Hole (Strikt Core RAW): förlorad Essence återanvänds inte vid nya implantat",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-ESS-NEVER-BACK",
+          "bookId": "sr5_core",
+          "page": 52,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.essenceHole.priorLossScaled",
+          "character.essenceHole.removedCyberBioScaled",
+          "character.essenceHole.newImplantScaled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gt": [
+                {
+                  "fact": "character.essenceHole.removedCyberBioScaled"
+                },
+                0
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "fact": "character.essenceHole.newImplantScaled"
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.UPGRADE_NET_LOSS",
+        "operation": "substitute_component",
+        "stackingGroup": "essence_hole_upgrade_policy",
+        "resolutionPolicy": null,
+        "valueExpr": {
+          "add": [
+            {
+              "fact": "character.essenceHole.priorLossScaled"
+            },
+            {
+              "fact": "character.essenceHole.newImplantScaled"
+            }
+          ]
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "unresolved",
+        "effectResolutionRef": "CFL-ESS-HOLE-UPGRADE"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CF-HOLE-UPGRADE-DIFF-ONLY",
+      "title": "Essence Hole (Uppgraderingsdifferens): ersättning/uppgradering debiterar enbart netto-Essence",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-REVITALIZATION-REMOVED",
+          "bookId": "chrome_flesh",
+          "page": 157,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.essenceHole.priorLossScaled",
+          "character.essenceHole.removedCyberBioScaled",
+          "character.essenceHole.newImplantScaled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gt": [
+                {
+                  "fact": "character.essenceHole.removedCyberBioScaled"
+                },
+                0
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "fact": "character.essenceHole.newImplantScaled"
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.UPGRADE_NET_LOSS",
+        "operation": "substitute_component",
+        "stackingGroup": "essence_hole_upgrade_policy",
+        "resolutionPolicy": null,
+        "valueExpr": {
+          "max": [
+            0,
+            {
+              "add": [
+                {
+                  "sub": [
+                    {
+                      "fact": "character.essenceHole.priorLossScaled"
+                    },
+                    {
+                      "fact": "character.essenceHole.removedCyberBioScaled"
+                    }
+                  ]
+                },
+                {
+                  "fact": "character.essenceHole.newImplantScaled"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "unresolved",
+        "effectResolutionRef": "CFL-ESS-HOLE-UPGRADE"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CF-REVITALIZATION-RATE",
+      "title": "Revitalization: återställer 0.1 Essence per behandling upp till borttaget implantat-/missbrukshål",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-REVITALIZATION-RATE",
+          "bookId": "chrome_flesh",
+          "page": 157,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.essenceHole.restorableHoleScaled",
+          "character.essenceHole.revitalizationTreatments"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.essenceHole.revitalizationTreatments"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.REVITALIZATION.RESTORED",
+        "operation": "base",
+        "stackingGroup": "rul-ess-cf-revitalization-rate_grp",
+        "resolutionPolicy": "single_base",
+        "valueExpr": {
+          "min": [
+            {
+              "fact": "character.essenceHole.restorableHoleScaled"
+            },
+            {
+              "mul": [
+                {
+                  "fact": "character.essenceHole.revitalizationTreatments"
+                },
+                1000
+              ]
+            }
+          ]
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CF-REVITALIZATION-RATE"
+      }
+    },
+    {
+      "ruleId": "RUL-ESS-CF-GENETECH-NO-HOLE",
+      "title": "Genetech skapar aldrig Essence Hole och behåller 100 % permanent förlust även vid Revitalization",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GENETECH-PERMANENT",
+          "bookId": "chrome_flesh",
+          "page": 156,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.essenceHole.genetechSupersededScaled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.essenceHole.genetechSupersededScaled"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.GENETECH.PERMANENT_LOSS_RETAINED",
+        "operation": "base",
+        "stackingGroup": "rul-ess-cf-genetech-no-hole_grp",
+        "resolutionPolicy": "single_base",
+        "valueExpr": {
+          "fact": "character.essenceHole.genetechSupersededScaled"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CF-GENETECH-PERMANENT"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-PROTOTYPE-TRANSHUMAN-ESS",
+      "title": "[Live Core] Prototype Transhuman -> ANC.ESS.TOTAL_LOSS (-min(bioware, 1.00) Essence)",
+      "domain": "qualities",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-PROTO-TRANSHUMAN",
+          "bookId": "chrome_flesh",
+          "page": 71,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "biowareEssenceScaled": {
+          "type": "integer",
+          "min": 1,
+          "max": 60000,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.biowareEssenceScaled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "fact": "instance.params.biowareEssenceScaled"
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.TOTAL_LOSS",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "mul": [
+            {
+              "min": [
+                {
+                  "fact": "instance.params.biowareEssenceScaled"
+                },
+                10000
+              ]
+            },
+            -1
+          ]
+        },
+        "stackingGroup": "rul-cf-wire-prototype-transhuman-ess_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-PROTO-TRANSHUMAN"
+      }
+    },
+    {
+      "ruleId": "RUL-BTB-GREYWARE-ESS-GRADE",
+      "title": "GreyWare Essence-multiplikator (×0,75, endast cyberware)",
+      "domain": "augmentations",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "description": "GreyWare sänker Essence-kostnaden till ×0,75 för kompatibelt cyberware (ej bioware/geneware/nanoware).",
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "self.type",
+          "self.grade"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "self.type"
+                },
+                "cyberware"
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "self.grade"
+                },
+                "greyware"
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ESS.AUGMENTATION.ITEM_COST",
+        "operation": "multiply",
+        "multiplierRole": "grade",
+        "offset": -0.25,
+        "stackingGroup": "essence_item_multiplier",
+        "resolutionPolicy": null,
+        "value": 0.75
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "unresolved",
+        "effectResolutionRef": "CFL-ESS-USED-BIOCOMP-ADAPSIN"
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-BTB-GREYWARE-GRADE",
+          "bookId": "better_than_bad",
+          "page": 169,
+          "relationType": "modifies",
+          "targetRuleId": "RUL-ESS-CORE-BASE-COST",
+          "sourceOrigin": "pdf"
+        }
+      ]
+    }
+  ]
+}

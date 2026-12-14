@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "PROF-PILOT-MULTIPLICATIVE",
+  "name": "Pilot Multiplikativ (Core + Chrome Flesh)",
+  "mode": "campaign",
+  "enabledBooks": [
+    {
+      "bookId": "sr5_core",
+      "errataLevel": "latest_verified"
+    },
+    {
+      "bookId": "chrome_flesh",
+      "errataLevel": "latest_verified"
+    },
+    {
+      "bookId": "run_faster",
+      "errataLevel": "latest_verified"
+    },
+    {
+      "bookId": "run_and_gun",
+      "errataLevel": "latest_verified"
+    },
+    {
+      "bookId": "street_grimoire",
+      "errataLevel": "latest_verified"
+    },
+    "data_trails",
+    "rigger_5_0",
+    "hard_targets",
+    "cutting_aces",
+    "forbidden_arcana",
+    "kill_code",
+    "street_lethal",
+    "better_than_bad",
+    "bullets_and_bandages",
+    "gun_heaven_3",
+    "assassins_primer",
+    "aetherology",
+    "complete_trog",
+    "stolen_souls",
+    "howling_shadows",
+    "sr5_core_errata_2014_02_09",
+    "run_and_gun_errata_2014_09_23",
+    "street_grimoire_errata_2014_09_24",
+    "sr5_core_errata_official_thread"
+  ],
+  "missingBookPolicy": "allow_with_warning",
+  "conflictSelections": {
+    "CFL-ESS-USED-BIOCOMP-ADAPSIN": {
+      "optionId": "opt_multiplicative",
+      "decidedAt": "2026-11-26",
+      "note": "Pilotval: ren multiplikativ kedja för grade, Biocompatibility och Adapsin."
+    },
+    "CFL-AUG-INIT-STACKING-CAP": {
+      "optionId": "opt_wireless_stack_above_4",
+      "decidedAt": "2026-11-26",
+      "note": "Kampanjval: wireless Wired Reflexes + Reaction Enhancers stackar additivt över +4-taket."
+    },
+    "CFL-COM-MULTI-ATTACK-DEFENSE": {
+      "optionId": "opt_split_rounds_per_target",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: uppdelad salva ger försvarsavdrag efter kulor per mål."
+    },
+    "CFL-COM-CHUNKY-SALSA": {
+      "optionId": "opt_direct_sum_rebounds",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: direkt summering av studsvågor i slutet utrymme."
+    },
+    "CFL-CYB-LIMB-ATTRIBUTES": {
+      "optionId": "opt_4_limbs_average",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: 4-lemmarsnitt (armar + ben, exkl. torso/skalle)."
+    },
+    "CFL-ARM-CUSTOM-FIT-STACK": {
+      "optionId": "opt_cap_armor_at_str_raw",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: strikt STR-tak på '+'-rustningstillbehör."
+    },
+    "CFL-MAG-FORCE1-REAGENTS-SUSTAIN": {
+      "optionId": "opt_force_only_raw",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: strikt RAW (Focused Concentration / Sustaining Focus prövar enbart Force)."
+    },
+    "CFL-RIG-GUNNERY-ATTRIBUTE": {
+      "optionId": "opt_logic_remote_and_sensor",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: Gunnery + Logic för fjärrstyrda, sensorriktade och jumped-in vapen (s. 183–184)."
+    },
+    "CFL-MTX-PAN-DIRECT-NOISE": {
+      "optionId": "opt_host_wan_true_direct_connection",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: Host WAN räknas som full Direct Connection och ignorerar allt brus (s. 232–233)."
+    },
+    "CFL-RIG-HOTSIM-BONUS": {
+      "optionId": "opt_hotsim_plus_2_unified",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: enhetlig +2 Hot-Sim VR-bonus även när Jumped In."
+    },
+    "CFL-MTX-SUBMERSION-KARMA-COST": {
+      "optionId": "opt_submersion_errata_plus",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: errata / Initiation-parallell 10 + (Grade x 3) Karma för Submersion."
+    },
+    "CFL-COM-BOW-DAMAGE-RATING": {
+      "optionId": "opt_bow_min_str_bow_arrow",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: bågskada/räckvidd begränsas av lägsta av Strength, Bow Rating och Arrow Rating (s. 424)."
+    },
+    "CFL-SOC-TROLL-LIFESTYLE-COST": {
+      "optionId": "opt_troll_lifestyle_200_p421",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: SR5 Core s. 421 (200 % 'troll tax' på Lifestyle)."
+    },
+    "CFL-ESS-HOLE-UPGRADE": {
+      "optionId": "opt_fill_essence_hole_standard",
+      "decidedAt": "2026-11-28",
+      "note": "Kampanjval: standard Shadowrun Essence Hole — ny cyber/bioware fyller först befintligt hål."
+    },
+    "CFL-SKL-SKILL-GROUP-TRAINING-TIME": {
+      "optionId": "opt_table_2_weeks",
+      "decidedAt": "2026-12-02",
+      "note": "Kampanjval: SR5 Core s. 107 Improvement Rate-tabell (New Rating x 2 veckor) för Skill Group-träning."
+    },
+    "CFL-COM-BLIND-FIRE-CONCEALED-DEFENSE": {
+      "optionId": "opt_good_cover_plus4_p190",
+      "decidedAt": "2026-12-02",
+      "note": "Kampanjval: SR5 Core s. 190 — mål i fullt skydd får +4 Good Cover även när anfallaren skjuter i blindo (-6)."
+    },
+    "CFL-ERR-SPRITE-MAX-REGISTERED": {
+      "optionId": "opt_err14_logic",
+      "decidedAt": "2026-12-07",
+      "note": "Officiell errata (SR5 Core Errata 02/09/2014 s. 3): max registrerade sprites = Logic."
+    },
+    "CFL-ERR-PERISCOPE-CORNER-PENALTY": {
+      "optionId": "opt_err14_minus_1",
+      "decidedAt": "2026-12-07",
+      "note": "Officiell errata (SR5 Core Errata 02/09/2014 s. 4): wireless periscope reducerar hörnstraffet till -1."
+    },
+    "CFL-ERR-RG-REPAIR-MATERIALS-PCT": {
+      "optionId": "opt_rg_err14_2pct",
+      "decidedAt": "2026-12-07",
+      "note": "Officiell errata (Run & Gun Errata 09/23/2014): 2%/10%/5%/3% materialkostnad."
+    },
+    "CFL-ERR-SG-ENDOWMENT-MAX-TARGETS": {
+      "optionId": "opt_sg_err14_magic",
+      "decidedAt": "2026-12-07",
+      "note": "Officiell errata (Street Grimoire Errata 09/24/2014): Endowment kan ges till Magic antal mål."
+    },
+    "CFL-ERR-SG-AMBIDEXTERITY-DURATION": {
+      "optionId": "opt_sg_err14_hits",
+      "decidedAt": "2026-12-07",
+      "note": "Officiell errata (Street Grimoire Errata 09/24/2014): Ambidexterity varar 1 Combat Turn per träff."
+    },
+    "CFL-CROSS-FIRST-AID-BOXES-CORE-VS-BB": {
+      "optionId": "opt_bb_care_under_fire",
+      "decidedAt": "2026-12-07",
+      "note": "Kampanjval: Bullets & Bandages Care Under Fire (2 x min(träffar, max(Skill, Medkit)))."
+    },
+    "CFL-CROSS-DRONE-CM-CORE-VS-R5": {
+      "optionId": "opt_r5_anthro_cm",
+      "decidedAt": "2026-12-07",
+      "note": "Kampanjval: Rigger 5.0 antropomorfisk drönare använder 8 + floor(Body/2)."
+    },
+    "CFL-CROSS-SMALL-THROWN-READY-CORE-VS-HT": {
+      "optionId": "opt_ht_syringe_floor",
+      "decidedAt": "2026-12-07",
+      "note": "Kampanjval: Hard Targets strikt golvavrundning floor(AGI/2) för små kastvapen/sprutor."
+    },
+    "CFL-CROSS-REPAIR-PARTS-COST-RG-VS-R5": {
+      "optionId": "opt_r5_vehicle_5pct",
+      "decidedAt": "2026-12-07",
+      "note": "Kampanjval: Rigger 5.0 5 % per skaderuta vid fordonsreparation framför Run & Gun 10 %."
+    },
+    "CFL-CROSS-CALLED-SHOT-RG-VS-SL": {
+      "optionId": "opt_rg_location_penalty",
+      "decidedAt": "2026-12-07",
+      "note": "Kampanjval: Run & Gun träffområdes-Called Shot prioriteras framför Street Lethal Nausea (-6)."
+    },
+    "CFL-ERR-SG-DIGITAL-CELERITY-PERC": {
+      "optionId": "opt_sg_err14_initiate_grade",
+      "decidedAt": "2026-12-07",
+      "note": "Officiell errata (Street Grimoire Errata 09/24/2014 s. 4): -1 Perception per Initiate Grade."
+    },
+    "CFL-ERR-SG-AUTHORITATIVE-TONE-VS-COMMANDING-VOICE": {
+      "optionId": "opt_sg_err14_authoritative_tone",
+      "decidedAt": "2026-12-07",
+      "note": "Officiell errata (Street Grimoire Errata 09/24/2014 s. 4): Authoritative Tone ersätter Commanding Voice."
+    }
+  },
+  "houseRules": []
+}

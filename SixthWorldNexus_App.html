@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Sixth World Nexus</title>
+  <link rel="icon" type="image/png" href="app/assets/brand/logo_icon.png">
+
+  <!-- 100% OFFLINE LOCAL FONTS & STYLES -->
+  <link rel="stylesheet" href="app/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="app/assets/tailwind.min.css">
+  <link rel="stylesheet" href="app/ui/m3_theme.css">
+
+  <!-- PRE-COMPILED 9,295-OBJECT OFFLINE DATABASE -->
+  <script src="app/database/sr5_database.js"></script>
+
+  <!-- ISOLATED ENGINE MODULES -->
+  <script src="app/engine/db_registry.js"></script>
+  <script src="app/engine/quality_mechanics.js"></script>
+  <script src="app/engine/rule_constants.js"></script>
+  <script src="app/engine/formula_evaluator.js"></script>
+  <script src="app/engine/requirement_engine.js"></script>
+  <script src="app/engine/chargen_systems.js"></script>
+  <script src="app/engine/equipment_mechanics.js"></script>
+  <script src="app/engine/magic_matrix_mechanics.js"></script>
+  <script src="engine/v2_calculator_bundle.js"></script>
+  <script src="app/engine/chum5_importer.js"></script>
+  <script src="app/engine/sr5_calendar.js"></script>
+  <script src="app/engine/combat_mechanics.js"></script>
+  <script src="app/engine/med_cfd_env.js"></script>
+  <script src="app/engine/books_supplement.js"></script>
+
+  <!-- UI MODULES -->
+  <script src="app/ui/state_store.js"></script>
+  <script src="app/ui/notifications.js"></script>
+  <script src="app/ui/overlay_manager.js"></script>
+  <script src="app/ui/appearance_accessibility.js"></script>
+  <script src="app/ui/virtual_catalog.js"></script>
+  <script src="app/ui/mod_workbench.js"></script>
+  <script src="app/ui/builder_modals.js"></script>
+  <script src="app/ui/aug_synergy_links.js"></script>
+  <script src="app/ui/builder_tabs/tab_heritage.js"></script>
+  <script src="app/ui/builder_tabs/tab_attributes.js"></script>
+  <script src="app/ui/builder_tabs/tab_skills.js"></script>
+  <script src="app/ui/builder_tabs/tab_augs.js"></script>
+  <script src="app/ui/builder_tabs/tab_gear.js"></script>
+  <script src="app/ui/builder_tabs/tab_magic_vehicles.js"></script>
+  <script src="app/ui/builder_tabs/tab_career.js"></script>
+  <script src="app/ui/builder_extra_modals.js"></script>
+  <script src="app/ui/build_advisor.js"></script>
+  <script src="app/ui/omni_builder_view.js"></script>
+  <script src="app/ui/ammo_recoil_switcher.js"></script>
+  <script src="app/ui/martial_called_shots.js"></script>
+  <script src="app/ui/inventory_stash.js"></script>
+  <script src="app/ui/weapon_loadout_equip.js"></script>
+  <script src="app/ui/melee_positioning.js"></script>
+  <script src="app/ui/interrupt_economy.js"></script>
+  <script src="app/ui/encumbrance_movement.js"></script>
+  <script src="app/ui/cover_suppression_knockdown.js"></script>
+  <script src="app/ui/biomonitor_status.js"></script>
+  <script src="app/ui/paper_doll_silhouette.js"></script>
+  <script src="app/ui/social_disguise_con.js"></script>
+  <script src="app/ui/env_modifier_matrix.js"></script>
+  <script src="app/ui/paydata_fence_calculator.js"></script>
+  <script src="app/ui/critter_companion_view.js"></script>
+  <script src="app/ui/special_forms_manager.js"></script>
+  <script src="app/ui/chem_tracker.js"></script>
+  <script src="app/ui/run_generator.js"></script>
+  <script src="app/ui/play_panels/panel_combat.js"></script>
+  <script src="app/ui/pan_matrix_view.js"></script>
+  <script src="app/ui/play_panels/panel_matrix.js"></script>
+  <script src="app/ui/astral_forensics.js"></script>
+  <script src="app/ui/bound_entities_view.js"></script>
+  <script src="app/ui/metamagic_pacts_log.js"></script>
+  <script src="app/ui/ally_homunculus_builder.js"></script>
+  <script src="app/ui/play_panels/panel_magic.js"></script>
+  <script src="app/ui/rigger_console.js"></script>
+  <script src="app/ui/play_panels/panel_rigger_social.js"></script>
+  <script src="app/ui/play_panels/panel_gear.js"></script>
+  <script src="app/ui/play_loadouts.js"></script>
+  <script src="app/ui/lifestyle_safehouse_builder.js"></script>
+  <script src="app/ui/sin_wallet.js"></script>
+  <script src="app/ui/adaptive_play_sheet.js"></script>
+  <script src="app/ui/campaign_rules.js"></script>
+  <script src="app/ui/custom_item_builder.js"></script>
+  <script src="app/ui/gm_security_engine.js"></script>
+  <script src="app/ui/gm_chase_tracker.js"></script>
+  <script src="app/ui/gm_location_builder.js"></script>
+  <script src="app/ui/gm_host_mindmap.js"></script>
+  <script src="app/ui/gm_host_builder.js"></script>
+  <script src="app/ui/gm_dossier_view.js"></script>
+  <script src="app/ui/gm_mission_vector_studio.js"></script>
+  <script src="app/ui/gm_mission_briefing.js"></script>
+  <script src="app/ui/campaign_contacts_map.js"></script>
+  <script src="app/ui/campaign_downtime.js"></script>
+  <script src="app/ui/campaign_session_journal.js"></script>
+  <script src="app/ui/campaign_ledger.js"></script>
+  <script src="app/ui/gm_overwatch_pro.js"></script>
+  <script src="app/ui/gm_overwatch_view.js"></script>
+  <script src="app/ui/rules_reference_modal.js"></script>
+  <script src="app/ui/sr5_calculators.js"></script>
+  <script src="app/ui/quick_rules_drawer.js"></script>
+  <script src="app/ui/command_palette.js"></script>
+  <script src="app/ui/dashboard_view.js"></script>
+  <script src="app/ui/workspace_manager.js"></script>
+  <script src="app/ui/svg_canvas_engine.js"></script>
+  <script src="app/ui/sync_backup_modal.js"></script>
+  <script src="app/ui/print_sheet_view.js"></script>
+</head>
+<body>
+  <div class="md-shell">
+    <!-- LEFT: M3 NAVIGATION RAIL (DESKTOP 84px / MOBILE BOTTOM BAR) -->
+    <aside class="md-rail" aria-label="Main Navigation">
+      <div class="flex flex-col items-center gap-3">
+        <button type="button" onclick="AppStore.setView('dashboard')" class="w-11 h-11 p-0 border-0 bg-transparent cursor-pointer shrink-0 flex items-center justify-center" title="Sixth World Nexus // Dashboard">
+          <img src="app/assets/brand/logo_icon.png" alt="Sixth World Nexus" class="w-10 h-10" style="object-fit: contain; filter: drop-shadow(0 0 6px rgba(176, 132, 255, 0.35));" />
+        </button>
+
+        <!-- M3 FAB: NEW BLANK RUNNER (DESKTOP) -->
+        <button type="button" onclick="AppStore.newBlankRunner()" title="New Runner" class="md-rail-item swn-rail-desktop-only">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center transition cursor-pointer border-0"
+               style="background-color: var(--md-tertiary-container); color: var(--md-on-tertiary-container);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11 13H5v-2h6V5h2v6h6v2h-6v6h-2v-6z"/></svg>
+          </div>
+          <span>New</span>
+        </button>
+
+        <!-- PRIMARY VIEWS (PLAYER + 4 GM VIEWS) -->
+        <nav class="flex flex-col items-center gap-1.5 mt-1" aria-label="Primary Views">
+          <button type="button" id="rail-dashboard" onclick="AppStore.setView('dashboard')" class="md-rail-item" title="Dashboard">
+            <div class="md-rail-pill">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            </div>
+            <span>Home</span>
+          </button>
+
+          <button type="button" id="rail-builder" onclick="AppStore.setView('builder')" class="md-rail-item" title="Character Builder">
+            <div class="md-rail-pill">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+            </div>
+            <span>Builder</span>
+          </button>
+
+          <button type="button" id="rail-play" onclick="AppStore.setView('play')" class="md-rail-item" title="Play Sheet">
+            <div class="md-rail-pill">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            </div>
+            <span>Play</span>
+          </button>
+
+          <button type="button" id="rail-gm" onclick="AppStore.setView('gm')" class="md-rail-item" title="GM Mode">
+            <div class="md-rail-pill">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+            </div>
+            <span>GM Mode</span>
+          </button>
+
+          <button type="button" id="rail-run_planner" onclick="AppStore.setView('run_planner')" class="md-rail-item" title="Run Planner">
+            <div class="md-rail-pill">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+            </div>
+            <span>Run Plan</span>
+          </button>
+
+          <button type="button" id="rail-group_overview" onclick="AppStore.setView('group_overview')" class="md-rail-item" title="Group Overview">
+            <div class="md-rail-pill">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <span>Group</span>
+          </button>
+
+          <button type="button" id="rail-world_overview" onclick="AppStore.setView('world_overview')" class="md-rail-item" title="World Overview">
+            <div class="md-rail-pill">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            </div>
+            <span>World</span>
+          </button>
+
+          <!-- MOBILE-ONLY TOOLS TRIGGER (KEEPS BOTTOM BAR UNCLIPPED) -->
+          <button type="button" onclick="SWNShell.toggleToolsMenu(event)" class="md-rail-item swn-rail-mobile-only" title="Tools">
+            <div class="md-rail-pill">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>
+            </div>
+            <span>Tools</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- DESKTOP BOTTOM TOOLS & FILE ACTIONS -->
+      <div class="swn-rail-desktop-only flex flex-col items-center gap-1.5">
+        <button type="button" onclick="SR5RulesModal.open()" class="md-rail-item" title="Rules Reference">
+          <div class="md-rail-pill">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+          </div>
+          <span>Rules</span>
+        </button>
+
+        <button type="button" onclick="SR5Calculators.open()" class="md-rail-item" title="SR5 Calculators">
+          <div class="md-rail-pill">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7 7h10v3H7V7zm0 5h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v6h-2v-6zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2z"/></svg>
+          </div>
+          <span>Calcs</span>
+        </button>
+
+        <button type="button" onclick="SR5RulesModal.openGuide()" class="md-rail-item" title="Guides &amp; Glossary">
+          <div class="md-rail-pill">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+          </div>
+          <span>Guide</span>
+        </button>
+
+        <button type="button" onclick="SR5PrintSheet.openPreview()" class="md-rail-item" title="Print / PDF (A4)">
+          <div class="md-rail-pill">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+          </div>
+          <span>PDF</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT: STANDARDIZED TOP APP BAR + FLUID WORKSPACE -->
+    <div class="md-main-col">
+      <header class="md-top-bar swn-topbar-3zone">
+        <!-- LEFT ZONE: VIEW BREADCRUMB & ACTIVE RUNNER SWITCHER -->
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="topbar-breadcrumb" class="swn-breadcrumb mono text-[11px] font-bold shrink-0">BUILDER</span>
+          <span class="md-headline truncate hidden" id="topbar-char-name">Sixth World Nexus</span>
+          <select id="roster-select" onchange="AppStore.loadFromRoster(this.value)" class="md-select text-xs font-semibold max-w-[210px] truncate" aria-label="Active Character Roster"></select>
+        </div>
+
+        <!-- CENTER ZONE: DEAD-CENTER BRAND WORDMARK -->
+        <button type="button" onclick="AppStore.setView('dashboard')" class="hidden lg:inline-flex items-center justify-center bg-transparent border-0 p-0 cursor-pointer shrink-0 justify-self-center" title="Sixth World Nexus">
+          <img src="app/assets/brand/Banner.svg" alt="Sixth World Nexus" style="height: 32px; width: auto; object-fit: contain; filter: drop-shadow(0 0 8px rgba(176, 132, 255, 0.28));" />
+        </button>
+
+        <!-- RIGHT ZONE: COMPACT VITALS + SEARCH + TOOLS -->
+        <div class="flex items-center justify-end gap-2 shrink-0">
+          <div id="topbar-vitals" class="flex items-center gap-1.5 mono text-xs"></div>
+          <button type="button" onclick="SR5CommandPalette.open()" class="md-btn-outlined py-1 px-2.5 text-xs hidden md:inline-flex" title="Search (Ctrl+K)">Search</button>
+
+          <div class="relative">
+            <button type="button" id="topbar-tools-btn" onclick="SWNShell.toggleToolsMenu(event)" class="md-btn-outlined py-1 px-3 text-xs font-semibold" aria-haspopup="true" aria-expanded="false" title="Tools &amp; Settings">
+              Tools &#9662;
+            </button>
+            <div id="swn-tools-menu" class="swn-popover swn-popover-wide hidden" role="menu" aria-label="Global Tools Menu">
+              <div class="swn-popover-quickbar">
+                <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); AppStore.undo();" class="swn-quick-btn" title="Undo (Ctrl+Z)">Undo</button>
+                <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); AppStore.redo();" class="swn-quick-btn" title="Redo (Ctrl+Y)">Redo</button>
+                <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5Workspace.openSplitView('cheats');" class="swn-quick-btn" title="Split View Side Panel">Split View</button>
+                <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5PrintSheet.openPreview();" class="swn-quick-btn" title="Print / Save A4 PDF">Print PDF</button>
+              </div>
+              <div class="swn-popover-grid">
+                <div class="swn-popover-col">
+                  <div class="swn-popover-group">
+                    <span class="md-overline px-2 py-1 block">Reference</span>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5QuickRules.open('cheats');" class="swn-menu-item"><span>Quick Rules</span></button>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5RulesModal.open();" class="swn-menu-item"><span>Rules &amp; Guides</span></button>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5RulesModal.openGmGuide();" class="swn-menu-item"><span>GM Manual</span></button>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5Calculators.open();" class="swn-menu-item"><span>Calculators</span></button>
+                  </div>
+                  <div class="swn-popover-group border-t md-divider">
+                    <span class="md-overline px-2 py-1 block">Campaign</span>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5CampaignRules.openModal();" class="swn-menu-item"><span>House Rules</span></button>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5CustomItemBuilder.open();" class="swn-menu-item"><span>Homebrew Items</span></button>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5SyncBackup.open();" class="swn-menu-item"><span>Backup &amp; Sync</span></button>
+                  </div>
+                </div>
+                <div class="swn-popover-col swn-popover-col-right">
+                  <div class="swn-popover-group">
+                    <span class="md-overline px-2 py-1 block">Character</span>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); AppStore.newBlankRunner();" class="swn-menu-item"><span>+ New Runner</span></button>
+                    <label role="menuitem" class="swn-menu-item cursor-pointer">
+                      <span>Import (.json / .chum5)</span>
+                      <input type="file" accept=".json,.chum5,.xml" onchange="SWNShell.closeToolsMenu(); AppStore.importJsonFile(this);" class="hidden" />
+                    </label>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); AppStore.exportJson();" class="swn-menu-item"><span>Export (.json)</span></button>
+                  </div>
+                  <div class="swn-popover-group border-t md-divider">
+                    <span class="md-overline px-2 py-1 block">Settings &amp; Help</span>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5Appearance.openModal();" class="swn-menu-item"><span>Theme &amp; Appearance</span></button>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5Workspace.openSettings();" class="swn-menu-item"><span>Layout &amp; Density</span></button>
+                    <button type="button" role="menuitem" onclick="SWNShell.closeToolsMenu(); SR5Shortcuts.openModal();" class="swn-menu-item"><span>Shortcuts</span><span class="mono text-[11px] opacity-70">Ctrl+/</span></button>
+                    <button type="button" role="menuitem" data-tip-inspect-btn="1" onclick="SWNShell.closeToolsMenu(); SR5Tooltip.toggleInspectMode();" class="swn-menu-item"><span>Tooltip Inspect</span><span class="mono text-[11px] opacity-70">?</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MOBILE QUICK BAR (<= 768px) -->
+      <div id="mobile-file-bar" class="md:hidden flex items-center justify-between gap-1.5 px-3 py-1.5 border-b md-divider" style="background-color: var(--md-surface-container-low);">
+        <button type="button" onclick="SR5CommandPalette.open()" class="md-btn-outlined flex-1 py-1 px-2 text-xs">Search</button>
+        <button type="button" onclick="SR5Calculators.open()" class="md-btn-outlined flex-1 py-1 px-2 text-xs">Calcs</button>
+        <button type="button" onclick="SR5SyncBackup.open()" class="md-btn-tonal flex-1 py-1 px-2 text-xs">Sync</button>
+        <button type="button" data-tip-inspect-btn="1" onclick="SR5Tooltip.toggleInspectMode()" class="md-btn-outlined py-1 px-2.5 text-xs shrink-0" aria-pressed="false">? Info</button>
+      </div>
+
+      <!-- 100% FLUID WORKSPACE (ULTRAWIDE-CAPPED AT 1920px IN m3_theme.css) -->
+      <main id="app-root" class="md-canvas"></main>
+    </div>
+  </div>
+
+  <script>
+    window.SWNShell = (function() {
+      function toggleToolsMenu(ev) {
+        if (ev) ev.stopPropagation();
+        const menu = document.getElementById("swn-tools-menu");
+        const btn = document.getElementById("topbar-tools-btn");
+        if (!menu) return;
+        const willOpen = menu.classList.contains("hidden");
+        menu.classList.toggle("hidden", !willOpen);
+        if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        if (willOpen && window.SR5Overlays) { window.SR5Overlays.positionFloating(menu, btn, { align: "right", mobileSheet: true }); }
+      }
+      function closeToolsMenu() {
+        const menu = document.getElementById("swn-tools-menu");
+        const btn = document.getElementById("topbar-tools-btn");
+        if (menu) menu.classList.add("hidden");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+      document.addEventListener("click", (e) => {
+        const menu = document.getElementById("swn-tools-menu");
+        if (!menu || menu.classList.contains("hidden")) return;
+        if (!menu.contains(e.target) && !e.target.closest("#topbar-tools-btn")) {
+          closeToolsMenu();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeToolsMenu();
+      });
+      return { toggleToolsMenu, closeToolsMenu };
+    })();
+
+    const ALL_PRIMARY_VIEWS = ["dashboard", "builder", "play", "gm", "run_planner", "group_overview", "world_overview"];
+    const GM_VIEW_META = {
+      gm:             { label: "GM MODE",        title: "GM Mode",        badge: "COMBAT & SCENE" },
+      run_planner:    { label: "RUN PLANNER",    title: "Run Planner",    badge: "MISSION PREP" },
+      group_overview: { label: "GROUP OVERVIEW", title: "Group Overview", badge: "TEAM LOGISTICS" },
+      world_overview: { label: "WORLD OVERVIEW", title: "World Overview", badge: "SIXTH WORLD INTEL" }
+    };
+
+    AppStore.subscribe((state, sheet, view, tab) => {
+      ALL_PRIMARY_VIEWS.forEach(v => {
+        const el = document.getElementById("rail-" + v);
+        if (el) el.classList.toggle("active", view === v);
+      });
+
+      const gmMeta = GM_VIEW_META[view] || null;
+      const isGM = Boolean(gmMeta);
+
+      const bcEl = document.getElementById("topbar-breadcrumb");
+      if (bcEl) {
+        bcEl.textContent = isGM ? gmMeta.label : (view === "dashboard" ? "DASHBOARD" : (view === "play" ? "PLAY SHEET" : "BUILDER"));
+      }
+
+      const nameEl = document.getElementById("topbar-char-name");
+      if (nameEl) {
+        const displayName = view === "dashboard" ? "Sixth World Nexus" : (isGM ? gmMeta.title : (state.name || "Unnamed Runner"));
+        nameEl.textContent = displayName;
+        nameEl.title = displayName;
+        nameEl.classList.toggle("hidden", !isGM && view !== "dashboard");
+      }
+
+      const metaEl = document.getElementById("topbar-meta-badge");
+      if (metaEl) {
+        metaEl.style.display = isGM ? "none" : "";
+        metaEl.textContent = `${sheet.metatypeName} | ${sheet.talentName}`;
+      }
+
+      const vitalsEl = document.getElementById("topbar-vitals");
+      if (vitalsEl) {
+        if (isGM) {
+          vitalsEl.innerHTML = `<span class="md-badge-tertiary px-2.5 py-1 font-semibold">${gmMeta.badge}</span>`;
+        } else {
+          vitalsEl.innerHTML = `
+            <span class="swn-vitals-strip">
+              <span style="color: var(--cp-data, var(--md-primary));">ESS ${sheet.essence.toFixed(2)}</span>
+              <span class="opacity-35">|</span>
+              <span style="color: var(--md-tertiary);">${sheet.budgets.nuyen.remaining.toLocaleString()}&yen;</span>
+              <span class="opacity-35">|</span>
+              <span>${sheet.budgets.karma.remainingKarma} K</span>
+            </span>
+          `;
+        }
+      }
+
+      const rSel = document.getElementById("roster-select");
+      if (rSel) {
+        rSel.style.display = isGM ? "none" : "";
+        const entries = Object.values(AppStore.roster);
+        const esc = window.escHtml || (s => String(s ?? ""));
+        rSel.innerHTML = entries.map(c => `<option value="${esc(c.uid)}" ${c.uid === state.uid ? 'selected' : ''}>${esc(c.name || "Unnamed Runner")}</option>`).join("");
+      }
+
+      const calEl = document.getElementById("topbar-sr5-date"); if (calEl && window.SR5Calendar) { const cs = window.SR5Calendar.getState(); calEl.textContent = cs.isoDate + " " + cs.timeStr; calEl.title = cs.fullDisplay + " | " + cs.moonPhase + (cs.sixthWorldEvent ? " | " + cs.sixthWorldEvent : ""); }
+      if (window.SR5SyncBackup) window.SR5SyncBackup.saveAutoSnapshot();
+      const root = document.getElementById("app-root");
+      if (root) root.dataset.view = isGM ? "gm" : view;
+      document.body.dataset.view = view;
+      const domSnap = window.SR5DomPreserve ? window.SR5DomPreserve.capture(root, `${view}:${tab}`) : null;
+      const openFolds = new Set();
+      if (root) {
+        root.querySelectorAll("details.swn-hud-fold[open]").forEach(d => {
+          const titleEl = d.querySelector("summary .swn-fold-left") || d.querySelector("summary");
+          const key = d.dataset.foldId || (titleEl ? titleEl.textContent.trim().slice(0, 48) : "");
+          if (key) openFolds.add(key);
+        });
+      }
+      if (window.SR5Dashboard) window.SR5Dashboard.recordActivity(view, state.uid, state.name);
+      if (view === "dashboard" && window.SR5Dashboard) root.innerHTML = window.SR5Dashboard.render(state, sheet);
+      else if (view === "builder") root.innerHTML = window.SR5OmniBuilder.render(state, sheet, tab);
+      else if (view === "play") root.innerHTML = window.SR5AdaptivePlaySheet.render(state, sheet);
+      else if (isGM) root.innerHTML = window.SR5GMOverwatch.renderView(view, state, sheet);
+      if (root && openFolds.size > 0) {
+        root.querySelectorAll("details.swn-hud-fold").forEach(d => {
+          const titleEl = d.querySelector("summary .swn-fold-left") || d.querySelector("summary");
+          const key = d.dataset.foldId || (titleEl ? titleEl.textContent.trim().slice(0, 48) : "");
+          if (key && openFolds.has(key)) d.setAttribute("open", "");
+        });
+      }
+      if (window.SR5DomPreserve && domSnap) window.SR5DomPreserve.restore(root, domSnap);
+    });
+    window.__bootErrorTrap = true;
+    window.onerror = function(msg, src, line) {
+      const r = document.getElementById("app-root");
+      const escErr = window.escHtml || (s => String(s ?? ""));
+      if (r && !r.innerHTML.trim()) r.innerHTML = `<div class="md-badge-error p-5 mono text-xs">BOOT ERROR: ${escErr(msg)} (${escErr(src)}:${escErr(line)})</div>`;
+    };
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        if (!window.SR5Registry || typeof window.SR5Registry.init !== "function") {
+          throw new Error("SR5Registry is missing at startup.");
+        }
+        if (!window.SR5Registry.isReady) {
+          window.SR5Registry.init();
+        }
+        AppStore.init();
+      } catch (e) {
+        const r = document.getElementById("app-root");
+        const escErr = window.escHtml || (s => String(s ?? ""));
+        if (r) r.innerHTML = `<div class="md-badge-error p-5 mono text-xs whitespace-pre-wrap">INIT EXCEPTION:\n${escErr(e.stack || e.message)}</div>`;
+      }
+    });
+    // Dynamic viewport reflow when crossing mobile / tablet / desktop breakpoints
+    (function() {
+      const getBucket = (w) => (w >= 1440 ? 3 : (w >= 1024 ? 2 : (w >= 768 ? 1 : 0)));
+      let lastBucket = getBucket(window.innerWidth || 1280);
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          const nextBucket = getBucket(window.innerWidth || 1280);
+          if (nextBucket !== lastBucket) {
+            lastBucket = nextBucket;
+            if (window.AppStore && typeof window.AppStore.update === "function") {
+              window.AppStore.update(() => {});
+            }
+          }
+        }, 160);
+      });
+    })();
+  </script>
+</body>
+</html>

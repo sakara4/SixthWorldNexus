@@ -1,0 +1,4931 @@
+{
+  "schemaVersion": "1.1",
+  "domain": "social",
+  "anchors": [
+    {
+      "anchorId": "ANC.SOCIAL.REPUTATION.STREET_CRED",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.social.reputation.streetCred",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.REPUTATION.NOTORIETY_REDUCTION_COST",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.reputation.notorietyReductionCost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIFESTYLE.BASE_COST",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.lifestyle.baseCost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIFESTYLE.METATYPE_MULTIPLIER_PCT",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 100
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "substitute_component",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.social.lifestyle.metatypeMultiplierPct",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIFESTYLE.PERMANENT_PURCHASE_COST",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.lifestyle.permanentPurchaseCost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIFESTYLE.TEAM_EXTRA_PCT",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.lifestyle.teamExtraPct",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.CONTACT.LEGWORK_BRIBE_COST_PER_DIE",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.contact.legworkBribeCostPerDie",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.CONTACT.FENCING_PAYOUT_PCT",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.contact.fencingPayoutPct",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.RUN_REWARD.BASE_CASH",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.runReward.baseCash",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.RUN_REWARD.OPPOSITION_MULTIPLIER",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.runReward.oppositionMultiplier",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.RUN_REWARD.CHALLENGE_KARMA",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.runReward.challengeKarma",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.MAGLOCK.CASE_THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.maglock.caseThreshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.FAKE_SIN.VERIFICATION_POOL",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.fakeSin.verificationPool",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.FAKE_SIN.VERIFICATION_THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.fakeSin.verificationThreshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.MODIFIER.ATTITUDE",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.modifier.attitude",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.MODIFIER.DESIRED_RESULT",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.modifier.desiredResult",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.MODIFIER.INTIMIDATION",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.modifier.intimidation",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.CYBERWARE_SCANNER.THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 1,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.cyberwareScanner.threshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.FENCE.SPOT_THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 1,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.fence.spotThreshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.FENCE.DAMAGE_DV",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.fence.damageDv",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIFESTYLE.OPTION_COST_PCT",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.lifestyle.optionCostPct",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.MOTION_SENSOR.WIRED_PENALTY",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": 0
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.motionSensor.wiredPenalty",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.CF.CFD.LIFESTYLE_SURCHARGE_LOW_MID",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 3,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.anc.cf.cfd.lifestyle_surcharge_low_mid",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.CF.CFD.AMMO_PRICE_MULT_PCT",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 3,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.anc.cf.cfd.ammo_price_mult_pct",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.CF.CFD.XENOSAPIENT_NEGOTIATION_PENALTY",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 3,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.anc.cf.cfd.xenosapient_negotiation_penalty",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.CF.PAB.DETECT_THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 3,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.anc.cf.pab.detect_threshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.CF.PAB.GAMMA_SCOP_MISS_THRESHOLD_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 3,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.anc.cf.pab.gamma_scop_miss_threshold_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.CF.MENTAL.TAKE_YOUR_MEDS_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 3,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.anc.cf.mental.take_your_meds_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.CF.MENTAL.TRANSFERENCE_DURATION_MIN",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 3,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.anc.cf.mental.transference_duration_min",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.CF.PAB.AID_PSYCHOLOGY_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 3,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.anc.cf.pab.aid_psychology_bonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.RF.CONTACT.BARTER_VALUE_PCT",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 100
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.contact.barter_value_pct",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.CONTACT.FAVOR_REPAY_CHIPS",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.contact.favor_repay_chips",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.CONTACT.IMPROVE_LOYALTY_CHIPS",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.contact.improve_loyalty_chips",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.CONTACT.I_KNOW_A_GUY_EDGE_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.contact.i_know_a_guy_edge_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.CONTACT.LOYALTY_TEST_POOL",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.contact.loyalty_test_pool",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.CONTACT.FAMILY_JOB_LOYALTY_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": null,
+        "max": 0
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.contact.family_job_loyalty_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.CONTACT.RECOGNITION_THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.contact.recognition_threshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.COMMERCIAL_MONTHLY_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.commercial_monthly_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.CN_FATIGUE_DV",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.cn_fatigue_dv",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.SECURITY_BURGLARY_POOL",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.security_burglary_pool",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.THEFT_AVAIL_SAFE_CAP",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.theft_avail_safe_cap",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.MERCHANDISE_AVAIL",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.merchandise_avail",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.MERCHANDISE_FENCE_PCT",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.merchandise_fence_pct",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.PACK.KARMA_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.pack.karma_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.HT.LIFESTYLE.SHARED_POINTS_TOTAL",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ht.lifestyle.shared_points_total",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.HT.LIFESTYLE.SUBSISTENCE_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ht.lifestyle.subsistence_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.HT.LIFESTYLE.CN_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": -10,
+        "max": 20
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ht.lifestyle.cn_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.HT.LIFESTYLE.SERVANT_COUNT",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ht.lifestyle.servant_count",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.HT.LIFESTYLE.SECURITY_THRESH_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": -10,
+        "max": 10
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ht.lifestyle.security_thresh_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.HT.LIFESTYLE.SECURITY_POOL_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": -10,
+        "max": 10
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ht.lifestyle.security_pool_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.HT.LIFESTYLE.COST_PERCENT_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": -100,
+        "max": 100
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ht.lifestyle.cost_percent_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.HT.LIFESTYLE.NEIGHBORHOOD_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": -10,
+        "max": 10
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ht.lifestyle.neighborhood_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.MANEUVER.TARGET_LEADERSHIP_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": null,
+        "max": 0
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.maneuver.target_leadership_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.MANEUVER.TARGET_SOCIAL_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": null,
+        "max": 0
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.maneuver.target_social_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.MANEUVER.PEER_TUTORING_MIN_RANK",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 4
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 1,
+        "max": 4
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.maneuver.peer_tutoring_min_rank",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.FACTION_REP.DELTA",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.faction_rep.delta",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.FACTION_REP.EXPENDITURE_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.faction_rep.expenditure_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.NEGOTIATION.NEGOTIATED_VALUE",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.negotiation.negotiated_value",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.BARGAIN.GEAR_VALUE",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.bargain.gear_value",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.BARGAIN.CONTACT_VALUE",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.bargain.contact_value",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.BARGAIN.ACTIVE_SERVICE_VALUE",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.bargain.active_service_value",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.BARGAIN.KNOWLEDGE_SERVICE_VALUE",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.bargain.knowledge_service_value",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.CON.PROP_BUILD_THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.con.prop_build_threshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.CON.PROP_EARLY_RATING",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.con.prop_early_rating",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.CON.PROP_ACQ_AVAIL",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.con.prop_acq_avail",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.CON.PROP_ACQ_PRICE",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.con.prop_acq_price",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.CON.TARGET_RESIST_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": null,
+        "max": 0
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.con.target_resist_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.INTIMIDATION.NET_HIT_VALUE",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.intimidation.net_hit_value",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.BTB.SOCIAL.FAKE_SIN_COST_PCT_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.btb.social.fake_sin_cost_pct_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.BTB.SOCIAL.QUICK_DRAW_THRESHOLD_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": null,
+        "max": 0
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.btb.social.quick_draw_threshold_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.BTB.SOCIAL.KARMA_LOYALTY_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.btb.social.karma_loyalty_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.BTB.SOCIAL.KARMA_CONNECTION_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.btb.social.karma_connection_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.BTB.SOCIAL.KARMA_FACTION_REP_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.btb.social.karma_faction_rep_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.BTB.SOCIAL.KARMA_LIFESTYLE_REDUCTION_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.btb.social.karma_lifestyle_reduction_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.BTB.SOCIAL.KARMA_FAVOR_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.btb.social.karma_favor_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CT.QUAL.COMMUNITY_LOW_LIFESTYLE_NUYEN",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ct.qual.community_low_lifestyle_nuyen",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CT.QUAL.BAD_CREDIT_LIFESTYLE_NUYEN",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ct.qual.bad_credit_lifestyle_nuyen",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CT.QUAL.TROG_TRAITOR_NOTORIETY_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ct.qual.trog_traitor_notoriety_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.ERR14.SOCIAL.INTIMIDATION_DEFENSE_POOL",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.err14.social.intimidation_defense_pool",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.ERR_OFF.SOCIAL.NOTORIETY_QUALITY_ADJUSTED",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.err_off.social.notoriety_quality_adjusted",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.CONTACT.CHARGEN_FREE_KARMA",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.contact.chargenFreeKarma",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.CONTACT.CHARGEN_SINGLE_MAX_KARMA",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.social.contact.chargenSingleMaxKarma",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.LOCK.TRANSPONDER_DUAL_PENALTY",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.lock.transponderDualPenalty",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.FACIAL_REC.CROWD_DISGUISE_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.facialRec.crowdDisguiseBonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.TRIP_BEAM.SPOT_THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.tripBeam.spotThreshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.PRESSURE_SENSOR.SPOT_THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.pressureSensor.spotThreshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.PRESSURE_SENSOR.AVOID_BODY_PENALTY",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.pressureSensor.avoidBodyPenalty",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.CHEMSNIFFER.THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.chemsniffer.threshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.CHEMSNIFFER.PLASTIC_MODIFIER",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.chemsniffer.plasticModifier",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIFESTYLE.HOSPITAL_DAILY_COST",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.lifestyle.hospitalDailyCost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIFESTYLE.WORK_AREA_LIMIT_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.social.lifestyle.workAreaLimitBonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIFESTYLE.WORK_AREA_MONTHLY_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.social.lifestyle.workAreaMonthlyCost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIFESTYLE.OBSCURE_SNEAKING_PENALTY",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.lifestyle.obscureSneakingPenalty",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIFESTYLE.CRAMPED_LOGIC_LIMIT_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.social.lifestyle.crampedLogicLimitMod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.RUN_REWARD.MORALITY_KARMA_MODIFIER",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.runReward.moralityKarmaModifier",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.CONTACT.NETWORKING_THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.contact.networkingThreshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.CONTACT.NETWORKING_DICE_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.contact.networkingDiceBonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.CHEMSNIFFER.EXPLOSIVE_MASS_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.chemsniffer.explosiveMassBonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.RUN_REWARD.SITUATIONAL_MULTIPLIER_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.runReward.situationalMultiplierBonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.CROWD_LEADER_DICE_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.crowdLeaderDiceBonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.CROWD_LEADER_LIMIT_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.crowdLeaderLimitBonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.MODIFIER.CONTROL_SPELL",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.modifier.controlSpell",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.MODIFIER.CON",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.modifier.con",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.MODIFIER.INTIMIDATION_SUBJECT",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.modifier.intimidationSubject",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.ETIQUETTE_ATTITUDE_IMPROVE_THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.etiquetteAttitudeImproveThreshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.ETIQUETTE_GLITCH_NEXT_MODIFIER",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.etiquetteGlitchNextModifier",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LEADERSHIP_COMMAND_TURNS",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.leadershipCommandTurns",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LEADERSHIP_RALLY_INIT_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.leadershipRallyInitBonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LANGUAGE_SKILL_CAP",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.languageSkillCap",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.GRUNT_GROUP_EDGE",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.gruntGroupEdge",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIEUTENANT_ATTR_MIN_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.lieutenantAttrMinBonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIEUTENANT_SKILL_MIN_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.lieutenantSkillMinBonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIEUTENANT_LEADERSHIP_PR_BOOST",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.lieutenantLeadershipPrBoost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.PRIME_RUNNER_KARMA_MULT_PCT",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.primeRunnerKarmaMultPct",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.CONTACT.LOYALTY_NEGOTIATION_BONUS",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.contact.loyaltyNegotiationBonus",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.CONTACT.FREE_FAVOR_MAX_RATING",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.contact.freeFavorMaxRating",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.CONTACT.QUID_PRO_QUO_DISCOUNT_PCT",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.contact.quidProQuoDiscountPct",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.CHEMSNIFFER.ORDNANCE_MODIFIER",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.chemsniffer.ordnanceModifier",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.PERCEPTION.AUDIO_OVERHEAR_MODIFIER",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.perception.audioOverhearModifier",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.AVAIL_NEGOTIATION_LIMIT_MOD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.availNegotiationLimitMod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.ACTING_INFLUENCE_POOL_MOD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.actingInfluencePoolMod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.IMPERSONATION_POOL_MOD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.social.impersonationPoolMod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SOCIAL.LIFESTYLE.HTR_SECURITY_LEVEL_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": null,
+        "max": 0
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute",
+        "statePath": "derived.social.lifestyle.htrSecurityLevelMod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.SECURITY.SCENT_SCANNER.THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "action",
+      "evaluationMode": "action_context",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "mode": "none",
+        "step": 1
+      },
+      "bounds": {
+        "min": 1,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "canonicalProducer": "engine/core/anchor_resolver.js#resolveAction",
+        "statePath": "action.security.scentScanner.threshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#resolveAction"
+        ]
+      }
+    },
+    {
+      "anchorId": "ANC.CA.MANEUVER.CHARMING_PERFORMANCE_ATTITUDE_STEPS",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.maneuver.charming_performance_attitude_steps",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CA.FACTION_REP.ATTITUDE_LINES_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": -4,
+        "max": 4
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.ca.faction_rep.attitude_lines_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.BTB.SOCIAL.LIFESTYLE_LEVEL_SHIFT",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.btb.social.lifestyle_level_shift",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.BTB.SOCIAL.PWV_BRIBE_NUYEN",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.btb.social.pwv_bribe_nuyen",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.CONTACT.NETWORKING_TOTAL_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.contact.networking_total_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.CONTACT.BLACKMAIL_KARMA_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.contact.blackmail_karma_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.MAX_OPTION_POINTS",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.max_option_points",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.STREET_UPGRADE_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.street_upgrade_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.THEFT_REPLACEMENT_COST",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.theft_replacement_cost",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.WEEKLY_REPAIR_BOXES",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.weekly_repair_boxes",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.OPTION_FLAT_COST_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.option_flat_cost_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.RF.LIFESTYLE.OPTION_POINTS_MOD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": null,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.rf.rf.lifestyle.option_points_mod",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    },
+    {
+      "anchorId": "ANC.CF.PAB.EVENT_REPROG_THRESHOLD",
+      "parentAnchorId": null,
+      "scopeType": "character",
+      "evaluationMode": "sheet_static",
+      "temporalModel": "stateless",
+      "phase": 6,
+      "baseSource": {
+        "kind": "formula",
+        "expr": 0
+      },
+      "valueKind": "integer",
+      "precisionScale": 1,
+      "allowedOperations": [
+        "base",
+        "add_modifier",
+        "clamp_bounds",
+        "hard_override"
+      ],
+      "rounding": {
+        "step": 1,
+        "mode": "none"
+      },
+      "bounds": {
+        "min": 0,
+        "max": null
+      },
+      "defaultConflictPolicy": "unresolved",
+      "binding": {
+        "statePath": "derived.cf.cf.pab.event_reprog_threshold",
+        "consumers": [
+          "engine/core/anchor_resolver.js#compute"
+        ],
+        "canonicalProducer": "engine/core/anchor_resolver.js#compute"
+      }
+    }
+  ]
+}

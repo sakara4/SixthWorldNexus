@@ -1,0 +1,6851 @@
+{
+  "schemaVersion": "1.0",
+  "domain": "derived_stats",
+  "rules": [
+    {
+      "ruleId": "RUL-DER-CORE-PHYSICAL-LIMIT",
+      "title": "Physical Limit Formula",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-PHYSICAL-LIMIT",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.STR.EFFECTIVE"
+                },
+                1
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.BOD.EFFECTIVE"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "base",
+        "valueExpr": {
+          "ceilDiv": [
+            {
+              "add": [
+                {
+                  "mul": [
+                    {
+                      "anchor": "ANC.ATTR.STR.EFFECTIVE"
+                    },
+                    2
+                  ]
+                },
+                {
+                  "anchor": "ANC.ATTR.BOD.EFFECTIVE"
+                },
+                {
+                  "anchor": "ANC.ATTR.REA.EFFECTIVE"
+                }
+              ]
+            },
+            3
+          ]
+        },
+        "stackingGroup": "physical_limit_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-PHYSICAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-MENTAL-LIMIT",
+      "title": "Mental Limit Formula",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-MENTAL-LIMIT",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.LOG.EFFECTIVE"
+                },
+                1
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.INT.EFFECTIVE"
+                },
+                1
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.WIL.EFFECTIVE"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.MENTAL",
+        "operation": "base",
+        "valueExpr": {
+          "ceilDiv": [
+            {
+              "add": [
+                {
+                  "mul": [
+                    {
+                      "anchor": "ANC.ATTR.LOG.EFFECTIVE"
+                    },
+                    2
+                  ]
+                },
+                {
+                  "anchor": "ANC.ATTR.INT.EFFECTIVE"
+                },
+                {
+                  "anchor": "ANC.ATTR.WIL.EFFECTIVE"
+                }
+              ]
+            },
+            3
+          ]
+        },
+        "stackingGroup": "mental_limit_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-MENTAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-COMPOSURE",
+      "title": "Composure Pool (CHA + WIL)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-COMPOSURE",
+          "bookId": "sr5_core",
+          "page": 152,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.CHA.EFFECTIVE"
+                },
+                1
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.WIL.EFFECTIVE"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.COMPOSURE",
+        "operation": "base",
+        "valueExpr": {
+          "add": [
+            {
+              "anchor": "ANC.ATTR.CHA.EFFECTIVE"
+            },
+            {
+              "anchor": "ANC.ATTR.WIL.EFFECTIVE"
+            }
+          ]
+        },
+        "stackingGroup": "composure_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-COMPOSURE"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-JUDGE-INTENTIONS",
+      "title": "Judge Intentions Pool (CHA + INT)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-JUDGE-INTENTIONS",
+          "bookId": "sr5_core",
+          "page": 152,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.CHA.EFFECTIVE"
+                },
+                1
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.INT.EFFECTIVE"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.JUDGE_INTENTIONS",
+        "operation": "base",
+        "valueExpr": {
+          "add": [
+            {
+              "anchor": "ANC.ATTR.CHA.EFFECTIVE"
+            },
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            }
+          ]
+        },
+        "stackingGroup": "judge_intentions_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-JUDGE-INTENTIONS"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-MEMORY",
+      "title": "Memory Pool (LOG + WIL)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-MEMORY",
+          "bookId": "sr5_core",
+          "page": 152,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.LOG.EFFECTIVE"
+                },
+                1
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.WIL.EFFECTIVE"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MEMORY",
+        "operation": "base",
+        "valueExpr": {
+          "add": [
+            {
+              "anchor": "ANC.ATTR.LOG.EFFECTIVE"
+            },
+            {
+              "anchor": "ANC.ATTR.WIL.EFFECTIVE"
+            }
+          ]
+        },
+        "stackingGroup": "memory_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-MEMORY"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-LIFT-CARRY-POOL",
+      "title": "Lifting/Carrying Pool (BOD + STR)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-LIFT-CARRY",
+          "bookId": "sr5_core",
+          "page": 152,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.BOD.EFFECTIVE"
+                },
+                1
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.STR.EFFECTIVE"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIFT_CARRY",
+        "operation": "base",
+        "valueExpr": {
+          "add": [
+            {
+              "anchor": "ANC.ATTR.BOD.EFFECTIVE"
+            },
+            {
+              "anchor": "ANC.ATTR.STR.EFFECTIVE"
+            }
+          ]
+        },
+        "stackingGroup": "lift_carry_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-LIFT-CARRY"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-LIFT-WEIGHT",
+      "title": "Baseline Lifting Weight (STR x 15 kg)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-LIFT-KG",
+          "bookId": "sr5_core",
+          "page": 152,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "anchor": "ANC.ATTR.STR.EFFECTIVE"
+            },
+            1
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIFT_WEIGHT_KG",
+        "operation": "base",
+        "valueExpr": {
+          "mul": [
+            {
+              "anchor": "ANC.ATTR.STR.EFFECTIVE"
+            },
+            15
+          ]
+        },
+        "stackingGroup": "lift_weight_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-LIFT-KG"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-CARRY-WEIGHT",
+      "title": "Baseline Carrying Weight (STR x 10 kg)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-CARRY-KG",
+          "bookId": "sr5_core",
+          "page": 152,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "anchor": "ANC.ATTR.STR.EFFECTIVE"
+            },
+            1
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.CARRY_WEIGHT_KG",
+        "operation": "base",
+        "valueExpr": {
+          "mul": [
+            {
+              "anchor": "ANC.ATTR.STR.EFFECTIVE"
+            },
+            10
+          ]
+        },
+        "stackingGroup": "carry_weight_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-CARRY-KG"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-MOVEMENT-WALK",
+      "title": "Walking Rate (AGI x 2 m/turn)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-MOVEMENT-WALK",
+          "bookId": "sr5_core",
+          "page": 162,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.agility.spent"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "fact": "character.attributes.agility.spent"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.WALK",
+        "operation": "base",
+        "valueExpr": {
+          "mul": [
+            {
+              "anchor": "ANC.ATTR.AGI.EFFECTIVE"
+            },
+            2
+          ]
+        },
+        "stackingGroup": "movement_walk_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-MOVEMENT-WALK"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-MOVEMENT-RUN",
+      "title": "Running Rate (AGI x 4 m/turn)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-MOVEMENT-RUN",
+          "bookId": "sr5_core",
+          "page": 162,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.attributes.agility.spent"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "fact": "character.attributes.agility.spent"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.RUN",
+        "operation": "base",
+        "valueExpr": {
+          "mul": [
+            {
+              "anchor": "ANC.ATTR.AGI.EFFECTIVE"
+            },
+            4
+          ]
+        },
+        "stackingGroup": "movement_run_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-MOVEMENT-RUN"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-PHYSICAL-BASE",
+      "title": "Physical Initiative Base (REA + INT)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-INIT-PHYS",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            },
+            1
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "base",
+        "valueExpr": {
+          "add": [
+            {
+              "anchor": "ANC.ATTR.REA.EFFECTIVE"
+            },
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            }
+          ]
+        },
+        "stackingGroup": "init_physical_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-INIT-PHYS"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-PHYSICAL-DICE-BASE",
+      "title": "Physical Initiative Base Dice (1D6, max 5D6)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-INIT-DICE-CAP",
+          "bookId": "sr5_core",
+          "page": 52,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            },
+            1
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.DICE",
+        "operation": "base",
+        "valueExpr": 1,
+        "stackingGroup": "init_physical_dice_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-INIT-DICE-CAP"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-ASTRAL-BASE",
+      "title": "Astral Initiative Base (INT x 2)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-INIT-ASTRAL",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            },
+            1
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.ASTRAL.BASE",
+        "operation": "base",
+        "valueExpr": {
+          "mul": [
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            },
+            2
+          ]
+        },
+        "stackingGroup": "init_astral_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-INIT-ASTRAL"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-ASTRAL-DICE-BASE",
+      "title": "Astral Initiative Base Dice (2D6)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-INIT-ASTRAL-DICE",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            },
+            1
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.ASTRAL.DICE",
+        "operation": "base",
+        "valueExpr": 2,
+        "stackingGroup": "init_astral_dice_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-INIT-ASTRAL-DICE"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-MATRIX-AR-BASE",
+      "title": "Matrix AR Initiative Base (REA + INT)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-INIT-MAT-AR",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            },
+            1
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.MATRIX_AR.BASE",
+        "operation": "base",
+        "valueExpr": {
+          "add": [
+            {
+              "anchor": "ANC.ATTR.REA.EFFECTIVE"
+            },
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            }
+          ]
+        },
+        "stackingGroup": "init_matrix_ar_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-INIT-MAT-AR"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-MATRIX-AR-DICE-BASE",
+      "title": "Matrix AR Initiative Base Dice (1D6)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-INIT-MAT-AR-DICE",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            },
+            1
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.MATRIX_AR.DICE",
+        "operation": "base",
+        "valueExpr": 1,
+        "stackingGroup": "init_matrix_ar_dice_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-INIT-MAT-AR-DICE"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-MATRIX-VR-COLD-BASE",
+      "title": "Matrix VR Cold Sim Initiative Base (DP + INT)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-INIT-MAT-COLD",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.matrix.dataProcessing"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gte": [
+                {
+                  "fact": "character.matrix.dataProcessing"
+                },
+                1
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.INT.EFFECTIVE"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.MATRIX_VR_COLD.BASE",
+        "operation": "base",
+        "valueExpr": {
+          "add": [
+            {
+              "fact": "character.matrix.dataProcessing"
+            },
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            }
+          ]
+        },
+        "stackingGroup": "init_matrix_vr_cold_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-INIT-MAT-COLD"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-MATRIX-VR-COLD-DICE-BASE",
+      "title": "Matrix VR Cold Sim Initiative Base Dice (3D6)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-INIT-MAT-COLD-DICE",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.matrix.dataProcessing"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "fact": "character.matrix.dataProcessing"
+            },
+            1
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.MATRIX_VR_COLD.DICE",
+        "operation": "base",
+        "valueExpr": 3,
+        "stackingGroup": "init_matrix_vr_cold_dice_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-INIT-MAT-COLD-DICE"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-MATRIX-VR-HOT-BASE",
+      "title": "Matrix VR Hot Sim Initiative Base (DP + INT)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-INIT-MAT-HOT",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.matrix.dataProcessing"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gte": [
+                {
+                  "fact": "character.matrix.dataProcessing"
+                },
+                1
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "anchor": "ANC.ATTR.INT.EFFECTIVE"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.MATRIX_VR_HOT.BASE",
+        "operation": "base",
+        "valueExpr": {
+          "add": [
+            {
+              "fact": "character.matrix.dataProcessing"
+            },
+            {
+              "anchor": "ANC.ATTR.INT.EFFECTIVE"
+            }
+          ]
+        },
+        "stackingGroup": "init_matrix_vr_hot_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-INIT-MAT-HOT"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-MATRIX-VR-HOT-DICE-BASE",
+      "title": "Matrix VR Hot Sim Initiative Base Dice (4D6)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-INIT-MAT-HOT-DICE",
+          "bookId": "sr5_core",
+          "page": 101,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.matrix.dataProcessing"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gte": [
+            {
+              "fact": "character.matrix.dataProcessing"
+            },
+            1
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.MATRIX_VR_HOT.DICE",
+        "operation": "base",
+        "valueExpr": 4,
+        "stackingGroup": "init_matrix_vr_hot_dice_base",
+        "resolutionPolicy": "single_base"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "exclusive",
+        "effectResolutionRef": "EVD-CORE-INIT-MAT-HOT-DICE"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-WIRED-REAC-WIRELESS-CAP",
+      "title": "Wireless Wired Reflexes + Reaction Enhancers Raises +4 Reaction Cap",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-WIRED-WIRELESS",
+          "bookId": "sr5_core",
+          "page": 455,
+          "relationType": "overrides",
+          "targetRuleId": "RUL-ATTR-CORE-AUG-BONUS-AGI"
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.initiativeAugs.wiredReflexes.rating",
+          "character.initiativeAugs.wiredReflexes.wireless",
+          "character.initiativeAugs.reactionEnhancers.rating",
+          "character.initiativeAugs.reactionEnhancers.wireless"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "gt": [
+                {
+                  "fact": "character.initiativeAugs.wiredReflexes.rating"
+                },
+                0
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "character.initiativeAugs.wiredReflexes.wireless"
+                },
+                true
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "fact": "character.initiativeAugs.reactionEnhancers.rating"
+                },
+                0
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "character.initiativeAugs.reactionEnhancers.wireless"
+                },
+                true
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA.CAP",
+        "operation": "add_modifier",
+        "valueExpr": 4,
+        "stackingGroup": "rea_aug_cap_wireless_exception",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-WIRED-WIRELESS"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-WIRED-REFLEXES-REA",
+      "title": "Wired Reflexes Reaction Bonus (+Rating)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-WIRED-BASE",
+          "bookId": "sr5_core",
+          "page": 455,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.initiativeAugs.wiredReflexes.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.initiativeAugs.wiredReflexes.rating"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.initiativeAugs.wiredReflexes.rating"
+        },
+        "stackingGroup": "rea_init_aug_bonus",
+        "resolutionPolicy": null
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "conflict",
+        "effectResolutionRef": "CFL-AUG-INIT-STACKING-CAP"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-REACTION-ENHANCERS-REA",
+      "title": "Reaction Enhancers Reaction Bonus (+Rating)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-REAC-ENH-BASE",
+          "bookId": "sr5_core",
+          "page": 455,
+          "relationType": "defines",
+          "targetRuleId": null
+        },
+        {
+          "evidenceId": "EVD-CORE-REAC-ENH-WIRELESS",
+          "bookId": "sr5_core",
+          "page": 455,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.initiativeAugs.reactionEnhancers.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.initiativeAugs.reactionEnhancers.rating"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.initiativeAugs.reactionEnhancers.rating"
+        },
+        "stackingGroup": "rea_init_aug_bonus",
+        "resolutionPolicy": null
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "conflict",
+        "effectResolutionRef": "CFL-AUG-INIT-STACKING-CAP"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-SYNAPTIC-BOOSTER-REA",
+      "title": "Synaptic Booster Reaction Bonus (+Rating)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-SYNAPTIC-BASE",
+          "bookId": "sr5_core",
+          "page": 460,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.initiativeAugs.synapticBooster.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.initiativeAugs.synapticBooster.rating"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.ATTR.AUG_BONUS.REA",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.initiativeAugs.synapticBooster.rating"
+        },
+        "stackingGroup": "rea_init_aug_bonus",
+        "resolutionPolicy": null
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "conflict",
+        "effectResolutionRef": "CFL-AUG-INIT-STACKING-CAP"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-WIRED-REFLEXES-DICE",
+      "title": "Wired Reflexes Initiative Dice (+Rating D6)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-WIRED-DICE",
+          "bookId": "sr5_core",
+          "page": 455,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.initiativeAugs.wiredReflexes.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.initiativeAugs.wiredReflexes.rating"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.DICE",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.initiativeAugs.wiredReflexes.rating"
+        },
+        "stackingGroup": "init_phys_dice_aug",
+        "resolutionPolicy": "highest_only"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "highest_only",
+        "effectResolutionRef": "EVD-CORE-WIRED-DICE"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-SYNAPTIC-BOOSTER-DICE",
+      "title": "Synaptic Booster Initiative Dice (+Rating D6)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-SYNAPTIC-DICE",
+          "bookId": "sr5_core",
+          "page": 460,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.initiativeAugs.synapticBooster.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.initiativeAugs.synapticBooster.rating"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.DICE",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.initiativeAugs.synapticBooster.rating"
+        },
+        "stackingGroup": "init_phys_dice_aug",
+        "resolutionPolicy": "highest_only"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "highest_only",
+        "effectResolutionRef": "EVD-CORE-SYNAPTIC-DICE"
+      }
+    },
+    {
+      "ruleId": "RUL-INIT-CORE-EXTRA-DICE-BONUS",
+      "title": "External Initiative Dice Bonus (Clamped at 5D6 Total)",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-INIT-DICE-MAX5",
+          "bookId": "sr5_core",
+          "page": 52,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": null,
+      "predicate": {
+        "requiredFacts": [
+          "character.initiativeAugs.externalDiceBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "gt": [
+            {
+              "fact": "character.initiativeAugs.externalDiceBonus"
+            },
+            0
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.DICE",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "character.initiativeAugs.externalDiceBonus"
+        },
+        "stackingGroup": "init_phys_dice_external",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-INIT-DICE-MAX5"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-MBW-INIT-BASE",
+      "title": "[Live Core] Move-by-Wire -> ANC.DERIVED.INIT.PHYSICAL.BASE (+3 × Rating extra)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-MBW-STATS",
+          "bookId": "chrome_flesh",
+          "page": 104,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "min": 1,
+          "max": 3,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "mul": [
+            {
+              "fact": "instance.params.rating"
+            },
+            3
+          ]
+        },
+        "stackingGroup": "rul-cf-wire-mbw-init-base_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-MBW-STATS"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-MBW-INIT-DICE",
+      "title": "[Live Core] Move-by-Wire -> ANC.DERIVED.INIT.PHYSICAL.DICE (+1D6 vid Rating 2–3)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-MBW-DICE",
+          "bookId": "chrome_flesh",
+          "page": 104,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "min": 1,
+          "max": 3,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.DICE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "init_phys_dice_aug",
+        "resolutionPolicy": "highest_only"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "highest_only",
+        "effectResolutionRef": "EVD-CF-MBW-DICE"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-MBW-SOCIAL-LIMIT",
+      "title": "[Live Core] Move-by-Wire -> ANC.DERIVED.LIMIT.SOCIAL (-Rating)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-MBW-SOCIAL",
+          "bookId": "chrome_flesh",
+          "page": 104,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "min": 1,
+          "max": 3,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "mul": [
+            {
+              "fact": "instance.params.rating"
+            },
+            -1
+          ]
+        },
+        "stackingGroup": "rul-cf-wire-mbw-social-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-MBW-SOCIAL"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-BOOSTED-REFLEXES-DICE",
+      "title": "[Live Core] Boosted Reflexes -> ANC.DERIVED.INIT.PHYSICAL.DICE (+1D6)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-BOOSTED-REFLEX",
+          "bookId": "chrome_flesh",
+          "page": 142,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.DICE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "init_phys_dice_aug",
+        "resolutionPolicy": "highest_only"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "highest_only",
+        "effectResolutionRef": "EVD-CF-BOOSTED-REFLEX"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-SYNAPTIC-ACCEL-INIT-BASE",
+      "title": "[Live Core] Synaptic Acceleration -> ANC.DERIVED.INIT.PHYSICAL.BASE (+1)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GENE-SYNACCEL",
+          "bookId": "chrome_flesh",
+          "page": 198,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-cf-wire-synaptic-accel-init-base_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-GENE-SYNACCEL"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-SYNAPTIC-ACCEL-INIT-DICE",
+      "title": "[Live Core] Synaptic Acceleration -> ANC.DERIVED.INIT.PHYSICAL.DICE (+1D6)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GENE-SYNACCEL",
+          "bookId": "chrome_flesh",
+          "page": 198,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.DICE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "init_phys_dice_aug",
+        "resolutionPolicy": "highest_only"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "highest_only",
+        "effectResolutionRef": "EVD-CF-GENE-SYNACCEL"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-NEO-EPO-PHYS-LIMIT",
+      "title": "[Live Core] Neo-EPO -> ANC.DERIVED.LIMIT.PHYSICAL (+1)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GENE-NEOEPO",
+          "bookId": "chrome_flesh",
+          "page": 197,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-cf-wire-neo-epo-phys-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-GENE-NEOEPO"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-HYPERTHYMESIA-MEMORY",
+      "title": "[Live Core] Hyperthymesia -> ANC.DERIVED.MEMORY (+2)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-GENE-HYPERTHYM",
+          "bookId": "chrome_flesh",
+          "page": 195,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MEMORY",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-cf-wire-hyperthymesia-memory_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-GENE-HYPERTHYM"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-RECALL-AMP-MEMORY",
+      "title": "[Live Core] Recall Neural Amplifier -> ANC.DERIVED.MEMORY (+Rating)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-NANO-RECALL",
+          "bookId": "chrome_flesh",
+          "page": 184,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "min": 1,
+          "max": 3,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MEMORY",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        },
+        "stackingGroup": "rul-cf-wire-recall-amp-memory_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-NANO-RECALL"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-TRAUMA-DAMPER-PHYS-LIMIT",
+      "title": "[Live Core] Trauma Damper (aktiv) -> ANC.DERIVED.LIMIT.PHYSICAL (-aktiv nivå)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-TRAUMA-DAMPER",
+          "bookId": "chrome_flesh",
+          "page": 144,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        },
+        "usedLevel": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating",
+          "instance.params.usedLevel"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "fact": "instance.params.usedLevel"
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "mul": [
+            {
+              "min": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                {
+                  "fact": "instance.params.usedLevel"
+                }
+              ]
+            },
+            -1
+          ]
+        },
+        "stackingGroup": "rul-cf-wire-trauma-damper-phys-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-TRAUMA-DAMPER"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-TRAUMA-DAMPER-MENTAL-LIMIT",
+      "title": "[Live Core] Trauma Damper (aktiv) -> ANC.DERIVED.LIMIT.MENTAL (-aktiv nivå)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-TRAUMA-DAMPER",
+          "bookId": "chrome_flesh",
+          "page": 144,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        },
+        "usedLevel": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating",
+          "instance.params.usedLevel"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "fact": "instance.params.usedLevel"
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.MENTAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "mul": [
+            {
+              "min": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                {
+                  "fact": "instance.params.usedLevel"
+                }
+              ]
+            },
+            -1
+          ]
+        },
+        "stackingGroup": "rul-cf-wire-trauma-damper-mental-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-TRAUMA-DAMPER"
+      }
+    },
+    {
+      "ruleId": "RUL-CF-WIRE-TRAUMA-DAMPER-SOCIAL-LIMIT",
+      "title": "[Live Core] Trauma Damper (aktiv) -> ANC.DERIVED.LIMIT.SOCIAL (-aktiv nivå)",
+      "domain": "augmentations",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CF-TRAUMA-DAMPER",
+          "bookId": "chrome_flesh",
+          "page": 144,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        },
+        "usedLevel": {
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating",
+          "instance.params.usedLevel"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "fact": "instance.params.usedLevel"
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "mul": [
+            {
+              "min": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                {
+                  "fact": "instance.params.usedLevel"
+                }
+              ]
+            },
+            -1
+          ]
+        },
+        "stackingGroup": "rul-cf-wire-trauma-damper-social-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CF-TRAUMA-DAMPER"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-RANK-SOCIAL-LIMIT",
+      "title": "[Run Faster S1] Rank Quality (+1 Social Limit per level) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-RANK-SOCIAL-LIMIT",
+          "bookId": "run_faster",
+          "page": 95,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "level": {
+          "type": "integer",
+          "min": 1,
+          "max": 6,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.level"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.level"
+        },
+        "stackingGroup": "rul-rf-s1-rank-social-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-RANK-SOCIAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-BROADENED-AUDITORY-LIMIT",
+      "title": "[Run Faster S1] Broadened Auditory Spectrum (+1 Sound Perception Limit) -> ANC.DERIVED.LIMIT.MENTAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-BROADENED-AUDITORY-LIMIT",
+          "bookId": "run_faster",
+          "page": 127,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.MENTAL",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-rf-s1-broadened-auditory-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-BROADENED-AUDITORY-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-CELERITY-WALK",
+      "title": "[Run Faster S1] Celerity (+AGI Walk -> AGI x 3) -> ANC.DERIVED.MOVEMENT.WALK",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-CELERITY-WALK",
+          "bookId": "run_faster",
+          "page": 127,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.WALK",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "anchor": "ANC.ATTR.AGI.EFFECTIVE"
+        },
+        "stackingGroup": "rul-rf-s1-celerity-walk_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-CELERITY-WALK"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-CELERITY-RUN",
+      "title": "[Run Faster S1] Celerity (+2*AGI Run -> AGI x 6) -> ANC.DERIVED.MOVEMENT.RUN",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-CELERITY-RUN",
+          "bookId": "run_faster",
+          "page": 127,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.RUN",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "mul": [
+            {
+              "anchor": "ANC.ATTR.AGI.EFFECTIVE"
+            },
+            2
+          ]
+        },
+        "stackingGroup": "rul-rf-s1-celerity-run_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-CELERITY-RUN"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-GLAMOUR-SOCIAL-LIMIT",
+      "title": "[Run Faster S1] Glamour (+2 Social Limit) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-GLAMOUR-SOCIAL-LIMIT",
+          "bookId": "run_faster",
+          "page": 130,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-rf-s1-glamour-social-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-GLAMOUR-SOCIAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-SATYR-LEGS-RUN",
+      "title": "[Run Faster S1] Satyr Legs (+2*AGI Run -> AGI x 6) -> ANC.DERIVED.MOVEMENT.RUN",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-SATYR-LEGS-RUN",
+          "bookId": "run_faster",
+          "page": 133,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.RUN",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "mul": [
+            {
+              "anchor": "ANC.ATTR.AGI.EFFECTIVE"
+            },
+            2
+          ]
+        },
+        "stackingGroup": "rul-rf-s1-satyr-legs-run_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-SATYR-LEGS-RUN"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-ADIPOSIS-WALK",
+      "title": "[Run Faster S1] Adiposis (-AGI Walk -> AGI x 1) -> ANC.DERIVED.MOVEMENT.WALK",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-ADIPOSIS-WALK",
+          "bookId": "run_faster",
+          "page": 134,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.WALK",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "anchor": "ANC.ATTR.AGI.EFFECTIVE"
+            }
+          ]
+        },
+        "stackingGroup": "rul-rf-s1-adiposis-walk_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-ADIPOSIS-WALK"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-ADIPOSIS-RUN",
+      "title": "[Run Faster S1] Adiposis (-2*AGI Run -> AGI x 2) -> ANC.DERIVED.MOVEMENT.RUN",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-ADIPOSIS-RUN",
+          "bookId": "run_faster",
+          "page": 134,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.RUN",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "mul": [
+                {
+                  "anchor": "ANC.ATTR.AGI.EFFECTIVE"
+                },
+                2
+              ]
+            }
+          ]
+        },
+        "stackingGroup": "rul-rf-s1-adiposis-run_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-ADIPOSIS-RUN"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-MOOD-HAIR-JUDGE",
+      "title": "[Run Faster S1] Mood Hair (+2 Judge Intentions against character) -> ANC.DERIVED.JUDGE_INTENTIONS",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-MOOD-HAIR-JUDGE",
+          "bookId": "run_faster",
+          "page": 137,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.JUDGE_INTENTIONS",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-rf-s1-mood-hair-judge_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-MOOD-HAIR-JUDGE"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-FREAKS-SOCIAL-LIMIT",
+      "title": "[Run Faster S1] Freaks Sidebar (-1 Social Limit per 3 freak qualities) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-FREAKS-SOCIAL-LIMIT",
+          "bookId": "run_faster",
+          "page": 139,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "freakCount": {
+          "type": "integer",
+          "min": 0,
+          "max": 15,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.freakCount"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "floorDiv": [
+                {
+                  "fact": "instance.params.freakCount"
+                },
+                3
+              ]
+            }
+          ]
+        },
+        "stackingGroup": "rul-rf-s1-freaks-social-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-FREAKS-SOCIAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-INFECTED-MOVEMENT-WALK",
+      "title": "[Run Faster S1] Infected +1 Movement Multiplier (Walk +AGI) -> ANC.DERIVED.MOVEMENT.WALK",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-INFECTED-MOVEMENT-WALK",
+          "bookId": "run_faster",
+          "page": 155,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.WALK",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "anchor": "ANC.ATTR.AGI.EFFECTIVE"
+        },
+        "stackingGroup": "rul-rf-s1-infected-movement-walk_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-INFECTED-MOVEMENT-WALK"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-INFECTED-MOVEMENT-RUN",
+      "title": "[Run Faster S1] Infected +1 Movement Multiplier (Run +AGI) -> ANC.DERIVED.MOVEMENT.RUN",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-INFECTED-MOVEMENT-RUN",
+          "bookId": "run_faster",
+          "page": 155,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.RUN",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "anchor": "ANC.ATTR.AGI.EFFECTIVE"
+        },
+        "stackingGroup": "rul-rf-s1-infected-movement-run_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-INFECTED-MOVEMENT-RUN"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S1-INFECTED-INIT-DIE",
+      "title": "[Run Faster S1] Infected +1 Initiative Die (Strain I / Harvester / Loup-garou) -> ANC.DERIVED.INIT.PHYSICAL.DICE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S1-INFECTED-INIT-DIE",
+          "bookId": "run_faster",
+          "page": 155,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.DICE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-rf-s1-infected-init-die_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S1-INFECTED-INIT-DIE"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-FAME-SOCIAL-LIMIT",
+      "title": "[Run Faster S2] Fame (+1/+2/+3 Social Limit) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-FAME-SOCIAL-LIMIT",
+          "bookId": "run_faster",
+          "page": 167,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "limitBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 3,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.limitBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.limitBonus"
+        },
+        "stackingGroup": "rul-rf-s2-fame-social-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-FAME-SOCIAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-LIGHTNING-REFLEXES-INIT",
+      "title": "[Run Faster S2] Lightning Reflexes (+1 Physical Initiative) -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-LIGHTNING-REFLEXES-INIT",
+          "bookId": "run_faster",
+          "page": 168,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-rf-s2-lightning-reflexes-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-LIGHTNING-REFLEXES-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-LIGHTNING-REFLEXES-DICE",
+      "title": "[Run Faster S2] Lightning Reflexes (+1 Physical Initiative Die) -> ANC.DERIVED.INIT.PHYSICAL.DICE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-LIGHTNING-REFLEXES-DICE",
+          "bookId": "run_faster",
+          "page": 168,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.DICE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-rf-s2-lightning-reflexes-dice_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-LIGHTNING-REFLEXES-DICE"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-TRUSTWORTHY-SOCIAL-LIMIT",
+      "title": "[Run Faster S2] Trustworthy (+2 Social Limit when trust involved) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-TRUSTWORTHY-SOCIAL-LIMIT",
+          "bookId": "run_faster",
+          "page": 171,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-rf-s2-trustworthy-social-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-TRUSTWORTHY-SOCIAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-ASTHMA-SOCIAL-LIMIT",
+      "title": "[Run Faster S2] Asthma (-1 Social Limit per Fatigue Stage) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-ASTHMA-SOCIAL-LIMIT",
+          "bookId": "run_faster",
+          "page": 174,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "stages": {
+          "type": "integer",
+          "min": 1,
+          "max": 3,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.stages"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.stages"
+            }
+          ]
+        },
+        "stackingGroup": "rul-rf-s2-asthma-social-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-ASTHMA-SOCIAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-BIG-REGRET",
+      "title": "[Run Faster S2] Big Regret (-3 Social Limit vs aware targets) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-BIG-REGRET",
+          "bookId": "run_faster",
+          "page": 174,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": -3,
+        "stackingGroup": "rul-rf-s2-big-regret_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-BIG-REGRET"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-ILLITERATE-SOCIAL-LIMIT",
+      "title": "[Run Faster S2] Illiterate (-1 Social Limit vs aware targets) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-ILLITERATE-SOCIAL-LIMIT",
+          "bookId": "run_faster",
+          "page": 177,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": -1,
+        "stackingGroup": "rul-rf-s2-illiterate-social-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-ILLITERATE-SOCIAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-PACIFIST-KILL-MENTAL-LIMIT",
+      "title": "[Run Faster S2] Pacifist (-1 Mental Limit after killing) -> ANC.DERIVED.LIMIT.MENTAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-PACIFIST-KILL-MENTAL-LIMIT",
+          "bookId": "run_faster",
+          "page": 179,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.MENTAL",
+        "operation": "add_modifier",
+        "valueExpr": -1,
+        "stackingGroup": "rul-rf-s2-pacifist-kill-mental-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-PACIFIST-KILL-MENTAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-PARAPLEGIC-WALK",
+      "title": "[Run Faster S2] Paraplegic Racing Wheelchair (+AGI Walk -> AGI x 3) -> ANC.DERIVED.MOVEMENT.WALK",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-PARAPLEGIC-WALK",
+          "bookId": "run_faster",
+          "page": 180,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.WALK",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "anchor": "ANC.ATTR.AGI.EFFECTIVE"
+        },
+        "stackingGroup": "rul-rf-s2-paraplegic-walk_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-PARAPLEGIC-WALK"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S2-THRILL-SEEKER-INIT",
+      "title": "[Run Faster S2] Poor Self Control (Thrill-Seeker) (+1 Initiative Score for 5 Combat Turns) -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S2-THRILL-SEEKER-INIT",
+          "bookId": "run_faster",
+          "page": 181,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-rf-s2-thrill-seeker-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S2-THRILL-SEEKER-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S3-DWARF-CULTURE-SOCIAL-LIMIT",
+      "title": "[Run Faster S3] Dwarf Cultural Networking (+2 Mainstream / -1 Exiled vs Mainstream / +3 Exiled vs Exiles) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S3-DWARF-CULTURE-SOCIAL-LIMIT",
+          "bookId": "run_faster",
+          "page": 56,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "socialLimitMod": {
+          "type": "integer",
+          "min": -1,
+          "max": 3,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.socialLimitMod"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.socialLimitMod"
+        },
+        "stackingGroup": "rul-rf-s3-dwarf-culture-social-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S3-DWARF-CULTURE-SOCIAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S3-CRAMPED-ASSET-LIMIT-PENALTY",
+      "title": "[Run Faster S3] Cramped Lifestyle Asset (-2 Limit in Cramped Space) -> ANC.DERIVED.LIMIT.PHYSICAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S3-CRAMPED-ASSET-LIMIT-PENALTY",
+          "bookId": "run_faster",
+          "page": 265,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "valueExpr": -2,
+        "stackingGroup": "rul-rf-s3-cramped-asset-limit-penalty_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S3-CRAMPED-ASSET-LIMIT-PENALTY"
+      }
+    },
+    {
+      "ruleId": "RUL-RF-S3-SPECIAL-WORK-AREA-LIMIT",
+      "title": "[Run Faster S3] Special Work Area (+2 Limit for Relevant Skill Tests) -> ANC.DERIVED.LIMIT.MENTAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RF-S3-SPECIAL-WORK-AREA-LIMIT",
+          "bookId": "run_faster",
+          "page": 266,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.MENTAL",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-rf-s3-special-work-area-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RF-S3-SPECIAL-WORK-AREA-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RG-S1-HIGH-FASHION-SOCIAL-LIMIT",
+      "title": "[Run & Gun S1] High-Fashion / Specialty Armor Social Limit Bonus (Highest Only) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-S1-HIGH-FASHION-SOCIAL-LIMIT",
+          "bookId": "run_and_gun",
+          "page": 65,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "socialLimitBonus": {
+          "type": "integer",
+          "min": 1,
+          "max": 3,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.socialLimitBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.socialLimitBonus"
+        },
+        "stackingGroup": "rg_armor_social_limit",
+        "resolutionPolicy": "highest_only"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "highest_only",
+        "effectResolutionRef": "EVD-RG-S1-HIGH-FASHION-SOCIAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RG-S1-POLAR-SUIT-CLIMBING-LIMIT",
+      "title": "[Run & Gun S1] Polar / Arctic Suit Wireless +1 Physical Limit (Climbing) -> ANC.DERIVED.LIMIT.PHYSICAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-S1-POLAR-SUIT-CLIMBING-LIMIT",
+          "bookId": "run_and_gun",
+          "page": 79,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-rg-s1-polar-suit-climbing-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RG-S1-POLAR-SUIT-CLIMBING-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RG-S1-RIG-WIRELESS-MENTAL-LIMIT",
+      "title": "[Run & Gun S1] Responsive Interface Gear (RIG) Wireless +1 Mental Limit -> ANC.DERIVED.LIMIT.MENTAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-S1-RIG-WIRELESS-MENTAL-LIMIT",
+          "bookId": "run_and_gun",
+          "page": 87,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.MENTAL",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-rg-s1-rig-wireless-mental-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RG-S1-RIG-WIRELESS-MENTAL-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RG-S2-MANEUVER-DIAMOND-INIT",
+      "title": "[Run & Gun S2] Diamond Formation +2 Initiative Bonus -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-S2-MANEUVER-DIAMOND-INIT",
+          "bookId": "run_and_gun",
+          "page": 104,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-rg-s2-maneuver-diamond-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RG-S2-MANEUVER-DIAMOND-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RG-S2-MANEUVER-TRAVEL-OVERWATCH-INIT",
+      "title": "[Run & Gun S2] Traveling Overwatch +2 Initiative -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-S2-MANEUVER-TRAVEL-OVERWATCH-INIT",
+          "bookId": "run_and_gun",
+          "page": 105,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-rg-s2-maneuver-travel-overwatch-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RG-S2-MANEUVER-TRAVEL-OVERWATCH-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-RG-S2-MA-CHIN-NA",
+      "title": "[Run & Gun S2] Chin Na +2 Physical Limit for Subduing Actions -> ANC.DERIVED.LIMIT.PHYSICAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-S2-MA-CHIN-NA",
+          "bookId": "run_and_gun",
+          "page": 145,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-rg-s2-ma-chin-na_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RG-S2-MA-CHIN-NA"
+      }
+    },
+    {
+      "ruleId": "RUL-RG-S2-MA-ROOTED-TREE",
+      "title": "[Run & Gun S2] Rooted Tree +1 Physical Limit Resisting Push/Shove -> ANC.DERIVED.LIMIT.PHYSICAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-S2-MA-ROOTED-TREE",
+          "bookId": "run_and_gun",
+          "page": 150,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-rg-s2-ma-rooted-tree_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RG-S2-MA-ROOTED-TREE"
+      }
+    },
+    {
+      "ruleId": "RUL-RG-S3-HAZ-UNDERWATER-WATER-SPIRIT-WALK",
+      "title": "[Run & Gun S3] Underwater Spirit of Water Walk Bonus (+10m) -> ANC.DERIVED.MOVEMENT.WALK",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-S3-HAZ-UNDERWATER-WATER-SPIRIT-WALK",
+          "bookId": "run_and_gun",
+          "page": 173,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.WALK",
+        "operation": "add_modifier",
+        "valueExpr": 10,
+        "stackingGroup": "rul-rg-s3-haz-underwater-water-spirit-walk_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RG-S3-HAZ-UNDERWATER-WATER-SPIRIT-WALK"
+      }
+    },
+    {
+      "ruleId": "RUL-RG-S3-HAZ-UNDERWATER-WATER-SPIRIT-RUN",
+      "title": "[Run & Gun S3] Underwater Spirit of Water Run Bonus (+20m) -> ANC.DERIVED.MOVEMENT.RUN",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-S3-HAZ-UNDERWATER-WATER-SPIRIT-RUN",
+          "bookId": "run_and_gun",
+          "page": 173,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MOVEMENT.RUN",
+        "operation": "add_modifier",
+        "valueExpr": 20,
+        "stackingGroup": "rul-rg-s3-haz-underwater-water-spirit-run_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-RG-S3-HAZ-UNDERWATER-WATER-SPIRIT-RUN"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S2-DECREASE-REFLEXES-INIT",
+      "title": "[Street Grimoire S2] Decrease Reflexes (-1 Initiative Score per net hit) -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S2-DECREASE-REFLEXES-INIT",
+          "bookId": "street_grimoire",
+          "page": 122,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "netHits": {
+          "type": "integer",
+          "min": 1,
+          "max": 20,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.netHits"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "sub": [
+            0,
+            {
+              "fact": "instance.params.netHits"
+            }
+          ]
+        },
+        "stackingGroup": "rul-sg-s2-decrease-reflexes-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S2-DECREASE-REFLEXES-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S2-INHERENT-LIMIT-PHYSICAL",
+      "title": "[Street Grimoire S2] Increase/Decrease Inherent Limits (PHYSICAL +/- net hits) -> ANC.DERIVED.LIMIT.PHYSICAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S2-INHERENT-LIMIT-PHYSICAL",
+          "bookId": "street_grimoire",
+          "page": 123,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "limitDelta": {
+          "type": "integer",
+          "min": -20,
+          "max": 20,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.limitDelta"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.limitDelta"
+        },
+        "stackingGroup": "rul-sg-s2-inherent-limit-physical_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S2-INHERENT-LIMIT-PHYSICAL"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S2-INHERENT-LIMIT-MENTAL",
+      "title": "[Street Grimoire S2] Increase/Decrease Inherent Limits (MENTAL +/- net hits) -> ANC.DERIVED.LIMIT.MENTAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S2-INHERENT-LIMIT-MENTAL",
+          "bookId": "street_grimoire",
+          "page": 123,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "limitDelta": {
+          "type": "integer",
+          "min": -20,
+          "max": 20,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.limitDelta"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.MENTAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.limitDelta"
+        },
+        "stackingGroup": "rul-sg-s2-inherent-limit-mental_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S2-INHERENT-LIMIT-MENTAL"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S2-INHERENT-LIMIT-SOCIAL",
+      "title": "[Street Grimoire S2] Increase/Decrease Inherent Limits (SOCIAL +/- net hits) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S2-INHERENT-LIMIT-SOCIAL",
+          "bookId": "street_grimoire",
+          "page": 123,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "limitDelta": {
+          "type": "integer",
+          "min": -20,
+          "max": 20,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.limitDelta"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.limitDelta"
+        },
+        "stackingGroup": "rul-sg-s2-inherent-limit-social_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S2-INHERENT-LIMIT-SOCIAL"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S3-REFLECT-SPELL-INIT",
+      "title": "[Street Grimoire S3] Reflect Spell Interrupt Action (-7 Initiative Score) -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S3-REFLECT-SPELL-INIT",
+          "bookId": "street_grimoire",
+          "page": 168,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": -7,
+        "stackingGroup": "rul-sg-s3-reflect-spell-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S3-REFLECT-SPELL-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S3-DEFLECT-SPELL-INIT",
+      "title": "[Street Grimoire S3] Deflect Spell Interrupt Action (-5 Initiative Score) -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S3-DEFLECT-SPELL-INIT",
+          "bookId": "street_grimoire",
+          "page": 168,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": -5,
+        "stackingGroup": "rul-sg-s3-deflect-spell-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S3-DEFLECT-SPELL-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S3-GREATER-REFLECTION-INIT",
+      "title": "[Street Grimoire S3] Greater Reflection Interrupt Action (-10 Initiative Score) -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S3-GREATER-REFLECTION-INIT",
+          "bookId": "street_grimoire",
+          "page": 168,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": -10,
+        "stackingGroup": "rul-sg-s3-greater-reflection-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S3-GREATER-REFLECTION-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S4-ADEPT-COUNTERSTRIKE-INIT",
+      "title": "[Street Grimoire S4] Counterstrike Adept Power Interrupt (-5 Initiative Score) -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S4-ADEPT-COUNTERSTRIKE-INIT",
+          "bookId": "street_grimoire",
+          "page": 188,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": -5,
+        "stackingGroup": "rul-sg-s4-adept-counterstrike-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S4-ADEPT-COUNTERSTRIKE-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S4-ADEPT-RIPOSTE-INIT",
+      "title": "[Street Grimoire S4] Riposte Adept Power Interrupt (-5 Initiative Score) -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S4-ADEPT-RIPOSTE-INIT",
+          "bookId": "street_grimoire",
+          "page": 193,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": -5,
+        "stackingGroup": "rul-sg-s4-adept-riposte-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S4-ADEPT-RIPOSTE-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S5-MENTOR-BERSERKER-COMPOSURE",
+      "title": "[Street Grimoire S5] Mentor Spirit Berserker (+2 Composure) -> ANC.DERIVED.COMPOSURE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S5-MENTOR-BERSERKER-COMPOSURE",
+          "bookId": "street_grimoire",
+          "page": 223,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.COMPOSURE",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-sg-s5-mentor-berserker-composure_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S5-MENTOR-BERSERKER-COMPOSURE"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S5-COMPOUND-STUNNED-INIT",
+      "title": "[Street Grimoire S5] Magical Compound Stunned Side Effect (-10 Initiative Score) -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S5-COMPOUND-STUNNED-INIT",
+          "bookId": "street_grimoire",
+          "page": 249,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "valueExpr": -10,
+        "stackingGroup": "rul-sg-s5-compound-stunned-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-SG-S5-COMPOUND-STUNNED-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-SG-S5-COMPOUND-SPIRIT-STRENGTH-LIMIT",
+      "title": "[Street Grimoire S5] Spirit Strength Aftereffect (Physical Limit reduced to 1) -> ANC.DERIVED.LIMIT.PHYSICAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-SG-S5-COMPOUND-SPIRIT-STRENGTH-LIMIT",
+          "bookId": "street_grimoire",
+          "page": 249,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "hard_override",
+        "valueExpr": 1,
+        "stackingGroup": "rul-sg-s5-compound-spirit-strength-limit_grp",
+        "resolutionPolicy": "override"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "override",
+        "effectResolutionRef": "EVD-SG-S5-COMPOUND-SPIRIT-STRENGTH-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-DT-S1-QUAL-ONLINE-FAME-LIMIT",
+      "title": "[Data Trails S1] Online Fame Social Limit (+2 Matrix, +3 believed IRL) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-DT-S1-QUAL-ONLINE-FAME-LIMIT",
+          "bookId": "data_trails",
+          "page": 57,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "limitBonus": {
+          "type": "integer",
+          "min": 2,
+          "max": 3,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.limitBonus"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.limitBonus"
+        },
+        "stackingGroup": "rul-dt-s1-qual-online-fame-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-DT-S1-QUAL-ONLINE-FAME-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-DT-S1-QUAL-PAIN-IS-GAIN-INIT",
+      "title": "[Data Trails S1] Pain Is Gain (+2 Initiative on turn suffering Biofeedback) -> ANC.DERIVED.INIT.MATRIX_VR_HOT.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-DT-S1-QUAL-PAIN-IS-GAIN-INIT",
+          "bookId": "data_trails",
+          "page": 58,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.MATRIX_VR_HOT.BASE",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-dt-s1-qual-pain-is-gain-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-DT-S1-QUAL-PAIN-IS-GAIN-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-DT-S1-QUAL-PROFILER-LIMIT",
+      "title": "[Data Trails S1] Profiler Social Limit (+min(3, netHits) prepared, -1 unprepared) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-DT-S1-QUAL-PROFILER-LIMIT",
+          "bookId": "data_trails",
+          "page": 58,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "limitMod": {
+          "type": "integer",
+          "min": -1,
+          "max": 3,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.limitMod"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.limitMod"
+        },
+        "stackingGroup": "rul-dt-s1-qual-profiler-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-DT-S1-QUAL-PROFILER-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-DT-S1-ECHO-MATHEMAGICS-LIMIT",
+      "title": "[Data Trails S1] Mathemagics Echo (+2 Mental Limit for math-intensive actions) -> ANC.DERIVED.LIMIT.MENTAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-DT-S1-ECHO-MATHEMAGICS-LIMIT",
+          "bookId": "data_trails",
+          "page": 74,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.MENTAL",
+        "operation": "add_modifier",
+        "valueExpr": 2,
+        "stackingGroup": "rul-dt-s1-echo-mathemagics-limit_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-DT-S1-ECHO-MATHEMAGICS-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-DT-S1-MOD-MULTIDIM-COPROC-INIT",
+      "title": "[Data Trails S1] Multidimensional Coprocessor (+1D6 Matrix Initiative Dice, max 5D6) -> ANC.DERIVED.INIT.MATRIX_VR_HOT.DICE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-DT-S1-MOD-MULTIDIM-COPROC-INIT",
+          "bookId": "data_trails",
+          "page": 82,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.MATRIX_VR_HOT.DICE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-dt-s1-mod-multidim-coproc-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-DT-S1-MOD-MULTIDIM-COPROC-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-DT-S1-IC-SHOCKER-INIT",
+      "title": "[Data Trails S1] Shocker IC Initiative Penalty (-5 Matrix Initiative Score) -> ANC.DERIVED.INIT.MATRIX_VR_HOT.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-DT-S1-IC-SHOCKER-INIT",
+          "bookId": "data_trails",
+          "page": 95,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.MATRIX_VR_HOT.BASE",
+        "operation": "add_modifier",
+        "valueExpr": -5,
+        "stackingGroup": "rul-dt-s1-ic-shocker-init_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-DT-S1-IC-SHOCKER-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-DT-S3-AI-QUAL-CHATTY",
+      "title": "[Data Trails S3] Chatty AI Quality (+1 Social Limit via AR/VR) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-DT-S3-AI-QUAL-CHATTY",
+          "bookId": "data_trails",
+          "page": 179,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "rul-dt-s3-ai-qual-chatty_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-DT-S3-AI-QUAL-CHATTY"
+      }
+    },
+    {
+      "ruleId": "RUL-DT-S3-AI-ADV-EGUCHI-SMILE",
+      "title": "[Data Trails S3] Eguchi Smile Advanced Program (+Depth Social Limit for Acting/Influence) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-DT-S3-AI-ADV-EGUCHI-SMILE",
+          "bookId": "data_trails",
+          "page": 191,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "depth": {
+          "type": "integer",
+          "min": 1,
+          "max": 20,
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.depth"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.depth"
+        },
+        "stackingGroup": "rul-dt-s3-ai-adv-eguchi-smile_grp",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-DT-S3-AI-ADV-EGUCHI-SMILE"
+      }
+    },
+    {
+      "ruleId": "RUL-HT-DRUG-JANUARIUS-PHYSLIM",
+      "title": "[Hard Targets S1] Januarius (+1 Physical Limit) -> ANC.DERIVED.LIMIT.PHYSICAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HT-DRUG-JANUARIUS-PHYSLIM",
+          "bookId": "hard_targets",
+          "page": 151,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "ht.rul-ht-drug-januarius-physlim",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-HT-DRUG-JANUARIUS-PHYSLIM"
+      }
+    },
+    {
+      "ruleId": "RUL-HT-DRUG-RENFIELD-PHYSLIM",
+      "title": "[Hard Targets S1] Renfield (+1 Physical Limit) -> ANC.DERIVED.LIMIT.PHYSICAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HT-DRUG-RENFIELD-PHYSLIM",
+          "bookId": "hard_targets",
+          "page": 152,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "ht.rul-ht-drug-renfield-physlim",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-HT-DRUG-RENFIELD-PHYSLIM"
+      }
+    },
+    {
+      "ruleId": "RUL-HT-DRUG-RENFIELD-INITDICE",
+      "title": "[Hard Targets S1] Renfield (+1D6 Initiative) -> ANC.DERIVED.INIT.PHYSICAL.DICE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HT-DRUG-RENFIELD-INITDICE",
+          "bookId": "hard_targets",
+          "page": 152,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.DICE",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "ht.rul-ht-drug-renfield-initdice",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-HT-DRUG-RENFIELD-INITDICE"
+      }
+    },
+    {
+      "ruleId": "RUL-HT-MOD-CUSTOM-LOOK-MEM",
+      "title": "[Hard Targets S2] Custom Look (+1 Memory Test to Recall Wielder) -> ANC.DERIVED.MEMORY",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HT-MOD-CUSTOM-LOOK-MEM",
+          "bookId": "hard_targets",
+          "page": 180,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MEMORY",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "ht.rul-ht-mod-custom-look-mem",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-HT-MOD-CUSTOM-LOOK-MEM"
+      }
+    },
+    {
+      "ruleId": "RUL-HT-ARM-CLOAK-SOCLIM",
+      "title": "[Hard Targets S2] Cloak (-1 Social Limit) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HT-ARM-CLOAK-SOCLIM",
+          "bookId": "hard_targets",
+          "page": 185,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": -1,
+        "stackingGroup": "ht.rul-ht-arm-cloak-soclim",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-HT-ARM-CLOAK-SOCLIM"
+      }
+    },
+    {
+      "ruleId": "RUL-HT-GEAR-VOICE-WARPER-INTIM",
+      "title": "[Hard Targets S2] Voice Warper (+1 Intimidation Social Limit) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HT-GEAR-VOICE-WARPER-INTIM",
+          "bookId": "hard_targets",
+          "page": 189,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": 1,
+        "stackingGroup": "ht.rul-ht-gear-voice-warper-intim",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-HT-GEAR-VOICE-WARPER-INTIM"
+      }
+    },
+    {
+      "ruleId": "RUL-HT-QUAL-IMPASSIVE-SOCLIM",
+      "title": "[Hard Targets S2] Impassive (-1 Social Limit Except Intimidation) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HT-QUAL-IMPASSIVE-SOCLIM",
+          "bookId": "hard_targets",
+          "page": 193,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": -1,
+        "stackingGroup": "ht.rul-ht-qual-impassive-soclim",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-HT-QUAL-IMPASSIVE-SOCLIM"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-ARM-TEAM-JERSEY-FANS",
+      "title": "[Cutting Aces S1] Armored Team Jersey Social Limit (+1 vs fans/locals) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-ARM-TEAM-JERSEY-FANS",
+          "bookId": "cutting_aces",
+          "page": 174,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-arm-team-jersey-fans",
+        "resolutionPolicy": "additive",
+        "valueExpr": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-ARM-TEAM-JERSEY-FANS"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-ARM-TEAM-JERSEY-RIVALS",
+      "title": "[Cutting Aces S1] Armored Team Jersey Social Limit (-1 vs rival fans) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-ARM-TEAM-JERSEY-RIVALS",
+          "bookId": "cutting_aces",
+          "page": 174,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-arm-team-jersey-rivals",
+        "resolutionPolicy": "additive",
+        "valueExpr": -1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-ARM-TEAM-JERSEY-RIVALS"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-ARM-SCOUTS-TUX-LIMIT",
+      "title": "[Cutting Aces S1] Scout's Tux Social Limit (+1) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-ARM-SCOUTS-TUX-LIMIT",
+          "bookId": "cutting_aces",
+          "page": 175,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-arm-scouts-tux-limit",
+        "resolutionPolicy": "additive",
+        "valueExpr": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-ARM-SCOUTS-TUX-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-GEAR-THERMAL-MOOD-JI",
+      "title": "[Cutting Aces S1] Thermal Mood Reading Judge Intentions (+2) -> ANC.DERIVED.JUDGE_INTENTIONS",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-GEAR-THERMAL-MOOD-JI",
+          "bookId": "cutting_aces",
+          "page": 185,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.JUDGE_INTENTIONS",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-gear-thermal-mood-ji",
+        "resolutionPolicy": "additive",
+        "valueExpr": 2
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-GEAR-THERMAL-MOOD-JI"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-GEAR-VOCAL-TENSION-JI",
+      "title": "[Cutting Aces S1] Vocal Tension Lie Detection Judge Intentions (+2) -> ANC.DERIVED.JUDGE_INTENTIONS",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-GEAR-VOCAL-TENSION-JI",
+          "bookId": "cutting_aces",
+          "page": 185,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.JUDGE_INTENTIONS",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-gear-vocal-tension-ji",
+        "resolutionPolicy": "additive",
+        "valueExpr": 2
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-GEAR-VOCAL-TENSION-JI"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-GEAR-THERMAL-VOCAL-SYNERGY",
+      "title": "[Cutting Aces S1] Thermal Mood + Vocal Tension Combined Judge Intentions (+3) -> ANC.DERIVED.JUDGE_INTENTIONS",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-GEAR-THERMAL-VOCAL-SYNERGY",
+          "bookId": "cutting_aces",
+          "page": 185,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.JUDGE_INTENTIONS",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-gear-thermal-vocal-synergy",
+        "resolutionPolicy": "additive",
+        "valueExpr": 3
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-GEAR-THERMAL-VOCAL-SYNERGY"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-QUAL-GLAKI-MEMORY",
+      "title": "[Cutting Aces S1] Good Looking and Knows It Memory Test Bonus (+2 to remember) -> ANC.DERIVED.MEMORY",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-QUAL-GLAKI-MEMORY",
+          "bookId": "cutting_aces",
+          "page": 194,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.MEMORY",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-qual-glaki-memory",
+        "resolutionPolicy": "additive",
+        "valueExpr": 2
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-QUAL-GLAKI-MEMORY"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-QUAL-GROUP-THINK-LIMIT",
+      "title": "[Cutting Aces S1] Group Think Assistant Social Limit (+1) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-QUAL-GROUP-THINK-LIMIT",
+          "bookId": "cutting_aces",
+          "page": 194,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-qual-group-think-limit",
+        "resolutionPolicy": "additive",
+        "valueExpr": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-QUAL-GROUP-THINK-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-QUAL-HONEST-FACE-JI",
+      "title": "[Cutting Aces S1] Honest Face Oppose Judge Intentions (+2) -> ANC.DERIVED.JUDGE_INTENTIONS",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-QUAL-HONEST-FACE-JI",
+          "bookId": "cutting_aces",
+          "page": 194,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.JUDGE_INTENTIONS",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-qual-honest-face-ji",
+        "resolutionPolicy": "additive",
+        "valueExpr": 2
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-QUAL-HONEST-FACE-JI"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-QUAL-METHOD-ACTOR-LIMIT",
+      "title": "[Cutting Aces S1] Method Actor Impersonation Social Limit (+1/day, max Willpower) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-QUAL-METHOD-ACTOR-LIMIT",
+          "bookId": "cutting_aces",
+          "page": 195,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "daysImmersed": {
+          "type": "integer",
+          "min": 1
+        },
+        "willpower": {
+          "type": "integer",
+          "min": 1
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.daysImmersed",
+          "instance.params.willpower"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "stackingGroup": "ca.rul-ca-qual-method-actor-limit",
+        "resolutionPolicy": "additive",
+        "valueExpr": {
+          "min": [
+            {
+              "fact": "instance.params.daysImmersed"
+            },
+            {
+              "fact": "instance.params.willpower"
+            }
+          ]
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-QUAL-METHOD-ACTOR-LIMIT"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-ADEPT-LIE-DETECTOR",
+      "title": "[Cutting Aces S2] Lie Detector Adept Power Judge Intentions (+1/level) -> ANC.DERIVED.JUDGE_INTENTIONS",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-ADEPT-LIE-DETECTOR",
+          "bookId": "cutting_aces",
+          "page": 198,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "level": {
+          "type": "integer",
+          "min": 1
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.level"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.JUDGE_INTENTIONS",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.level"
+        },
+        "stackingGroup": "ca.rul-ca-adept-lie-detector",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-ADEPT-LIE-DETECTOR"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-MANEUVER-INFORMED-OPINION",
+      "title": "[Cutting Aces S2] Informed Opinion Social Limit (+Knowledge hits) -> ANC.DERIVED.LIMIT.SOCIAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-MANEUVER-INFORMED-OPINION",
+          "bookId": "cutting_aces",
+          "page": 201,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "knowledgeHits": {
+          "type": "integer",
+          "min": 1
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.knowledgeHits"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "valueExpr": {
+          "fact": "instance.params.knowledgeHits"
+        },
+        "stackingGroup": "ca.rul-ca-maneuver-informed-opinion",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-MANEUVER-INFORMED-OPINION"
+      }
+    },
+    {
+      "ruleId": "RUL-CA-MANEUVER-ZANSHIN",
+      "title": "[Cutting Aces S2] Zanshin Judge Intentions Modifier (-2) -> ANC.DERIVED.JUDGE_INTENTIONS",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CA-MANEUVER-ZANSHIN",
+          "bookId": "cutting_aces",
+          "page": 202,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.JUDGE_INTENTIONS",
+        "operation": "add_modifier",
+        "valueExpr": -2,
+        "stackingGroup": "ca.rul-ca-maneuver-zanshin",
+        "resolutionPolicy": "additive"
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-CA-MANEUVER-ZANSHIN"
+      }
+    },
+    {
+      "ruleId": "RUL-FA-TAROT-RIDE-INIT-DICE",
+      "title": "[Forbidden Arcana S2] Tarot Major Arcana: The Ride (+2D6 Initiative Dice, max 5D6) -> ANC.DERIVED.INIT.PHYSICAL.DICE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core",
+        "street_grimoire"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-FA-TAROT-RIDE-INIT-DICE",
+          "bookId": "forbidden_arcana",
+          "page": 87,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.DICE",
+        "operation": "add_modifier",
+        "stackingGroup": "fa.rul-fa-tarot-ride-init-dice",
+        "resolutionPolicy": "additive",
+        "valueExpr": 2
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-FA-TAROT-RIDE-INIT-DICE"
+      }
+    },
+    {
+      "ruleId": "RUL-FA-BLOOD-CRYSTAL-SPINE-INIT",
+      "title": "[Forbidden Arcana S2] Crystal Spine (+2 Initiative Base) -> ANC.DERIVED.INIT.PHYSICAL.BASE",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core",
+        "street_grimoire"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-FA-BLOOD-CRYSTAL-SPINE-INIT",
+          "bookId": "forbidden_arcana",
+          "page": 128,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.INIT.PHYSICAL.BASE",
+        "operation": "add_modifier",
+        "stackingGroup": "fa.rul-fa-blood-crystal-spine-init",
+        "resolutionPolicy": "additive",
+        "valueExpr": 2
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-FA-BLOOD-CRYSTAL-SPINE-INIT"
+      }
+    },
+    {
+      "ruleId": "RUL-FA-ALCH-DULLED-EDGES",
+      "title": "[Forbidden Arcana S3] Dulled Edges Compound (-2 Physical Limit for 3 turns) -> ANC.DERIVED.LIMIT.PHYSICAL",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core",
+        "street_grimoire"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-FA-ALCH-DULLED-EDGES",
+          "bookId": "forbidden_arcana",
+          "page": 192,
+          "relationType": "modifies",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "stackingGroup": "fa.rul-fa-alch-dulled-edges",
+        "resolutionPolicy": "additive",
+        "valueExpr": -2
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stack_additive",
+        "effectResolutionRef": "EVD-FA-ALCH-DULLED-EDGES"
+      }
+    },
+    {
+      "ruleId": "RUL-HS-CHIMERIC-STURDINESS-LIMIT",
+      "title": "Chimeric Sturdiness: +1 Physical Limit",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "description": "Sturdiness ökar chimerans Physical Limit med +1 (och minskar Fragile med 1).",
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "stackingGroup": "hs.rul-hs-chimeric-sturdiness-limit",
+        "resolutionPolicy": "additive",
+        "valueExpr": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stacks",
+        "effectResolutionRef": "EVD-HS-CHIMERIC-STURDINESS-LIMIT"
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-HS-CHIMERIC-STURDINESS-LIMIT",
+          "bookId": "howling_shadows",
+          "page": 213,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ]
+    },
+    {
+      "ruleId": "RUL-RG-ERR14-SLEEPING-TIGER-WIRELESS",
+      "title": "Vashon Island Sleeping Tiger Wireless (RG Errata s. 61): +1 Social Limit",
+      "domain": "derived_stats",
+      "dependsOnBooks": [
+        "run_and_gun"
+      ],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "description": "Officiell errata ändrar Sleeping Tigers wireless-bonus till +1 Social Limit.",
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "stackingGroup": "run_and_gun_errata_2014_09_23.rul-rg-err14-sleeping-tiger-wireless",
+        "resolutionPolicy": "additive",
+        "valueExpr": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "stacks",
+        "effectResolutionRef": "EVD-RG-ERR14-SLEEPING-TIGER-WIRELESS"
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-RG-ERR14-SLEEPING-TIGER-WIRELESS",
+          "bookId": "run_and_gun_errata_2014_09_23",
+          "page": 2,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ]
+    },
+    {
+      "ruleId": "RUL-DER-CORE-CYB-SKILLWIRES-WIRELESS",
+      "title": "Skillwires (Wireless): +1 Inherent Limit on Skillwired Skills",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-DER-SKW",
+          "bookId": "sr5_core",
+          "page": 455,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.liveState.wirelessOn"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.wirelessOn"
+                },
+                true
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.SKILLWIRES_LIMIT_BONUS",
+        "operation": "add_modifier",
+        "stackingGroup": "der_skw",
+        "resolutionPolicy": "additive",
+        "value": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-DER-SKW"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-BIO-ENH-ARTIC-LIMIT",
+      "title": "Enhanced Articulation: +1 Physical Limit",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-DER-EART",
+          "bookId": "sr5_core",
+          "page": 459,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {},
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "eq": [
+            {
+              "fact": "instance.liveState.enabled"
+            },
+            true
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.PHYSICAL",
+        "operation": "add_modifier",
+        "stackingGroup": "der_eart",
+        "resolutionPolicy": "additive",
+        "value": 1
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-DER-EART"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-BIO-TAILORED-PHER-LIMIT",
+      "title": "Tailored Pheromones: +Rating Social Limit",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-DER-PHER",
+          "bookId": "sr5_core",
+          "page": 460,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.SOCIAL",
+        "operation": "add_modifier",
+        "stackingGroup": "der_pher",
+        "resolutionPolicy": "additive",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-DER-PHER"
+      }
+    },
+    {
+      "ruleId": "RUL-DER-CORE-BIO-MNEMONIC-LIMIT",
+      "title": "Mnemonic Enhancer: +Rating Mental Limit",
+      "domain": "derived_stats",
+      "dependsOnBooks": [],
+      "status": {
+        "specified": true,
+        "implemented": true,
+        "verified": true
+      },
+      "evidence": [
+        {
+          "evidenceId": "EVD-CORE-DER-MNEM",
+          "bookId": "sr5_core",
+          "page": 460,
+          "relationType": "defines",
+          "targetRuleId": null
+        }
+      ],
+      "paramsSchema": {
+        "rating": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "predicate": {
+        "requiredFacts": [
+          "instance.liveState.enabled",
+          "instance.params.rating"
+        ],
+        "conditionalRequiredFacts": [],
+        "expression": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "fact": "instance.liveState.enabled"
+                },
+                true
+              ]
+            },
+            {
+              "gte": [
+                {
+                  "fact": "instance.params.rating"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "effect": {
+        "targetAnchorId": "ANC.DERIVED.LIMIT.MENTAL",
+        "operation": "add_modifier",
+        "stackingGroup": "der_mnem",
+        "resolutionPolicy": "additive",
+        "valueExpr": {
+          "fact": "instance.params.rating"
+        }
+      },
+      "compatibility": {
+        "acquisition": "allowed",
+        "coexistence": "allowed",
+        "effectStacking": "additive",
+        "effectResolutionRef": "EVD-CORE-DER-MNEM"
+      }
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "1.0",
+  "sources": [
+    {
+      "bookId": "sr5_core",
+      "filePath": "_sources_sr5/sr5_core.md",
+      "sha256": "be92403b8cf92bd6258abc54d40054beea6cad8727a77bee597ca9de461ae75e",
+      "pdfFilePath": "_sources_sr5/Shadowrun 5E - Core Rulebook compressed.pdf",
+      "pdfSha256": "cb740e18fe144d5762ccc8c6c503686c2cb5b89fed45e5271e5e3ff810a78cd5",
+      "status": "complete",
+      "dependsOnBooks": [],
+      "revision": 1,
+      "hashedAt": "2026-11-26T11:07:10.937Z",
+      "precheckPassed": true
+    },
+    {
+      "bookId": "chrome_flesh",
+      "filePath": "_sources_sr5/chrome_flesh.md",
+      "sha256": "760ffe5b79db02726c579005853a8fd9eaa2e56682d343584e00051c8de5e0cd",
+      "status": "complete",
+      "dependsOnBooks": [],
+      "revision": 1,
+      "hashedAt": "2026-11-26T11:07:10.995Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun_5E_Chrome_Flesh.pdf",
+      "pdfSha256": "78d0b57ddd4618bae93187007c14c393acad99a4b1be6d8a8513f7e6485cdc98"
+    },
+    {
+      "bookId": "run_faster",
+      "filePath": "_sources_sr5/run_faster.md",
+      "sha256": "5a4c4b94803e2f02a6e99b44c87cd1bb9a8f704c7ed6b38fad7ebb56f88272f3",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-28T14:23:18.527Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun 5E - Run Faster.pdf",
+      "pdfSha256": "690859e03173290f8f75d8c97e414765ab26ea68bedd64b749ac88233fcb1173"
+    },
+    {
+      "bookId": "run_and_gun",
+      "filePath": "_sources_sr5/run_and_gun.md",
+      "sha256": "856440a2ec330d8400e515b3d982b194ef268eb4626082604f35fe40a17f3e5f",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-28T14:52:43.583Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun 5E - Run & Gun.pdf",
+      "pdfSha256": "d76698df6652198b340fd62b99f84c8a232c1ef3caf8390f32dbacb1c93a371b"
+    },
+    {
+      "bookId": "street_grimoire",
+      "filePath": "_sources_sr5/street_grimoire.md",
+      "sha256": "1f2683960fae93ddca3a1f3d7b1999de4c2cb3c0408637e222e54fd00618b413",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-28T15:24:28.073Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun 5E - Street Grimoire.pdf",
+      "pdfSha256": "8650b36896a73e4ae07e2910241983866ed097559508443732c40dff512c4b55"
+    },
+    {
+      "bookId": "data_trails",
+      "filePath": "_sources_sr5/data_trails.md",
+      "sha256": "39c8ee2cc4bd1da0508a59a20499ab2bba6d742c2e5ff76f90ad2443b3eb0a7f",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-28T19:47:52.531Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun_5E_Data_Trails.pdf",
+      "pdfSha256": "dad951022c94b0103a14442442c36c35e409c3fd7a6130e87d842f0a06851d13"
+    },
+    {
+      "bookId": "rigger_5_0",
+      "filePath": "_sources_sr5/rigger_5_0.md",
+      "sha256": "ea8e3fe2ce78a3cefd1c7d27e7d5a9470376a4b0c37387692b9d3323ea399aed",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-28T20:08:08.414Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun_5E_Rigger_5.0_in_Tits-o-Vision.pdf",
+      "pdfSha256": "8b3b2ee1d352ccbca028b8d6e3e3bb149e5ce56d035d8c2d049550d1d99ef486"
+    },
+    {
+      "bookId": "hard_targets",
+      "filePath": "_sources_sr5/hard_targets.md",
+      "sha256": "927e732237508868d48b9e888ad7954acc3b050d4b40cf3ed55c1411237cfdfe",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-28T20:34:46.421Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun_5E_Hard_Targets.pdf",
+      "pdfSha256": "bd2357860819d12a003600500bde19c9b4915f47ebacf940ca0390aaa97b2873"
+    },
+    {
+      "bookId": "cutting_aces",
+      "filePath": "_sources_sr5/cutting_aces.md",
+      "sha256": "b3bb6edb2f24efb9adb22c3f8ba4cd1079dbb990f38fff932f9c6b1f9ad1ee25",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-28T21:04:42.576Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun_5E_Cutting_Aces.pdf",
+      "pdfSha256": "38fd650b39ad441166c7f6bca270bedd299f4e12738b5c8b28cee5aba2b1c7f7"
+    },
+    {
+      "bookId": "forbidden_arcana",
+      "filePath": "_sources_sr5/forbidden_arcana.md",
+      "sha256": "6436ac1ed4c69fdab75d49e78043d6b1135878b470ac076776418953b0707524",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core",
+        "street_grimoire"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-28T21:21:42.750Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun_5E_Forbidden_Arcana.pdf",
+      "pdfSha256": "2163ed2d81d90d50afd0e4b9db9fdd10f9567564ad1b78a10466a3222b13b11b"
+    },
+    {
+      "bookId": "kill_code",
+      "filePath": "_sources_sr5/kill_code.md",
+      "sha256": "2537dad6145ebc57c35c2df3c36c003485e7b39f1a133ec05f1f27ca2090d6db",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core",
+        "data_trails"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-28T21:46:00.798Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun_5e_Kill_Code.pdf",
+      "pdfSha256": "59b4677fdc4044a1044e42729c1842553af48dfba9d580a912bf40caa3946a02"
+    },
+    {
+      "bookId": "street_lethal",
+      "filePath": "_sources_sr5/street_lethal.md",
+      "sha256": "3dace0804ee48597459660826398d6636e2c3d52012f5f2cf3025890c224a6ae",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core",
+        "run_and_gun"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-28T22:04:42.627Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun_5E_Street_Lethal.pdf",
+      "pdfSha256": "c05e96c5df5dd67d81a5e75cfe2641cd756eafa52bf02e6997b5bb9beafdc041"
+    },
+    {
+      "bookId": "better_than_bad",
+      "filePath": "_sources_sr5/better_than_bad.md",
+      "sha256": "725390aa239dd5d1725155dc4aea65bbca240160c6dd1ca5347ba7f9706177a7",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-29T00:30:23.985Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun 5e - Better Than Bad.pdf",
+      "pdfSha256": "75088745da97eeabfc638db3b82910a8710dae485af8bea8ef000b938ce787d2"
+    },
+    {
+      "bookId": "bullets_and_bandages",
+      "filePath": "_sources_sr5/bullets_and_bandages.md",
+      "sha256": "e0316ca255b7e5d7edaecd9e2d7d3f4644bc802a4f39338ad1c15aafcdf862cd",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-29T08:37:23.817Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun 5E - Bullets & Bandages.pdf",
+      "pdfSha256": "cd78708a0b9e3ea498ba4b98414ed999d1c9ca3dc6021ad05daf1793119be2bd"
+    },
+    {
+      "bookId": "gun_heaven_3",
+      "filePath": "_sources_sr5/gun_heaven_3.md",
+      "sha256": "de1f1ffc8e89f1814c7ae94070cd0c2ce0d637d0e7ace3a77388e3e898e4db90",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-11-29T09:02:23.504Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun 5E - Gun H(e)aven 3.pdf",
+      "pdfSha256": "9b7cdc932905e2b9e462c10790fe4a2d39cdb1e33ddc5d47aa3c843e78f0649d"
+    },
+    {
+      "bookId": "assassins_primer",
+      "filePath": "_sources_sr5/assassins_primer.md",
+      "sha256": "f017d195818c7ba007813f42a3a8370bf23d576278fe845e2b57f228f732dc23",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-12-01T11:35:07.029Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun 5E - The Assassins Primer.pdf",
+      "pdfSha256": "7cd56bc01ecaf2767318e59a4af545a09f5557bec1d618994ed175cc5ab0676c"
+    },
+    {
+      "bookId": "aetherology",
+      "filePath": "_sources_sr5/aetherology.md",
+      "sha256": "5bba4d943cd8f323f70eb2c36524042063191efd4046df183cf9e856cad419a5",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-12-01T11:43:56.731Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun_ Aetherology - Shadowrun_5E_Aetherology.pdf",
+      "pdfSha256": "8e376a65dd584fe95cb3cf84613621fd12f00039a34f48f70316682be24ca38c"
+    },
+    {
+      "bookId": "complete_trog",
+      "filePath": "_sources_sr5/complete_trog.md",
+      "sha256": "0ee497c98d32894d9c23044c1cd0fb6732c27d61aa939841be813b9fda190b0e",
+      "pdfFilePath": "_sources_sr5/Shadowrun_5E_The_Complete_Trog.pdf",
+      "pdfSha256": "ee4d8f6752ef714d517a3b96e927834a2c5ff7d546e73f095048d12e467a83de",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-12-01T11:53:29.461Z",
+      "precheckPassed": true
+    },
+    {
+      "bookId": "stolen_souls",
+      "filePath": "_sources_sr5/stolen_souls.md",
+      "sha256": "b15a8dbbe4e0ea91ccdd86981f106e69830faa987b52ac2d1cd6e0abc9d4f516",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-12-01T12:09:07.520Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun_5E_Stolen_Souls.pdf",
+      "pdfSha256": "4b01031ac6899f3dd64ae390eeefe4ce3bfe55c0af337ee04a61d55017dfbec6"
+    },
+    {
+      "bookId": "howling_shadows",
+      "filePath": "_sources_sr5/howling_shadows.md",
+      "sha256": "b67cc7ad8958f413090863b2c2406ae67dc0132f6076844829154779a733d517",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-12-01T12:23:49.987Z",
+      "precheckPassed": true,
+      "pdfFilePath": "_sources_sr5/Shadowrun_5E_Howling_Shadows.pdf",
+      "pdfSha256": "4ac6df2c2041125bc802ec35d677ea48281a882f1dec52f37440e6d0e4e9a918"
+    },
+    {
+      "bookId": "sr5_core_errata_2014_02_09",
+      "filePath": "_sources_sr5/sr5_core_errata_2014_02_09.md",
+      "sha256": "86e26afd3b93c8e84f3dc5c19d3c0d9c0dea2db51fd6e2bee227f26629e3c2af",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-12-01T12:38:01.963Z",
+      "precheckPassed": true
+    },
+    {
+      "bookId": "run_and_gun_errata_2014_09_23",
+      "filePath": "_sources_sr5/run_and_gun_errata_2014_09_23.md",
+      "sha256": "13c305e18e34ddc942491936c1511f45b952f3e7c1ee3b2f088b68208a483071",
+      "status": "complete",
+      "dependsOnBooks": [
+        "run_and_gun"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-12-01T13:12:45.260Z",
+      "precheckPassed": true
+    },
+    {
+      "bookId": "street_grimoire_errata_2014_09_24",
+      "filePath": "_sources_sr5/street_grimoire_errata_2014_09_24.md",
+      "sha256": "0a17cb524f6b38f35323ece7ffea1f0505c17c2f723c012385f257e9a1579631",
+      "status": "complete",
+      "dependsOnBooks": [
+        "street_grimoire"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-12-01T13:12:45.301Z",
+      "precheckPassed": true
+    },
+    {
+      "bookId": "sr5_core_errata_official_thread",
+      "filePath": "_sources_sr5/sr5_core_errata_official_thread.md",
+      "sha256": "ce87208085bd68f30657a8af3ac345906aaddc790df0edcdf5c914bc9c873ca4",
+      "status": "complete",
+      "dependsOnBooks": [
+        "sr5_core"
+      ],
+      "revision": 1,
+      "hashedAt": "2026-12-01T13:21:35.673Z",
+      "precheckPassed": true
+    }
+  ]
+}
