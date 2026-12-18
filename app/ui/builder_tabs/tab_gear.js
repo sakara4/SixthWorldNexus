@@ -282,22 +282,28 @@ window.SR5BuilderTabs.gear = function renderArmoryGearTab(state, sheet) {
               const unitCost = gDef ? window.SR5Formula.evalCost(gDef, { rating: g.rating || 1 }) : 0;
               const qty = Number(g.qty || 1);
               const isFakeSin = /fake sin/i.test(g.name || "");
+              const maxGearRating = Math.max(1, Number(gDef?.rating) || Number(gDef?.maxrating) || 1);
               const lics = g.licenses || [];
               const plugins = g.children || [];
 
               return `
                 <div class="md-card-inner p-3 space-y-2">
-                  <div class="flex items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="min-w-0">
-                      <div class="text-sm font-semibold truncate">${esc(g.name)} ${g.rating > 1 ? `(R${g.rating})` : ''}</div>
+                      <div class="text-sm font-semibold truncate">${esc(g.name)} ${maxGearRating > 1 || g.rating > 1 ? `(R${g.rating || 1})` : ''}</div>
                       <div class="md-body-sm mono">${(unitCost * qty).toLocaleString()}&yen; ${plugins.length > 0 ? `| +${plugins.length} Mod(s)` : ''}</div>
                       ${plugins.length > 0 ? `<div class="text-xs mono mt-0.5" style="color: var(--md-primary);">&rarr; ${esc(plugins.map(p => `${p.name}${p.rating > 1 ? ' R'+p.rating : ''}`).join(", "))}</div>` : ''}
                     </div>
-                    <div class="flex items-center gap-1.5 mono shrink-0">
+                    <div class="flex flex-wrap items-center gap-1.5 mono shrink-0">
+                      ${maxGearRating > 1 ? `
+                        <button onclick="SR5OmniBuilder.modEntryRating('gear', ${idx}, -1)" class="md-icon-btn w-6 h-6 text-xs" title="Decrease Rating">-</button>
+                        <span class="w-7 text-center text-xs font-bold" style="color: var(--md-primary);" title="Item Rating (1-${maxGearRating})">R${g.rating || 1}</span>
+                        <button onclick="SR5OmniBuilder.modEntryRating('gear', ${idx}, 1)" class="md-icon-btn w-6 h-6 text-xs" title="Increase Rating">+</button>
+                      ` : ''}
                       ${!isFakeSin ? `<button onclick="SR5Workbench.open('gear', ${idx})" class="md-btn-tonal py-1 px-2.5 text-xs">Mod</button>` : ''}
-                      <button onclick="SR5OmniBuilder.modGearQty(${idx}, -1)" class="md-icon-btn w-6 h-6 text-xs">-</button>
+                      <button onclick="SR5OmniBuilder.modGearQty(${idx}, -1)" class="md-icon-btn w-6 h-6 text-xs" title="Decrease Quantity">-</button>
                       <span class="w-7 text-center text-xs font-bold">x${qty}</span>
-                      <button onclick="SR5OmniBuilder.modGearQty(${idx}, 1)" class="md-icon-btn w-6 h-6 text-xs">+</button>
+                      <button onclick="SR5OmniBuilder.modGearQty(${idx}, 1)" class="md-icon-btn w-6 h-6 text-xs" title="Increase Quantity">+</button>
                       <button onclick="SR5OmniBuilder.removeListIndex('gear', ${idx})" class="md-icon-btn w-7 h-7 text-xs">X</button>
                     </div>
                   </div>

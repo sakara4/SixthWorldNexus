@@ -273,16 +273,26 @@ window.SR5Workbench = (function() {
       // NIVA2C_WB_RENDER_GEAR
       const gEntry = state.gear?.[activeCtx.index]; if (!gEntry) return close();
       const gDef = window.SR5Registry.getByName("gear", "gears", gEntry.name || gEntry.id);
-      const maxCap = gDef?._capacity ? (gDef._capacity.per_rating ? gDef._capacity.value * Number(gEntry.rating || 1) : gDef._capacity.value) : (parseInt(String(gDef?.capacity || gDef?.armorcapacity || gEntry.rating || 4).replace(/[\[\]]/g, ""), 10) || Number(gEntry.rating || 4));
+      const maxGearRating = Math.max(1, Number(gDef?.rating) || Number(gDef?.maxrating) || 1);
+      const curGearRating = Math.max(1, Math.min(maxGearRating, Number(gEntry.rating || 1)));
+      const maxCap = gDef?._capacity ? (gDef._capacity.per_rating ? gDef._capacity.value * curGearRating : gDef._capacity.value) : (parseInt(String(gDef?.capacity || gDef?.armorcapacity || curGearRating || 4).replace(/[\[\]]/g, ""), 10) || Number(curGearRating || 4));
       const installed = gEntry.children || [];
       const usedCap = installed.reduce((s, c) => s + Number(c.capacityCost || 1), 0);
       document.getElementById("wb-subtitle").textContent = "GEAR CAPACITY WORKBENCH // VISION, AUDIO & SENSOR ENHANCEMENTS";
-      document.getElementById("wb-title").textContent = `${gEntry.name} (R${gEntry.rating || 1}) -- Capacity [${usedCap} / ${maxCap}]`;
+      document.getElementById("wb-title").textContent = `${gEntry.name} (R${curGearRating}) -- Capacity [${usedCap} / ${maxCap}]`;
       bodyEl.innerHTML = `
         <div class="md-card p-4 space-y-3">
-          <div class="flex justify-between text-xs mono">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs mono">
             <span class="md-overline">Installed Gear Enhancements</span>
-            <span class="${usedCap > maxCap ? 'md-badge-error' : 'md-badge-primary'} px-2.5 py-0.5 font-semibold">Remaining: [${maxCap - usedCap}] of ${maxCap}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              ${maxGearRating > 1 ? `
+                <label class="flex items-center gap-1.5">
+                  <span class="md-body-sm">Item Rating (1-${maxGearRating}):</span>
+                  <input type="number" min="1" max="${maxGearRating}" value="${curGearRating}" onchange="SR5Workbench.setGearRating(this.value)" class="md-input w-14 py-0.5 text-center font-bold" />
+                </label>
+              ` : ''}
+              <span class="${usedCap > maxCap ? 'md-badge-error' : 'md-badge-primary'} px-2.5 py-0.5 font-semibold">Remaining: [${maxCap - usedCap}] of ${maxCap}</span>
+            </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
             ${installed.map((c, i) => `<div class="md-card-high px-3 py-2 flex items-center justify-between gap-2"><span class="text-sm font-semibold">${escHtml(c.name) /* gear */} ${c.rating > 1 ? '(R'+c.rating+')' : ''} <span class="mono text-xs" style="color: var(--md-primary);">[Cap ${c.capacityCost}]</span></span><button onclick="SR5Workbench.removeChild(${i})" class="md-icon-btn w-7 h-7 text-xs">X</button></div>`).join("") || '<div class="md-body-sm">No enhancements installed in this gear item.</div>'}
@@ -415,10 +425,10 @@ window.SR5Workbench = (function() {
     const state = window.AppStore.state, sheet = window.SR5Calculator.compute(state);
     let itemDef = window.SR5Registry.getById(name) || null;
     if (!itemDef && activeCtx.type === "weapon") itemDef = window.SR5Registry.getByName("weapons", "accessories", name);
-    else if (activeCtx.type === "armor") itemDef = window.SR5Registry.getByName("armor", "mods", name);
-    else if (activeCtx.type === "aug") itemDef = window.SR5Registry.getByName("cyberware", "cyberwares", name);
-    else if (activeCtx.type === "vehicle") itemDef = window.SR5Registry.getByName("vehicles", "mods", name) || window.SR5Registry.getByName("vehicles", "weaponmounts", name) || window.SR5Registry.getByName("vehicles", "weaponmountmods", name);
-    else if (activeCtx.type === "gear") itemDef = window.SR5Registry.getByName("gear", "gears", name);
+    else if (!itemDef && activeCtx.type === "armor") itemDef = window.SR5Registry.getByName("armor", "mods", name);
+    else if (!itemDef && activeCtx.type === "aug") itemDef = window.SR5Registry.getByName("cyberware", "cyberwares", name);
+    else if (!itemDef && activeCtx.type === "vehicle") itemDef = window.SR5Registry.getByName("vehicles", "mods", name) || window.SR5Registry.getByName("vehicles", "weaponmounts", name) || window.SR5Registry.getByName("vehicles", "weaponmountmods", name);
+    else if (!itemDef && activeCtx.type === "gear") itemDef = window.SR5Registry.getByName("gear", "gears", name);
     if (!itemDef) return;
 
     const val = validateModCandidate(itemDef, state, sheet);
@@ -447,8 +457,19 @@ window.SR5Workbench = (function() {
   }
 
   function setLimbStat(field, val) { if (activeCtx?.type === "aug") { window.AppStore.update(c => { if (c.augmentations?.[activeCtx.index]) c.augmentations[activeCtx.index][field] = parseInt(val, 10) || 0; }); renderWorkbench(); } }
+  function setGearRating(val) {
+    if (activeCtx?.type !== "gear") return;
+    window.AppStore.update(c => {
+      const gEntry = c.gear?.[activeCtx.index];
+      if (!gEntry) return;
+      const gDef = window.SR5Registry.getByName("gear", "gears", gEntry.name || gEntry.id);
+      const maxR = Math.max(1, Number(gDef?.rating) || Number(gDef?.maxrating) || 12);
+      gEntry.rating = Math.max(1, Math.min(maxR, parseInt(val, 10) || 1));
+    });
+    renderWorkbench();
+  }
   function setVehicleAutosoft(field, val) { if (activeCtx?.type === "vehicle") { window.AppStore.update(c => { if (c.vehicles?.[activeCtx.index]) c.vehicles[activeCtx.index][field] = Math.max(0, Math.min(6, parseInt(val, 10) || 0)); }); renderWorkbench(); } }
   function setVehicleWeapon(wName) { if (activeCtx?.type === "vehicle") { window.AppStore.update(c => { if (c.vehicles?.[activeCtx.index]) c.vehicles[activeCtx.index].mountedWeapon = wName || null; }); renderWorkbench(); } }
 
-  return { open, close, onSearch, onRating, onToggleLocked, installMod, removeChild, setLimbStat, setVehicleAutosoft, setVehicleWeapon };
+  return { open, close, onSearch, onRating, onToggleLocked, installMod, removeChild, setLimbStat, setGearRating, setVehicleAutosoft, setVehicleWeapon };
 })();

@@ -459,6 +459,9 @@ window.SR5OmniBuilder = (function() {
       } else if (listKey === "powers") {
         const pDef = window.SR5Registry.getByName("powers", "powers", entry.name || entry.id);
         maxR = Number(pDef?.limit) > 1 ? Number(pDef.limit) : 6;
+      } else if (listKey === "gear") {
+        const gDef = window.SR5Registry.getByName("gear", "gears", entry.name || entry.id);
+        maxR = Math.max(1, Number(gDef?.rating) || Number(gDef?.maxrating) || 12);
       }
       entry.rating = Math.max(1, Math.min(maxR, Number(entry.rating || 1) + delta));
     });

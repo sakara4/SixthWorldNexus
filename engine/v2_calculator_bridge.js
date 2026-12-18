@@ -217,12 +217,19 @@ function buildBoundInstances(c, v2Augs, v2Qualities, limbSummaries, swarmCount) 
 }
 
 const DEFAULT_LIFESTYLE_BASE = {
-  street: { cost: 0, lp: 0, comforts: [0, 1], neighborhood: [0, 1], security: [0, 1] },
+  street: { cost: 0, lp: 2, comforts: [0, 1], neighborhood: [0, 1], security: [0, 1] },
   squatter: { cost: 500, lp: 2, comforts: [1, 2], neighborhood: [1, 2], security: [1, 2] },
+  "bolt hole": { cost: 1000, lp: 4, comforts: [1, 2], neighborhood: [1, 4], security: [1, 4] },
+  bolt: { cost: 1000, lp: 4, comforts: [1, 2], neighborhood: [1, 4], security: [1, 4] },
   low: { cost: 2000, lp: 3, comforts: [2, 3], neighborhood: [2, 3], security: [2, 3] },
+  traveler: { cost: 3000, lp: 2, comforts: [1, 3], neighborhood: [1, 3], security: [1, 3] },
+  medium: { cost: 5000, lp: 4, comforts: [3, 4], neighborhood: [3, 4], security: [3, 4] },
   middle: { cost: 5000, lp: 4, comforts: [3, 4], neighborhood: [3, 4], security: [3, 4] },
-  high: { cost: 10000, lp: 5, comforts: [4, 5], neighborhood: [4, 5], security: [4, 5] },
-  luxury: { cost: 100000, lp: 6, comforts: [6, 10], neighborhood: [6, 10], security: [6, 10] }
+  commercial: { cost: 8000, lp: 4, comforts: [2, 4], neighborhood: [3, 5], security: [3, 5] },
+  high: { cost: 10000, lp: 6, comforts: [4, 5], neighborhood: [4, 5], security: [4, 5] },
+  luxury: { cost: 100000, lp: 12, comforts: [6, 10], neighborhood: [6, 10], security: [6, 10] },
+  "hospitalized, basic": { cost: 500, lp: 0, comforts: [1, 1], neighborhood: [1, 1], security: [1, 1] },
+  "hospitalized, intensive": { cost: 1000, lp: 0, comforts: [1, 1], neighborhood: [1, 1], security: [1, 1] }
 };
 
 function mapBuildMethod(v1Method) {
@@ -1451,8 +1458,9 @@ function resolveArmoryAndGear(c, attrs, limbSummaries, skillRatings, woundPen, r
   const lifestylesDetails = rawLifestyles.map((lf) => {
     const lfObj = typeof lf === "string" ? { name: lf } : (lf || {});
     const nameStr = lfObj.name || "Low";
-    const keyNorm = nameStr.trim().toLowerCase().split(/\s+/)[0];
-    const baseSpec = DEFAULT_LIFESTYLE_BASE[keyNorm] || DEFAULT_LIFESTYLE_BASE.low;
+    const fullNorm = nameStr.trim().toLowerCase();
+    const keyNorm = fullNorm.split(/\s+/)[0];
+    const baseSpec = DEFAULT_LIFESTYLE_BASE[fullNorm] || DEFAULT_LIFESTYLE_BASE[keyNorm] || DEFAULT_LIFESTYLE_BASE.low;
     const months = Math.max(1, Number(lfObj.months || 1));
     const lpAvailable = Number(lfObj.lpAvailable ?? baseSpec.lp);
     const quals = Array.isArray(lfObj.qualities) ? lfObj.qualities : [];
