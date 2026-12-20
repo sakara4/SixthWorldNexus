@@ -124,6 +124,18 @@ window.SR5BuilderTabs.attributes = function renderAttributesQualitiesTab(state, 
               `;
             }).join("") || '<div class="md-body-sm">No qualities added.</div>'}
           </div>
+          ${(Array.isArray(sheet.freeGrantedQualities) && sheet.freeGrantedQualities.length > 0) ? `
+            <div class="pt-2 border-t md-divider space-y-1.5">
+              <span class="md-overline block">Bundled Free Qualities (0 Karma)</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${sheet.freeGrantedQualities.map(fq => `
+                  <span class="md-badge-primary px-2.5 py-0.5 text-xs mono font-semibold">
+                    ${esc(fq.name)}${fq.selectedTarget ? ` [${esc(fq.selectedTarget)}]` : ''} &middot; Free via ${esc(fq.freeFrom || 'Quality')}
+                  </span>
+                `).join("")}
+              </div>
+            </div>
+          ` : ''}
         </div>
 
         <!-- MARTIAL ARTS -->

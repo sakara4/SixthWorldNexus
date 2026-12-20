@@ -577,6 +577,47 @@ function resolveQualities(rawQualities, registry, extraFreeQualities = []) {
     if (b.lifestylecost !== undefined) qualityMods.lifestyleCostPct += extractQualityBonusScalar(b.lifestylecost, rating);
   };
 
+  const grantedFromBonus = [];
+  const collectGrantedQualities = (qDef, parentName) => {
+    const b = qDef?.bonus && typeof qDef.bonus === "object" ? qDef.bonus : null;
+    if (!b) return;
+    const resolveRef = (rawRef) => {
+      if (!rawRef) return null;
+      const refStr = typeof rawRef === "string" ? rawRef.trim() : String(rawRef._val || rawRef.name || "").trim();
+      if (!refStr) return null;
+      const sel = typeof rawRef === "object" ? String(rawRef.select || rawRef.extra || "").trim() : "";
+      const r = typeof rawRef === "object" ? Math.max(1, Number(rawRef.rating || 1)) : 1;
+      let def = null;
+      if (registry && registry.isReady) {
+        if (typeof registry.getById === "function") def = registry.getById(refStr);
+        if (!def && typeof registry.getByName === "function") def = registry.getByName("qualities", "qualities", refStr);
+      }
+      const fallbackName = refStr === "ced3fecf-2277-4b20-b1e0-894162ca9ae2" ? "Mentor Spirit" : refStr;
+      return {
+        id: def?.id || (/^[0-9a-f-]{32,}$/i.test(refStr) ? refStr : undefined),
+        name: def?.name || fallbackName,
+        def,
+        selectedTarget: sel,
+        rating: r,
+        fromQuality: parentName
+      };
+    };
+    if (b.freequality) {
+      const list = Array.isArray(b.freequality) ? b.freequality : [b.freequality];
+      for (const item of list) {
+        const g = resolveRef(item);
+        if (g) grantedFromBonus.push(g);
+      }
+    }
+    if (b.addqualities?.addquality) {
+      const list = Array.isArray(b.addqualities.addquality) ? b.addqualities.addquality : [b.addqualities.addquality];
+      for (const item of list) {
+        const g = resolveRef(item);
+        if (g) grantedFromBonus.push(g);
+      }
+    }
+  };
+
   const v2Qualities = (rawQualities || []).map((q) => {
     const qObj = typeof q === "string" ? { name: q } : (q || {});
     const qDef = (registry && registry.isReady && typeof registry.getByName === "function")
@@ -594,6 +635,7 @@ function resolveQualities(rawQualities, registry, extraFreeQualities = []) {
 
     const resolvedName = qObj.name || qDef?.name || "";
     applyQualityBonuses(qDef, resolvedName, rating, selectedTarget);
+    collectGrantedQualities(qDef, resolvedName);
 
     return {
       id: qObj.id || qDef?.id || undefined,
@@ -604,6 +646,46 @@ function resolveQualities(rawQualities, registry, extraFreeQualities = []) {
       selectedTarget: selectedTarget || undefined
     };
   });
+
+  const freeGrantedQualities = [];
+  for (const gq of grantedFromBonus) {
+    const matchNameLower = String(gq.name || "").trim().toLowerCase();
+    const existing = v2Qualities.find((vq) =>
+      vq.karma > 0 &&
+      ((gq.id && vq.id === gq.id) || String(vq.name || "").trim().toLowerCase() === matchNameLower)
+    );
+    if (existing) {
+      if (existing.type === "negative") negQualityKarma = Math.max(0, negQualityKarma - existing.karma);
+      else posQualityKarma = Math.max(0, posQualityKarma - existing.karma);
+      existing.karma = 0;
+      existing.freeFrom = gq.fromQuality;
+      freeGrantedQualities.push({
+        id: existing.id,
+        name: existing.name,
+        type: existing.type,
+        karma: 0,
+        rating: existing.rating,
+        selectedTarget: existing.selectedTarget || gq.selectedTarget || undefined,
+        freeFrom: gq.fromQuality
+      });
+    } else {
+      const qDef = gq.def || null;
+      const categoryRaw = String(qDef?.category || "Positive");
+      const isNeg = /negative/i.test(categoryRaw);
+      applyQualityBonuses(qDef, gq.name, gq.rating, gq.selectedTarget);
+      const entry = {
+        id: gq.id || qDef?.id || undefined,
+        name: gq.name,
+        type: isNeg ? "negative" : "positive",
+        karma: 0,
+        rating: gq.rating,
+        selectedTarget: gq.selectedTarget || undefined,
+        freeFrom: gq.fromQuality
+      };
+      v2Qualities.push(entry);
+      freeGrantedQualities.push(entry);
+    }
+  }
 
   for (const fq of (Array.isArray(extraFreeQualities) ? extraFreeQualities : [])) {
     if (!fq || !fq.name) continue;
@@ -637,6 +719,7 @@ function resolveQualities(rawQualities, registry, extraFreeQualities = []) {
 
   return {
     v2Qualities,
+    freeGrantedQualities,
     qualityAttrMods,
     qualityMods,
     posQualityKarma,
@@ -2081,7 +2164,7 @@ export function createV2CalculatorBridge(engine, catalogs, database) {
 
     const lifeModData = resolveLifeModules(c.lifeModules, registry);
     const skillsData = resolveSkillsAndKnowledge(c, talentGrants, registry, lifeModData);
-    const { v2Qualities, qualityAttrMods, qualityMods, posQualityKarma, negQualityKarma, effectiveNegGrant } = resolveQualities(c.qualities, registry, lifeModData.grantedQualities);
+    const { v2Qualities, freeGrantedQualities, qualityAttrMods, qualityMods, posQualityKarma, negQualityKarma, effectiveNegGrant } = resolveQualities(c.qualities, registry, lifeModData.grantedQualities);
     const domainMods = resolveDomainBonuses(c, registry);
     for (const dq of domainMods.grantedQualities) {
       v2Qualities.push({ name: dq.name, type: "positive", karma: 0, rating: dq.rating, fromDrug: dq.fromDrug });
@@ -2929,6 +3012,7 @@ export function createV2CalculatorBridge(engine, catalogs, database) {
       lifestylesDetails: armoryData.lifestylesDetails,
       lifestyleDetails: armoryData.lifestylesDetails[0] || null,
       lifeModulesResolved: lifeModData.resolvedModules,
+      freeGrantedQualities: freeGrantedQualities,
       magic: mmvData.magicObj,
       matrix: mmvData.matrixObj,
       cyberlimbs: {
